@@ -38,6 +38,14 @@ if errorlevel 1 (
     exit /b 1
 )
 
+echo Yerel ortam kontrol ediliyor...
+%VENV_DIR%\Scripts\python scripts\check_local.py
+if errorlevel 1 (
+    echo HATA: Yerel ortam kontrolu basarisiz.
+    pause
+    exit /b 1
+)
+
 :start_app
 echo Uygulama baslatiliyor...
 start /B "" "%VENV_DIR%\Scripts\python" index.py
