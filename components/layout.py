@@ -6,6 +6,16 @@ import dash_bootstrap_components as dbc
 def create_navbar() -> dbc.Navbar:
     return dbc.Navbar(
         [
+            # Mobil hamburger menü
+            dbc.Button(
+                html.I(className="bi bi-list", style={"fontSize": "1.5rem"}),
+                id="mobile-menu-btn",
+                color="light",
+                outline=True,
+                className="d-md-none me-2 border-0",
+                style={"--bs-btn-color": "white"},
+                title="Menüyü aç/kapat",
+            ),
             html.Div(
                 html.Img(
                     src="/assets/logo.png",
@@ -19,15 +29,27 @@ def create_navbar() -> dbc.Navbar:
                 style={"fontSize": "1.1rem"},
             ),
             html.Div(
-                dbc.Button(
-                    [html.I(className="bi bi-moon-fill me-1"), html.Span("Tema", id="theme-label")],
-                    id="theme-toggle",
-                    color="light",
-                    size="sm",
-                    outline=True,
-                    className="ms-auto text-white border-white",
-                    style={"--bs-btn-color": "white"},
-                ),
+                [
+                    dbc.Button(
+                        "❓",
+                        id="onb-open",
+                        color="light",
+                        size="sm",
+                        outline=True,
+                        className="me-1 border-white",
+                        style={"--bs-btn-color": "white", "fontSize": "1.2rem", "padding": "0.2rem 0.5rem"},
+                        title="Yardım",
+                    ),
+                    dbc.Button(
+                        "🌙",
+                        id="theme-toggle",
+                        color="light",
+                        size="sm",
+                        outline=True,
+                        className="border-white",
+                        style={"--bs-btn-color": "white", "fontSize": "1.2rem", "padding": "0.2rem 0.5rem"},
+                    ),
+                ],
                 className="ms-auto d-flex align-items-center",
             ),
         ],
@@ -38,18 +60,26 @@ def create_navbar() -> dbc.Navbar:
     )
 
 
+def create_sidebar_nav() -> dbc.Nav:
+    """Sadece navigasyon linkleri (offcanvas için)."""
+    return dbc.Nav(
+        [
+            dbc.NavLink("Ana Sayfa", href="/", active="exact"),
+            dbc.NavLink("Fon Bulucu", href="/fon-bulucu", active="exact"),
+            dbc.NavLink("Portföy Analizi", href="/portfolio", active="exact"),
+            dbc.NavLink("API", href="/api-docs", active="exact"),
+        ],
+        vertical=True,
+        pills=True,
+        className="mb-3",
+    )
+
+
 def create_sidebar() -> html.Div:
     return html.Div(
         [
-            dbc.Nav(
-                [
-                    dbc.NavLink("Ana Sayfa", href="/", active="exact"),
-                    dbc.NavLink("Fon Bulucu", href="/fon-bulucu", active="exact"),
-                    dbc.NavLink("Portföy Analizi", href="/portfolio", active="exact"),
-                ],
-                vertical=True,
-                pills=True,
-            ),
+            create_sidebar_nav(),
         ],
         className="p-3",
+        **{"role": "navigation", "aria-label": "Ana navigasyon"},
     )

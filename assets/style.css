@@ -1,40 +1,1393 @@
+/* ==========================================================================
+   FAS Design System — Light Mode Tokens (default)
+   ========================================================================== */
 :root {
-  --bs-primary: #1abc9c;
-  --bs-primary-rgb: 26, 188, 156;
+  /* ── Brand primaries ────────────────────────────────────────────── */
+  --color-primary: #1abc9c;
+  --color-primary-hover: #16a085;
+  --color-primary-rgb: 26, 188, 156;
+  --color-primary-dark: #b666d2;
+  --color-primary-dark-hover: #9f55b8;
+  --color-primary-dark-rgb: 182, 102, 210;
+
+  /* ── Backgrounds ────────────────────────────────────────────────── */
+  --bg-body: #ffffff;
+  --bg-card: #ffffff;
+  --bg-sidebar: #f0fdfa;
+  --bg-input: #ffffff;
+  --bg-hover: #f1f3f5;
+  --bg-stripe: rgba(0, 0, 0, 0.02);
+  --bg-header: rgb(230, 230, 230);
+
+  /* ── Borders ────────────────────────────────────────────────────── */
+  --border-color: #ced4da;
+  --border-color-light: #dee2e6;
+
+  /* ── Text ───────────────────────────────────────────────────────── */
+  --text-primary: #212529;
+  --text-secondary: #495057;
+  --text-muted: #868e96;
+  --text-placeholder: #adb5bd;
+  --text-white: #ffffff;
+
+  /* ── Shadows ────────────────────────────────────────────────────── */
+  --shadow-focus: 0 0 0 0.2rem rgba(26, 188, 156, 0.25);
+  --shadow-focus-dark: 0 0 0 0.2rem rgba(182, 102, 210, 0.25);
+  --shadow-dropdown: 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-dropdown-dark: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  /* ── Radii ──────────────────────────────────────────────────────── */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+
+  /* ── Typography ─────────────────────────────────────────────────── */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-base: 0.875rem;
+  --font-size-md: 0.9375rem;
+  --font-size-lg: 1.0625rem;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --line-height: 1.55;
+
+  /* ── Transitions ────────────────────────────────────────────────── */
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+
+  /* ── Bootstrap primary override ─────────────────────────────────── */
+  --bs-primary: var(--color-primary);
+  --bs-primary-rgb: var(--color-primary-rgb);
 }
 
+/* ==========================================================================
+   Dark Mode Tokens
+   ========================================================================== */
+[data-bs-theme="dark"] {
+  --color-primary: var(--color-primary-dark);
+  --color-primary-hover: var(--color-primary-dark-hover);
+  --color-primary-rgb: var(--color-primary-dark-rgb);
+  --bs-primary: var(--color-primary-dark);
+  --bs-primary-rgb: var(--color-primary-dark-rgb);
+
+  --bg-body: #0d0d0d;
+  --bg-card: #1a1a1a;
+  --bg-sidebar: #141414;
+  --bg-input: #1a1a1a;
+  --bg-hover: #2a2a2a;
+  --bg-stripe: rgba(255, 255, 255, 0.02);
+  --bg-header: #222;
+
+  --border-color: #333333;
+  --border-color-light: #3a3a3a;
+
+  --text-primary: #e0e0e0;
+  --text-secondary: #b0b0b0;
+  --text-muted: #888888;
+  --text-placeholder: #5c5f66;
+
+  --shadow-focus: var(--shadow-focus-dark);
+  --shadow-dropdown: var(--shadow-dropdown-dark);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================================================
+   Base — Inherited colors, no wildcard * override
+   ========================================================================== */
+body,
+.dbc {
+  background-color: var(--bg-body);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: var(--line-height);
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
 .navbar.bg-primary {
-  background-color: var(--bs-primary) !important;
+  background-color: var(--color-primary) !important;
 }
 
+/* ==========================================================================
+   Sidebar
+   ========================================================================== */
+.sidebar,
+.sidebar-col {
+  background-color: var(--bg-sidebar) !important;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
 .btn-primary {
-  background-color: var(--bs-primary) !important;
-  border-color: var(--bs-primary) !important;
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  transition: background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .btn-primary:hover {
-  background-color: #16a085 !important;
-  border-color: #16a085 !important;
+  background-color: var(--color-primary-hover) !important;
+  border-color: var(--color-primary-hover) !important;
 }
 
-.bg-light.sidebar {
-  background-color: #f0fdfa !important;
+.btn-primary:focus-visible {
+  box-shadow: var(--shadow-focus) !important;
 }
 
-.card,
+[data-bs-theme="dark"] .btn-outline-light {
+  border-color: var(--border-color-light);
+  color: var(--text-secondary);
+}
+
+[data-bs-theme="dark"] .btn-outline-light:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-color-light);
+}
+
+[data-bs-theme="dark"] .btn-outline-light:active {
+  background-color: var(--bg-hover) !important;
+}
+
+/* ==========================================================================
+   Cards
+   ========================================================================== */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition-base);
+}
+
+.card-header {
+  background-color: transparent;
+  border-bottom: 1px solid var(--border-color-light);
+  border-top-left-radius: var(--radius-lg) !important;
+  border-top-right-radius: var(--radius-lg) !important;
+}
+
+.card-body {
+  background-color: transparent;
+}
+
+.card-footer {
+  background-color: transparent;
+  border-top: 1px solid var(--border-color-light);
+}
+
 .card-header,
 .card-body,
-.card-footer,
-.modal-content,
-.modal-header,
-.modal-body,
-.modal-footer,
-.list-group-item {
-  background-color: #fff !important;
-  color: #000 !important;
+.card-footer {
+  color: var(--text-primary);
 }
 
-.modal-header,
+[data-bs-theme="dark"] .card-header,
+[data-bs-theme="dark"] .card-footer {
+  border-color: var(--border-color);
+}
+
+/* ==========================================================================
+   Modals
+   ========================================================================== */
+.modal-content {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--border-color-light);
+  border-top-left-radius: var(--radius-lg);
+  border-top-right-radius: var(--radius-lg);
+  color: var(--text-primary);
+}
+
 .modal-footer {
-  border-color: #dee2e6 !important;
+  border-top: 1px solid var(--border-color-light);
+  color: var(--text-primary);
+}
+
+.modal-body {
+  color: var(--text-primary);
+}
+
+[data-bs-theme="dark"] .modal-header,
+[data-bs-theme="dark"] .modal-footer {
+  border-color: var(--border-color);
+}
+
+/* ==========================================================================
+   Forms — Inputs, Selects, Checks
+   ========================================================================== */
+.form-control,
+.form-select {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: var(--bg-input);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
+  color: var(--text-primary);
+}
+
+.form-control::placeholder {
+  color: var(--text-placeholder);
+}
+
+[data-bs-theme="dark"] .form-check-input {
+  border-color: var(--border-color-light);
+  background-color: transparent;
+}
+
+[data-bs-theme="dark"] .form-check-input:checked {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+[data-bs-theme="dark"] .form-check-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
+}
+
+/* ==========================================================================
+   Tables
+   ========================================================================== */
+.table {
+  color: var(--text-primary);
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+  background-color: var(--bg-stripe);
+  color: var(--text-primary);
+}
+
+.table-hover > tbody > tr:hover > * {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast);
+}
+
+.table-bordered,
+.table-bordered th,
+.table-bordered td {
+  border-color: var(--border-color-light);
+}
+
+/* ==========================================================================
+   Alerts
+   ========================================================================== */
+.alert {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+}
+
+.alert-warning {
+  background-color: #fff3cd !important;
+  border-color: #ffc107 !important;
+  color: #664d03 !important;
+}
+
+/* ==========================================================================
+   List Groups
+   ========================================================================== */
+.list-group-item {
+  background-color: var(--bg-card);
+  border-color: var(--border-color-light);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Nav Links & Pills (Sidebar)
+   ========================================================================== */
+.nav-link {
+  color: var(--text-secondary);
+  border-radius: var(--radius-md);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-link:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.nav-link.active {
+  background-color: var(--bg-hover);
+  color: var(--color-primary) !important;
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--color-primary) !important;
+  color: var(--text-white) !important;
+}
+
+/* ==========================================================================
+   Dropdown Menus (Bootstrap native)
+   ========================================================================== */
+.dropdown-menu {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color-light);
+  border-radius: var(--radius-md);
+}
+
+.dropdown-item {
+  color: var(--text-primary);
+  border-radius: var(--radius-sm);
+  transition: background-color var(--transition-fast);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Links
+   ========================================================================== */
+a {
+  color: var(--color-primary);
+}
+
+[data-bs-theme="dark"] a:not(.btn):not(.dropdown-item):not(.nav-link) {
+  color: var(--color-primary);
+}
+
+.detayli-link,
+.detayli-link:hover {
+  color: var(--color-primary) !important;
+}
+
+/* ==========================================================================
+   Placeholders (global)
+   ========================================================================== */
+::placeholder {
+  color: var(--text-placeholder) !important;
+}
+
+/* ==========================================================================
+   Borders — Utility overrides for dark mode
+   ========================================================================== */
+[data-bs-theme="dark"] .border,
+[data-bs-theme="dark"] .border-top,
+[data-bs-theme="dark"] .border-bottom,
+[data-bs-theme="dark"] .border-start,
+[data-bs-theme="dark"] .border-end {
+  border-color: var(--border-color) !important;
+}
+
+/* ==========================================================================
+   Utilities — bg-light / bg-white / text-muted overrides (dark mode)
+   ========================================================================== */
+[data-bs-theme="dark"] .bg-light {
+  background-color: var(--bg-sidebar) !important;
+}
+
+[data-bs-theme="dark"] .bg-white {
+  background-color: var(--bg-card) !important;
+}
+
+[data-bs-theme="dark"] .text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* ── Override inline white backgrounds in dark mode ───────────────── */
+[data-bs-theme="dark"] [style*="background-color: rgb(255, 255, 255)"],
+[data-bs-theme="dark"] [style*="background-color:#fff"],
+[data-bs-theme="dark"] [style*="background-color: #fff"] {
+  background-color: var(--bg-card) !important;
+}
+
+/* ==========================================================================
+   Badges
+   ========================================================================== */
+[data-bs-theme="dark"] .badge.bg-primary {
+  background-color: var(--color-primary) !important;
+}
+
+/* ==========================================================================
+   Plotly Chart Overrides (CSS-level, SVG elements)
+   ========================================================================== */
+[data-bs-theme="dark"] .js-plotly-plot .plotly .main-svg,
+[data-bs-theme="dark"] .js-plotly-plot .plotly .bg,
+[data-bs-theme="dark"] .js-plotly-plot .plotly .plot-bg {
+  background-color: transparent !important;
+}
+
+[data-bs-theme="dark"] .js-plotly-plot .plotly .gridlayer .crisp > path {
+  stroke: var(--border-color) !important;
+}
+
+[data-bs-theme="dark"] .js-plotly-plot .plotly .xtick,
+[data-bs-theme="dark"] .js-plotly-plot .plotly .ytick {
+  stroke: var(--border-color) !important;
+}
+
+[data-bs-theme="dark"] .js-plotly-plot .plotly .modebar {
+  background-color: rgba(26, 26, 26, 0.85) !important;
+}
+
+[data-bs-theme="dark"] .js-plotly-plot .plotly .modebar-btn path {
+  fill: var(--text-secondary) !important;
+}
+
+/* ==========================================================================
+   Dash Input Elements & Steppers
+   ========================================================================== */
+.dash-input-element {
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.375rem 0.75rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.dash-input-element:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-focus);
+  outline: 0;
+}
+
+.dash-input-stepper {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.dash-input-stepper:hover {
+  background-color: var(--bg-hover);
+  color: var(--color-primary);
+}
+
+/* ── Fallback for unstyled inputs in dark mode ───────────────────── */
+[data-bs-theme="dark"] input:not([class*="m_"]):not(.form-control):not(.dash-dropdown-search) {
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* ==========================================================================
+   Dash DatePicker Overrides
+   ========================================================================== */
+
+/* ── Light mode: turquoise selected/range ─────────────────────────── */
+.dash-datepicker-calendar-date-highlighted {
+  background-color: rgba(26, 188, 156, 0.2);
+  color: var(--color-primary);
+}
+
+.dash-datepicker-calendar-date-highlighted span {
+  color: var(--color-primary-hover);
+}
+
+.dash-datepicker-calendar-date-selected {
+  background-color: var(--color-primary) !important;
+  color: var(--text-white) !important;
+}
+
+.dash-datepicker-calendar-date-selected span {
+  color: var(--text-white) !important;
+}
+
+/* ── Dark mode: purple selected/range ─────────────────────────────── */
+[data-bs-theme="dark"] td.dash-datepicker-calendar-date-highlighted {
+  background-color: rgba(182, 102, 210, 0.25);
+}
+
+[data-bs-theme="dark"] td.dash-datepicker-calendar-date-highlighted span {
+  color: var(--text-primary);
+}
+
+[data-bs-theme="dark"] td.dash-datepicker-calendar-date-selected {
+  background-color: var(--color-primary) !important;
+  color: var(--text-white) !important;
+}
+
+[data-bs-theme="dark"] td.dash-datepicker-calendar-date-selected span {
+  color: var(--text-white) !important;
+}
+
+[data-bs-theme="dark"] td.dash-datepicker-calendar-date-inside:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* ── Year input width ─────────────────────────────────────────────── */
+.dash-datepicker-calendar-wrapper .dash-input-container,
+.dash-datepicker-controls .dash-input-container {
+  width: 115px;
+}
+
+.dash-datepicker-calendar-wrapper .dash-input-container .dash-input-element,
+.dash-datepicker-controls .dash-input-container .dash-input-element {
+  width: 100%;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+/* ── CalendarDay light hover/selection ───────────────────────────── */
+.CalendarDay__hovered_span,
+.CalendarDay__hovered_span:hover,
+.CalendarDay__selected_span,
+.CalendarDay__selected_span:hover,
+.CalendarDay_hovered_span,
+.CalendarDay_hovered_span:hover,
+.CalendarDay_selected_span,
+.CalendarDay_selected_span:hover,
+.CalendarDay:hover,
+.dash-datepicker-calendar-date:hover,
+.dash-datepicker-calendar-date-inside:hover {
+  background-color: rgba(26, 188, 156, 0.2);
+  color: var(--color-primary);
+}
+
+.CalendarDay__selected,
+.CalendarDay__selected:hover,
+.CalendarDay_selected,
+.CalendarDay_selected:hover,
+.dash-datepicker-calendar-date-selected,
+.dash-datepicker-calendar-date-selected:hover {
+  background-color: var(--color-primary) !important;
+  color: var(--text-white) !important;
+}
+
+/* ── CalendarDay dark hover/selection ─────────────────────────────── */
+[data-bs-theme="dark"] .CalendarDay__hovered_span,
+[data-bs-theme="dark"] .CalendarDay__hovered_span:hover,
+[data-bs-theme="dark"] .CalendarDay__selected_span,
+[data-bs-theme="dark"] .CalendarDay__selected_span:hover,
+[data-bs-theme="dark"] .CalendarDay_hovered_span,
+[data-bs-theme="dark"] .CalendarDay_hovered_span:hover,
+[data-bs-theme="dark"] .CalendarDay_selected_span,
+[data-bs-theme="dark"] .CalendarDay_selected_span:hover,
+[data-bs-theme="dark"] .CalendarDay:hover,
+[data-bs-theme="dark"] .dash-datepicker-calendar-date:hover,
+[data-bs-theme="dark"] .dash-datepicker-calendar-date-inside:hover {
+  background-color: rgba(182, 102, 210, 0.25);
+  color: var(--text-primary);
+}
+
+[data-bs-theme="dark"] .CalendarDay__selected,
+[data-bs-theme="dark"] .CalendarDay__selected:hover,
+[data-bs-theme="dark"] .CalendarDay_selected,
+[data-bs-theme="dark"] .CalendarDay_selected:hover,
+[data-bs-theme="dark"] td.dash-datepicker-calendar-date-selected,
+[data-bs-theme="dark"] td.dash-datepicker-calendar-date-selected:hover {
+  background-color: var(--color-primary) !important;
+  color: var(--text-white) !important;
+}
+
+/* ── DatePicker inner input border removal (compact set) ──────────── */
+.dash-datepicker-input,
+.dash-datepicker-input:focus,
+.dash-datepicker-input:focus-visible,
+.dash-datepicker-input:active,
+.dash-datepicker-input-wrapper input,
+.dash-datepicker-input-wrapper input:focus,
+.dash-datepicker-input-wrapper input:focus-visible,
+.dash-datepicker-input-wrapper input:active {
+  border: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* ── DatePicker input wrapper accent (light: turquoise, dark: purple) */
+.dash-datepicker-input-wrapper:hover,
+.dash-datepicker-input-wrapper[data-state="open"],
+.dash-datepicker-input-wrapper:focus-within {
+  border-color: var(--color-primary) !important;
+  box-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.2) !important;
+}
+
+.dash-datepicker-input-wrapper[data-state="open"] .dash-datepicker-range-arrow,
+.dash-datepicker-input-wrapper[data-state="open"] .dash-datepicker-caret-icon,
+.dash-datepicker-input-wrapper:focus-within .dash-datepicker-range-arrow,
+.dash-datepicker-input-wrapper:focus-within .dash-datepicker-caret-icon,
+.dash-datepicker-input-wrapper:hover .dash-datepicker-range-arrow,
+.dash-datepicker-input-wrapper:hover .dash-datepicker-caret-icon {
+  color: var(--color-primary) !important;
+  fill: var(--color-primary) !important;
+}
+
+.dash-datepicker-input:focus,
+.dash-datepicker-input-wrapper input:focus {
+  outline: none !important;
+  border-color: var(--color-primary) !important;
+  caret-color: var(--color-primary) !important;
+}
+
+/* ── Dark: datepicker input wrapper ────────────────────────────────── */
+[data-bs-theme="dark"] .dash-datepicker-input-wrapper {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-bs-theme="dark"] .dash-datepicker-input {
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .dash-datepicker-input-wrapper .dash-datepicker-range-arrow,
+[data-bs-theme="dark"] .dash-datepicker-input-wrapper .dash-datepicker-caret-icon {
+  color: var(--text-secondary) !important;
+  fill: var(--text-secondary) !important;
+}
+
+/* ── Dark: datepicker dialog (calendar popover) ──────────────────── */
+[data-bs-theme="dark"] [role="dialog"],
+[data-bs-theme="dark"] [data-radix-popper-content-wrapper] {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-bs-theme="dark"] [role="dialog"] table,
+[data-bs-theme="dark"] [role="dialog"] td,
+[data-bs-theme="dark"] [role="dialog"] th {
+  background-color: var(--bg-card) !important;
+}
+
+[data-bs-theme="dark"] [role="dialog"] button {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] [role="dialog"] button:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+/* ── Dialog selected dates (light: turquoise, dark: purple) ──────── */
+[data-bs-theme="light"] [role="dialog"] button[data-selected],
+[data-bs-theme="light"] [role="dialog"] [data-state="selected"],
+[data-bs-theme="light"] [role="dialog"] .rdp-day_selected,
+[data-bs-theme="light"] [role="dialog"] button[aria-selected="true"],
+[data-bs-theme="light"] [role="dialog"] button.selected,
+[data-bs-theme="light"] [role="dialog"] .CalendarDay_selected,
+[data-bs-theme="light"] [role="dialog"] [data-highlighted],
+[data-bs-theme="light"] [role="dialog"] .rdp-day_selectedStart,
+[data-bs-theme="light"] [role="dialog"] .rdp-day_selectedEnd,
+[data-bs-theme="light"] [role="dialog"] button[data-range-start],
+[data-bs-theme="light"] [role="dialog"] button[data-range-end],
+[data-bs-theme="light"] [role="dialog"] [data-state="range-start"],
+[data-bs-theme="light"] [role="dialog"] [data-state="range-end"],
+[data-bs-theme="light"] [role="dialog"] [data-start-date],
+[data-bs-theme="light"] [role="dialog"] [data-end-date],
+[data-bs-theme="light"] [role="dialog"] .rdp-day_rangeStart,
+[data-bs-theme="light"] [role="dialog"] .rdp-day_rangeEnd {
+  background-color: #1abc9c !important;
+  color: #ffffff !important;
+}
+
+[data-bs-theme="light"] [role="dialog"] [data-state="range-middle"],
+[data-bs-theme="light"] [role="dialog"] .rdp-day_rangeMiddle {
+  background-color: rgba(26, 188, 156, 0.3) !important;
+}
+
+[data-bs-theme="light"] [role="dialog"] button[data-today],
+[data-bs-theme="light"] [role="dialog"] [data-state="today"],
+[data-bs-theme="light"] [role="dialog"] .rdp-day_today {
+  border-color: #1abc9c !important;
+}
+
+[data-bs-theme="dark"] [role="dialog"] button[data-selected],
+[data-bs-theme="dark"] [role="dialog"] [data-state="selected"],
+[data-bs-theme="dark"] [role="dialog"] .rdp-day_selected,
+[data-bs-theme="dark"] [role="dialog"] button[aria-selected="true"],
+[data-bs-theme="dark"] [role="dialog"] button.selected,
+[data-bs-theme="dark"] [role="dialog"] .CalendarDay_selected,
+[data-bs-theme="dark"] [role="dialog"] [data-highlighted],
+[data-bs-theme="dark"] [role="dialog"] .rdp-day_selectedStart,
+[data-bs-theme="dark"] [role="dialog"] .rdp-day_selectedEnd,
+[data-bs-theme="dark"] [role="dialog"] button[data-range-start],
+[data-bs-theme="dark"] [role="dialog"] button[data-range-end],
+[data-bs-theme="dark"] [role="dialog"] [data-state="range-start"],
+[data-bs-theme="dark"] [role="dialog"] [data-state="range-end"],
+[data-bs-theme="dark"] [role="dialog"] [data-start-date],
+[data-bs-theme="dark"] [role="dialog"] [data-end-date],
+[data-bs-theme="dark"] [role="dialog"] .rdp-day_rangeStart,
+[data-bs-theme="dark"] [role="dialog"] .rdp-day_rangeEnd {
+  background-color: var(--color-primary) !important;
+  color: #ffffff !important;
+}
+
+[data-bs-theme="dark"] [role="dialog"] [data-state="range-middle"],
+[data-bs-theme="dark"] [role="dialog"] .rdp-day_rangeMiddle {
+  background-color: rgba(182, 102, 210, 0.3) !important;
+}
+
+[data-bs-theme="dark"] [role="dialog"] button[data-today],
+[data-bs-theme="dark"] [role="dialog"] [data-state="today"],
+[data-bs-theme="dark"] [role="dialog"] .rdp-day_today {
+  border-color: var(--color-primary) !important;
+}
+
+[data-bs-theme="dark"] [role="dialog"] button:hover:not([data-selected]):not([data-state="selected"]):not([aria-selected="true"]):not(.selected):not(.rdp-day_selected) {
+  background-color: var(--bg-hover) !important;
+}
+
+/* ==========================================================================
+   Control Panel — Uniform Typography
+   ========================================================================== */
+.control-card,
+.control-card *,
+#fav-section,
+#fav-section *,
+.mantine-Combobox-dropdown,
+.mantine-Combobox-dropdown *,
+.mantine-Select-dropdown,
+.mantine-Select-dropdown *,
+.mantine-MultiSelect-dropdown,
+.mantine-MultiSelect-dropdown *,
+[class*="mantine-Combobox-option"],
+[class*="mantine-Combobox-option"] *,
+[role="dialog"],
+[role="dialog"] *,
+.dash-datepicker-calendar-wrapper,
+.dash-datepicker-calendar-wrapper *,
+.dash-datepicker-controls,
+.dash-datepicker-controls *,
+.dash-dropdown-wrapper,
+.dash-dropdown-wrapper *,
+[role="listbox"],
+[role="listbox"] *,
+[role="option"],
+[role="option"] * {
+  font-size: var(--font-size-md);
+}
+
+/* ==========================================================================
+   Dash Dropdown (styled to match Mantine Select)
+   ========================================================================== */
+.dash-dropdown-wrapper {
+  width: 100%;
+  display: block;
+}
+
+button.dash-dropdown {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md);
+  font-weight: 400;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  box-sizing: border-box;
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+button.dash-dropdown:focus,
+button.dash-dropdown[data-state="open"] {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.2);
+  outline: none;
+}
+
+/* ── Trigger layout ───────────────────────────────────────────────── */
+button.dash-dropdown .dash-dropdown-grid-container,
+button.dash-dropdown .dash-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+button.dash-dropdown .dash-dropdown-value {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: inherit;
+  background: transparent;
+}
+
+button.dash-dropdown .dash-dropdown-value-item {
+  color: inherit;
+  font-size: var(--font-size-md);
+}
+
+/* ── Chevron ──────────────────────────────────────────────────────── */
+button.dash-dropdown .dash-dropdown-trigger-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+[data-bs-theme="dark"] button.dash-dropdown .dash-dropdown-trigger-icon {
+  color: var(--text-secondary);
+}
+
+/* ── Popover / options list ───────────────────────────────────────── */
+[data-radix-popper-content-wrapper] [role="listbox"],
+.dash-dropdown-popover,
+.dash-dropdown-menu {
+  border-radius: var(--radius-md);
+  padding: 4px;
+  box-shadow: var(--shadow-dropdown);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color-light);
+}
+
+/* ── Options ──────────────────────────────────────────────────────── */
+[role="option"],
+.dash-dropdown-option {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: var(--font-size-md);
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast);
+}
+
+[role="option"]:hover,
+[role="option"][data-highlighted],
+.dash-dropdown-option:hover,
+.dash-dropdown-option[data-highlighted] {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+[role="option"][aria-selected="true"],
+.dash-dropdown-option[aria-selected="true"] {
+  background-color: var(--color-primary);
+  color: var(--text-white);
+}
+
+/* ── Dropdown search ──────────────────────────────────────────────── */
+.dash-dropdown-search-container {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 8px 12px;
+  margin: -4px -4px 4px -4px;
+  border-top-left-radius: var(--radius-md);
+  border-top-right-radius: var(--radius-md);
+  border-bottom: 1px solid var(--border-color-light);
+  background-color: var(--bg-card);
+  box-sizing: border-box;
+  grid-template-columns: none;
+  grid-gap: 0;
+  gap: 0;
+}
+
+input.dash-dropdown-search {
+  width: 100%;
+  flex: 1;
+  height: 32px;
+  padding: 0 32px 0 28px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+input.dash-dropdown-search:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(var(--color-primary-rgb), 0.2);
+}
+
+input.dash-dropdown-search::placeholder {
+  color: var(--text-placeholder);
+}
+
+/* Hide native search cancel button */
+input.dash-dropdown-search::-webkit-search-cancel-button,
+input.dash-dropdown-search::-webkit-search-decoration,
+input.dash-dropdown-search::-webkit-search-results-button,
+input.dash-dropdown-search::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+/* ── Search icon ──────────────────────────────────────────────────── */
+.dash-dropdown-search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-bs-theme="dark"] .dash-dropdown-search-icon {
+  color: var(--text-secondary);
+}
+
+/* ── Clear button ─────────────────────────────────────────────────── */
+button.dash-dropdown-clear {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  z-index: 2;
+}
+
+button.dash-dropdown-clear:hover {
+  color: var(--text-secondary);
+  background-color: var(--bg-hover);
+}
+
+button.dash-dropdown-clear:focus,
+button.dash-dropdown-clear:active {
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Select / React-Select (legacy) overrides for dark mode
+   ========================================================================== */
+[data-bs-theme="dark"] .Select-control,
+[data-bs-theme="dark"] .Select-menu-outer,
+[data-bs-theme="dark"] .Select-option,
+[data-bs-theme="dark"] .VirtualizedSelectOption,
+[data-bs-theme="dark"] .VirtualizedSelectFocusedOption,
+[data-bs-theme="dark"] .Select-menu {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .Select-option:hover,
+[data-bs-theme="dark"] .VirtualizedSelectFocusedOption {
+  background-color: var(--bg-hover) !important;
+}
+
+/* ==========================================================================
+   Mantine Components — Dark mode
+   ========================================================================== */
+[data-bs-theme="dark"] [class*="mantine-"],
+[data-bs-theme="dark"] [class*="m_"] {
+  --mantine-color-body: var(--bg-card);
+  --mantine-color-dark-7: var(--bg-card);
+  --mantine-color-dark-6: var(--bg-hover);
+  --mantine-color-dark-5: var(--border-color);
+  --mantine-color-dark-4: var(--border-color-light);
+  --mantine-color-text: var(--text-primary);
+}
+
+[data-bs-theme="dark"] [class*="mantine-Input-"],
+[data-bs-theme="dark"] [class*="mantine-MultiSelect-"],
+[data-bs-theme="dark"] [class*="mantine-Select-"],
+[data-bs-theme="dark"] [class*="mantine-Combobox-"],
+[data-bs-theme="dark"] [class*="mantine-Pill-"],
+[data-bs-theme="dark"] [class*="mantine-PillsInput-"],
+[data-bs-theme="dark"] [class*="mantine-Date"],
+[data-bs-theme="dark"] [class*="mantine-Calendar"],
+[data-bs-theme="dark"] [class*="mantine-Popover"] {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-bs-theme="dark"] [class*="mantine-Combobox"][class*="option"]:hover,
+[data-bs-theme="dark"] [class*="mantine-Combobox"][class*="option"][data-hovered] {
+  background-color: var(--bg-hover) !important;
+}
+
+[data-bs-theme="dark"] [class*="mantine-Calendar"][class*="day"]:hover,
+[data-bs-theme="dark"] [class*="mantine-Date"][class*="day"]:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+[data-bs-theme="dark"] [class*="mantine-Pill"] {
+  background-color: var(--border-color-light) !important;
+  border-color: var(--border-color-light) !important;
+}
+
+[data-bs-theme="dark"] [class*="mantine-Pill"][data-disabled] {
+  background-color: var(--border-color) !important;
+}
+
+[data-bs-theme="dark"] [class*="mantine-PillsInputField"]::placeholder {
+  color: var(--text-placeholder) !important;
+}
+
+[data-bs-theme="dark"] [class*="mantine-InputWrapper"],
+[data-bs-theme="dark"] [class*="mantine-Input-label"],
+[data-bs-theme="dark"] [class*="mantine-Input-section"],
+[data-bs-theme="dark"] [class*="mantine-ComboboxChevron"] {
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] [class*="mantine-ScrollArea"] {
+  background-color: var(--bg-card) !important;
+}
+
+/* ── Wildcard catch-all for Mantine hashed classes in dark mode ──── */
+[data-bs-theme="dark"] div[class*="m_"],
+[data-bs-theme="dark"] span[class*="m_"],
+[data-bs-theme="dark"] button[class*="m_"],
+[data-bs-theme="dark"] input[class*="m_"] {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-bs-theme="dark"] [class*="m_"][class*="day"]:hover,
+[data-bs-theme="dark"] [class*="m_"][class*="option"]:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+/* ==========================================================================
+   Dark Mode Catch-All — force all text white, all backgrounds dark
+   ========================================================================== */
+
+/* ── Headings & inline text ───────────────────────────────────────── */
+[data-bs-theme="dark"] h1,
+[data-bs-theme="dark"] h2,
+[data-bs-theme="dark"] h3,
+[data-bs-theme="dark"] h4,
+[data-bs-theme="dark"] h5,
+[data-bs-theme="dark"] h6,
+[data-bs-theme="dark"] .h1,
+[data-bs-theme="dark"] .h2,
+[data-bs-theme="dark"] .h3,
+[data-bs-theme="dark"] .h4,
+[data-bs-theme="dark"] .h5,
+[data-bs-theme="dark"] .h6,
+[data-bs-theme="dark"] p,
+[data-bs-theme="dark"] span:not(.badge),
+[data-bs-theme="dark"] label,
+[data-bs-theme="dark"] caption,
+[data-bs-theme="dark"] small,
+[data-bs-theme="dark"] strong,
+[data-bs-theme="dark"] em,
+[data-bs-theme="dark"] b,
+[data-bs-theme="dark"] i,
+[data-bs-theme="dark"] dt,
+[data-bs-theme="dark"] dd,
+[data-bs-theme="dark"] figcaption,
+[data-bs-theme="dark"] code,
+[data-bs-theme="dark"] pre {
+  color: var(--text-primary) !important;
+}
+
+/* ── Bootstrap text utility classes ───────────────────────────────── */
+[data-bs-theme="dark"] .text-body,
+[data-bs-theme="dark"] .text-dark,
+[data-bs-theme="dark"] .text-black,
+[data-bs-theme="dark"] .text-body-emphasis {
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .text-secondary,
+[data-bs-theme="dark"] .text-body-secondary {
+  color: var(--text-secondary) !important;
+}
+
+[data-bs-theme="dark"] .text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* ── Card internals ───────────────────────────────────────────────── */
+[data-bs-theme="dark"] .card-title,
+[data-bs-theme="dark"] .card-text,
+[data-bs-theme="dark"] .card-subtitle,
+[data-bs-theme="dark"] .card-header,
+[data-bs-theme="dark"] .card-body,
+[data-bs-theme="dark"] .card-footer,
+[data-bs-theme="dark"] .card-header-tabs .nav-link,
+[data-bs-theme="dark"] .card-header-pills .nav-link {
+  color: var(--text-primary) !important;
+}
+
+/* ── Modal internals ──────────────────────────────────────────────── */
+[data-bs-theme="dark"] .modal-title {
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .modal-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* ── Form internals ───────────────────────────────────────────────── */
+[data-bs-theme="dark"] .form-label,
+[data-bs-theme="dark"] .form-text,
+[data-bs-theme="dark"] .col-form-label,
+[data-bs-theme="dark"] .input-group-text,
+[data-bs-theme="dark"] .form-check-label {
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .input-group-text {
+  background-color: var(--bg-hover) !important;
+  border-color: var(--border-color) !important;
+}
+
+/* ── Table internals ──────────────────────────────────────────────── */
+[data-bs-theme="dark"] th,
+[data-bs-theme="dark"] td,
+[data-bs-theme="dark"] .table th,
+[data-bs-theme="dark"] .table td,
+[data-bs-theme="dark"] thead th,
+[data-bs-theme="dark"] .thead-light th,
+[data-bs-theme="dark"] .thead-dark th {
+  color: var(--text-primary) !important;
+}
+
+/* ── Alert internals ──────────────────────────────────────────────── */
+[data-bs-theme="dark"] .alert-heading {
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .alert-primary {
+  background-color: rgba(182, 102, 210, 0.15) !important;
+  border-color: rgba(182, 102, 210, 0.3) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .alert-success {
+  background-color: rgba(25, 135, 84, 0.15) !important;
+  border-color: rgba(25, 135, 84, 0.3) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .alert-info {
+  background-color: rgba(13, 202, 240, 0.15) !important;
+  border-color: rgba(13, 202, 240, 0.3) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .alert-warning {
+  background-color: rgba(255, 193, 7, 0.15) !important;
+  border-color: rgba(255, 193, 7, 0.3) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .alert-danger {
+  background-color: rgba(220, 53, 69, 0.15) !important;
+  border-color: rgba(220, 53, 69, 0.3) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ── Badge (non-primary) ──────────────────────────────────────────── */
+[data-bs-theme="dark"] .badge:not(.bg-primary):not(.bg-success):not(.bg-danger):not(.bg-warning):not(.bg-info) {
+  background-color: var(--bg-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ── List group ───────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .list-group-item-action:hover,
+[data-bs-theme="dark"] .list-group-item-action:focus {
+  background-color: var(--bg-hover) !important;
+}
+
+/* ── Nav tabs ─────────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .nav-tabs .nav-link {
+  color: var(--text-secondary) !important;
+}
+
+[data-bs-theme="dark"] .nav-tabs .nav-link.active {
+  color: var(--text-primary) !important;
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) var(--border-color) var(--bg-card) !important;
+}
+
+[data-bs-theme="dark"] .nav-tabs {
+  border-color: var(--border-color) !important;
+}
+
+/* ── Popover ──────────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .popover {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-bs-theme="dark"] .popover-body {
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .popover-header {
+  background-color: var(--bg-hover) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ── Tooltip ──────────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .tooltip-inner {
+  background-color: var(--bg-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ── Toast ────────────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .toast {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-bs-theme="dark"] .toast-header {
+  background-color: var(--bg-hover) !important;
+  color: var(--text-secondary) !important;
+}
+
+[data-bs-theme="dark"] .toast-body {
+  color: var(--text-primary) !important;
+}
+
+/* ── Breadcrumb ───────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .breadcrumb {
+  background-color: var(--bg-card) !important;
+}
+
+[data-bs-theme="dark"] .breadcrumb-item.active {
+  color: var(--text-secondary) !important;
+}
+
+/* ── Pagination ───────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .page-link {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .page-link:hover {
+  background-color: var(--bg-hover) !important;
+}
+
+[data-bs-theme="dark"] .page-item.active .page-link {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+[data-bs-theme="dark"] .page-item.disabled .page-link {
+  background-color: var(--bg-card) !important;
+  color: var(--text-muted) !important;
+}
+
+/* ── Accordion ────────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .accordion-button {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .accordion-button:not(.collapsed) {
+  background-color: var(--bg-hover) !important;
+  color: var(--color-primary) !important;
+}
+
+[data-bs-theme="dark"] .accordion-button::after {
+  filter: invert(1);
+}
+
+[data-bs-theme="dark"] .accordion-item {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+[data-bs-theme="dark"] .accordion-body {
+  color: var(--text-primary) !important;
+}
+
+/* ── Progress ─────────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .progress {
+  background-color: var(--bg-hover) !important;
+}
+
+/* ── Close button ─────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* ── Blockquote / Figure ──────────────────────────────────────────── */
+[data-bs-theme="dark"] .blockquote-footer {
+  color: var(--text-muted) !important;
+}
+
+/* ── Mark / Highlight ─────────────────────────────────────────────── */
+[data-bs-theme="dark"] mark {
+  background-color: rgba(182, 102, 210, 0.3) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ── Spinner ──────────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .spinner-border,
+[data-bs-theme="dark"] .spinner-grow {
+  --bs-spinner-border-color: var(--text-secondary);
+}
+
+/* ── Offcanvas ────────────────────────────────────────────────────── */
+[data-bs-theme="dark"] .offcanvas {
+  background-color: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ── Inline style override: any white bg → dark ───────────────────── */
+[data-bs-theme="dark"] [style*="background-color:#fff"],
+[data-bs-theme="dark"] [style*="background-color: #fff"],
+[data-bs-theme="dark"] [style*="background: #fff"],
+[data-bs-theme="dark"] [style*="background:#fff"],
+[data-bs-theme="dark"] [style*="background-color: rgb(255, 255, 255)"],
+[data-bs-theme="dark"] [style*="background-color:rgb(255,255,255)"],
+[data-bs-theme="dark"] [style*="background-color: white"],
+[data-bs-theme="dark"] [style*="background: white"] {
+  background-color: var(--bg-card) !important;
+}
+
+/* ── Inline style override: any black/dark text → white ───────────── */
+[data-bs-theme="dark"] [style*="color:#000"],
+[data-bs-theme="dark"] [style*="color: #000"],
+[data-bs-theme="dark"] [style*="color:#000000"],
+[data-bs-theme="dark"] [style*="color: #000000"],
+[data-bs-theme="dark"] [style*="color: black"],
+[data-bs-theme="dark"] [style*="color:black"],
+[data-bs-theme="dark"] [style*="color: rgb(0, 0, 0)"],
+[data-bs-theme="dark"] [style*="color:rgb(0,0,0)"],
+[data-bs-theme="dark"] [style*="color:#212529"],
+[data-bs-theme="dark"] [style*="color: #212529"] {
+  color: var(--text-primary) !important;
+}
+
+/* ==========================================================================
+   Dash DevTools Isolation — prevent dark mode from breaking debug toolbar
+   ========================================================================== */
+#_dash-devtools,
+#_dash-devtools *,
+.dash-debug-menu,
+.dash-debug-menu *,
+.dash-error-popup,
+.dash-error-popup * {
+  color: revert !important;
+  background-color: revert !important;
 }
