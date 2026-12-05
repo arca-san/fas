@@ -31,7 +31,7 @@ if not exist "%VENV_DIR%\Scripts\python.exe" (
 )
 
 echo Bagimliliklar kontrol ediliyor...
-call %VENV_DIR%\Scripts\pip install -r requirements.txt
+call %VENV_DIR%\Scripts\pip install --upgrade -r requirements.txt
 if errorlevel 1 (
     echo HATA: Bagimliliklar yuklenemedi.
     pause
