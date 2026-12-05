@@ -46,6 +46,8 @@ DEFAULT_COLOR_PALETTE = [
     "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#9467bd",
     "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf",
 ]
+# Aydınlık tema için varsayılan palet (koyu temada DEFAULT_COLOR_PALETTE kullanılır)
+DEFAULT_COLOR_PALETTE_LIGHT = DEFAULT_COLOR_PALETTE
 
 # TEFAS rate-limit bilgisi (saniye cinsinden min istek aralığı)
 TEFAS_MIN_REQUEST_INTERVAL = 10.0
