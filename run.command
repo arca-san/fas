@@ -20,6 +20,9 @@ fi
 echo "Bagimliliklar kontrol ediliyor..."
 "$VENV_DIR/bin/pip" install -q --upgrade -r requirements.txt
 
+echo "Eski onbellek dosyalari temizleniyor..."
+find . -type d -name "__pycache__" -prune -exec rm -rf {} + 2>/dev/null || true
+
 echo "Uygulama baslatiliyor..."
 
 # Arka planda Dash'i baslat
