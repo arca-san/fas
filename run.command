@@ -22,6 +22,8 @@ echo "Bagimliliklar kontrol ediliyor..."
 
 echo "Eski onbellek dosyalari temizleniyor..."
 find . -type d -name "__pycache__" -prune -exec rm -rf {} + 2>/dev/null || true
+find . -type f -name "*.pyc" -delete 2>/dev/null || true
+rm -rf .pytest_cache 2>/dev/null || true
 
 echo "Uygulama baslatiliyor..."
 

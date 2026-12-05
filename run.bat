@@ -49,6 +49,8 @@ if errorlevel 1 (
 :start_app
 echo Eski onbellek dosyalari temizleniyor...
 for /d /r %%d in (__pycache__) do @if exist "%%d" rmdir /s /q "%%d"
+del /s /q *.pyc >nul 2>&1
+if exist ".pytest_cache" rmdir /s /q ".pytest_cache"
 
 echo Uygulama baslatiliyor...
 start /B "" "%VENV_DIR%\Scripts\python" index.py
