@@ -148,7 +148,7 @@ class KAPScraper:
     """KAP benchmark scraper (HTTP tabanli)."""
 
     def __init__(self, cache_file: Optional[Path] = None, ttl_hours: int = CACHE_TTL_HOURS):
-        self.cache_file = cache_file or CACHE_FILE
+        self.cache_file = Path(cache_file) if cache_file is not None else CACHE_FILE
         self.ttl_hours = ttl_hours
         self.cache_file.parent.mkdir(parents=True, exist_ok=True)
         self._fund_path_cache: dict[str, str] = {}
