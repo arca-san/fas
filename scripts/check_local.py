@@ -24,6 +24,9 @@ REQUIRED_MODULES = [
     "pydantic",
     "jinja2",
     "yfinance",
+    "flask",
+    "flask_login",
+    "sqlalchemy",
 ]
 
 VERSION_CHECKS = {

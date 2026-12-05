@@ -17,6 +17,12 @@ pyarrow>=14.0
 pydantic>=2.0
 jinja2>=3.1
 
+# Auth & Database (master)
+flask>=3.0
+flask-login>=0.6
+sqlalchemy>=2.0
+python-dotenv>=1.0
+
 
 
 # Veri (alternatif endeksler)

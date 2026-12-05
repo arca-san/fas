@@ -47,26 +47,14 @@ DEFAULT_COLOR_PALETTE = [
     "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf",
 ]
 
-DEFAULT_COLOR_PALETTE_LIGHT = [
-    "#1f77b4", "#ff7f0e", "#2ca02c", "#d62728", "#26c6da",
-    "#8c564b", "#e377c2", "#7f7f7f", "#bcbd22", "#17becf",
-]
-
 # TEFAS rate-limit bilgisi (saniye cinsinden min istek aralığı)
 TEFAS_MIN_REQUEST_INTERVAL = 10.0
 
+# Flask oturum anahtarı
+SECRET_KEY = os.environ.get("FAS_SECRET_KEY", "fas-dev-key-change-in-production")
+
+# Veritabani URL'si (None ise SQLite kullanilir)
+DATABASE_URL = os.environ.get("FAS_DATABASE_URL", None)
+
 # VaR / CVaR güven aralığı
 VAR_CONFIDENCE = 0.95
-
-# Portföy optimizasyonu
-OPTIM_MAX_WEIGHT = 0.40
-OPTIM_MIN_WEIGHT = 0.01
-EFFICIENT_FRONTIER_POINTS = 50
-RISK_PARITY_MAX_ITER = 100
-MONTE_CARLO_SIMULATIONS = 5000
-BACKTEST_WINDOW_YEARS = 1
-BACKTEST_STEP_MONTHS = 3
-
-# Auth & DB
-SECRET_KEY = os.environ.get("FAS_SECRET_KEY", "fas-dev-key-change-in-production")
-DATABASE_URL = os.environ.get("FAS_DATABASE_URL", None)
