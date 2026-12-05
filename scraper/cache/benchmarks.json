@@ -1,1 +1,42 @@
-{}
+{
+  "NJR": {
+    "benchmarks": [
+      {
+        "kod": "T182G",
+        "agirlik": 0.4,
+        "ad": "BIST-KYD DİBS 182 Gün Endeksi"
+      },
+      {
+        "kod": "OSABT",
+        "agirlik": 0.4,
+        "ad": "BIST-KYD ÖSBA Sabit Endeksi"
+      },
+      {
+        "kod": "ODEGS",
+        "agirlik": 0.1,
+        "ad": "BIST-KYD ÖSBA Değişken Endeksi"
+      },
+      {
+        "kod": "MEVTL",
+        "agirlik": 0.1,
+        "ad": "BIST-KYD 1 Aylık Mevduat TL Endeksi"
+      }
+    ],
+    "fetched_at": "2026-12-05T14:15:43.861843"
+  },
+  "AAL": {
+    "benchmarks": [
+      {
+        "kod": "TKISA",
+        "agirlik": 0.4,
+        "ad": "BIST-KYD Kamu İç Borçlanma Araçları Endeksleri Kısa Vade"
+      },
+      {
+        "kod": "REPBR",
+        "agirlik": 0.6,
+        "ad": "BIST-KYD O/N Repo Endeksleri Brüt"
+      }
+    ],
+    "fetched_at": "2026-12-05T14:33:37.212209"
+  }
+}

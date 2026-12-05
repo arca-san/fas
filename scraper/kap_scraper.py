@@ -2,46 +2,156 @@
 # -*- coding: utf-8 -*-
 """
 KAP.org.tr benchmark scraper.
-Selenium Edge ile KAP fon detay sayfasından benchmark/endeks verilerini çekmeyi dener.
-KAP fon detay sayfaları (/tr/fon-bilgileri/genel/{kod}) genellikle hata sayfası
-döndürdüğünden, scraper başarısız olursa None döner ve fallback mapping kullanılır.
+
+KAP fon detay sayfasindaki "Fon Karşılaştırma Ölçütü" tablosundan
+benchmark/endeks verilerini HTTP (Next.js RSC) üzerinden çeker.
 Sonuçları JSON cache'e yazar (24 saat TTL).
 """
 
 import json
 import logging
+import os
 import re
 import time
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Optional
 
+import requests
 
+_FUND_LIST_CACHE: dict[str, str] = {}
+_FUND_LIST_HTML: Optional[str] = None
 
 logger = logging.getLogger(__name__)
 
 CACHE_DIR = Path(__file__).parent / "cache"
 CACHE_FILE = CACHE_DIR / "benchmarks.json"
 CACHE_TTL_HOURS = 24
-PAGE_LOAD_TIMEOUT_SEC = 5
-RENDER_WAIT_SEC = 2
 
-import os
-SKIP_SCRAPING = os.environ.get("KAP_SKIP_SCRAPING", "1").lower() in ("1", "true", "yes")
+KAP_FUND_LIST_URL = "https://www.kap.org.tr/tr/YatirimFonlari/YF"
+
+
+def _norm_name(value: str) -> str:
+    """Karsilastirma olcutu adini benchmark eslesmesi icin normalize et."""
+    value = (value or "").strip().lower()
+    value = value.replace("endeksi", "")
+    return " ".join(value.split())
+
+
+def _map_kap_name_to_code(name: str) -> Optional[str]:
+    """KAP karsilastirma olcutu adini mevcut benchmark koduna esle.
+
+    Tam eslesme bulunamadiginda anahtar kelime bazli eslesme yapar.
+    """
+    low = (name or "").lower()
+    low = " ".join(low.split())
+
+    # Yahoo / BIST endeksleri
+    if "bist 100" in low or "bist-100" in low or "bist100" in low:
+        return "XU100.IS"
+    if "bist 30" in low or "bist-30" in low:
+        return "XU030.IS"
+    if "bist tüm" in low or "bist tum" in low or "bist-100" in low:
+        if "tüm" in low or "tum" in low:
+            return "XUTUM.IS"
+
+    # Repo
+    if "repo" in low:
+        if "net" in low:
+            return "REPNT"
+        return "REPBR"
+
+    # Altin
+    if "altın" in low or "altin" in low:
+        if "ağırlıklı" in low or "agirlikli" in low or "ortalama" in low:
+            return "ATORT"
+        return "ATKAP"
+
+    # Hisse
+    if "hisse" in low:
+        return "FHISE"
+
+    # Mevduat
+    if "mevduat" in low:
+        if "usd" in low:
+            return "MEVUS"
+        if "eur" in low:
+            return "MEVEU"
+        return "MEVTL"
+
+    # Kar payi
+    if "kar payı" in low or "kar payi" in low:
+        if "usd" in low:
+            return "KARUS"
+        if "eur" in low:
+            return "KAREU"
+        return "KARTL"
+
+    # TÜFE
+    if "tüfe" in low or "tufe" in low:
+        return "TTUFE"
+
+    # ÖSBA
+    if "ösba" in low or "osba" in low:
+        if "değişken" in low or "degisken" in low:
+            return "ODEGS"
+        return "OSABT"
+
+    # Eurobond
+    if "eurobond" in low:
+        if "usd" in low and "(tl)" in low:
+            return "EUSTL"
+        if "usd" in low:
+            return "EBUSD"
+        if "eur" in low and "(tl)" in low:
+            return "EEUTL"
+        if "eur" in low:
+            return "EBEUR"
+        return "EBUSD"
+
+    # Kira sertifikalari
+    if "kira sertifika" in low:
+        if "özel" in low or "ozel" in low:
+            return "KOZEL"
+        return "KDEVL"
+
+    # DIBS / kamu iç borçlanma
+    if (
+        "dibs" in low
+        or "borçlanma" in low
+        or "borclanma" in low
+        or "kamu iç" in low
+        or "kamu dis" in low
+    ):
+        if "91" in low:
+            return "TD91G"
+        if "182" in low:
+            return "T182G"
+        if "365" in low:
+            return "T365G"
+        if "547" in low:
+            return "T547G"
+        if "kısa" in low or "kisa" in low:
+            return "TKISA"
+        if "orta" in low:
+            return "TORTA"
+        if "uzun" in low:
+            return "TUZUN"
+        if "tüm" in low or "tum" in low:
+            return "TDTUM"
+        return "TD91G"
+
+    return None
 
 
 class KAPScraper:
-    """Selenium Edge ile KAP benchmark scraper.
-
-    Not: KAP fon detay sayfaları genellikle 'Bir Hata Oluştu!' sayfası
-    döndürdüğünden scraping çoğu zaman başarısız olur. Bu durumda
-    None döner ve fallback mapping kullanılır.
-    """
+    """KAP benchmark scraper (HTTP tabanli)."""
 
     def __init__(self, cache_file: Optional[Path] = None, ttl_hours: int = CACHE_TTL_HOURS):
         self.cache_file = cache_file or CACHE_FILE
         self.ttl_hours = ttl_hours
         self.cache_file.parent.mkdir(parents=True, exist_ok=True)
+        self._fund_path_cache: dict[str, str] = {}
 
     def get_cached(self, fund_code: str) -> Optional[list]:
         """Cache'den benchmark verisi al (TTL kontrolü ile)."""
@@ -58,9 +168,13 @@ class KAPScraper:
         if not entry:
             return None
 
-        fetched_at = datetime.fromisoformat(entry.get("fetched_at", ""))
+        try:
+            fetched_at = datetime.fromisoformat(entry.get("fetched_at", ""))
+        except ValueError:
+            return None
+
         if datetime.now() - fetched_at > timedelta(hours=self.ttl_hours):
-            logger.info("Cache süresi dolmus (%s), yeniden çekilecek", fund_code)
+            logger.info("Cache suresi dolmus (%s), yeniden cekilecek", fund_code)
             return None
 
         logger.info("Cache'den alindi (%s): %s benchmark", fund_code, len(entry.get("benchmarks", [])))
@@ -84,169 +198,160 @@ class KAPScraper:
 
         logger.info("Cache'e yazildi (%s): %s benchmark", fund_code, len(benchmarks))
 
-    def scrape_benchmark(self, fund_code: str) -> Optional[list]:
-        """KAP sayfasından benchmark verilerini çekmeyi dener.
+    def _find_fund_slug(self, fund_code: str) -> Optional[str]:
+        """KAP fon listesinden fon koduna ait slug'i bul."""
+        code = fund_code.lower().strip()
+        if code in self._fund_path_cache:
+            return self._fund_path_cache[code]
 
-        KAP fon detay sayfaları genellikle hata döndürdüğünden
-        bu metod çoğu zaman None döner.
+        global _FUND_LIST_HTML
+        if _FUND_LIST_HTML is None:
+            for attempt in range(3):
+                try:
+                    response = requests.get(
+                        KAP_FUND_LIST_URL,
+                        timeout=30,
+                        headers={"User-Agent": "Mozilla/5.0"},
+                    )
+                    if response.status_code == 429:
+                        time.sleep(2 ** attempt)
+                        continue
+                    response.raise_for_status()
+                    _FUND_LIST_HTML = response.content.decode("utf-8", errors="replace")
+                    break
+                except Exception as exc:
+                    logger.warning("KAP fon listesi alinamadi: %s", exc)
+                    time.sleep(1)
+            if _FUND_LIST_HTML is None:
+                return None
+
+        html = _FUND_LIST_HTML
+        pattern = re.compile(
+            r'href="/tr/fon-bilgileri/ozet/(' + re.escape(code) + r'-[^"]+)"',
+            re.IGNORECASE,
+        )
+        match = pattern.search(html)
+        if not match:
+            logger.warning("KAP fon listesinde %s icin slug bulunamadi", fund_code)
+            return None
+
+        slug = match.group(1)
+        self._fund_path_cache[code] = slug
+        return slug
+
+    def scrape_benchmark(self, fund_code: str) -> Optional[list]:
+        """KAP sayfasından benchmark verilerini çeker.
 
         Parameters
         ----------
         fund_code : str
-            TEFAS fon kodu (örn: "MAC")
+            TEFAS fon kodu (orn: "NJR")
 
         Returns
         -------
         list | None
             [{"kod": str, "agirlik": float, "ad": str}, ...] veya None
         """
-        if SKIP_SCRAPING:
-            logger.debug("KAP scraping atlandi (KAP_SKIP_SCRAPING=1)")
+        fund_code = fund_code.upper().strip()
+
+        slug = self._find_fund_slug(fund_code)
+        if not slug:
             return None
 
-        fund_code = fund_code.upper().strip()
-        url = f"https://www.kap.org.tr/tr/fon-bilgileri/genel/{fund_code.lower()}"
+        genel_url = f"https://www.kap.org.tr/tr/fon-bilgileri/genel/{slug}"
 
-        from selenium import webdriver
-        from selenium.webdriver.common.by import By
-        from selenium.webdriver.edge.options import Options
-
-        driver = None
-        try:
-            opts = Options()
-            opts.add_argument("--headless")
-            opts.add_argument("--disable-gpu")
-            opts.add_argument("--no-sandbox")
-            opts.add_argument("--window-size=1920,1080")
-            opts.add_argument("--disable-dev-shm-usage")
-
-            driver = webdriver.Edge(options=opts)
-            driver.set_page_load_timeout(PAGE_LOAD_TIMEOUT_SEC)
-
-            logger.info("KAP sayfasi yükleniyor: %s", url)
-            driver.get(url)
-
-            time.sleep(RENDER_WAIT_SEC)
-
-            # Hata sayfası kontrolü
-            body = driver.find_element(By.TAG_NAME, "body")
-            page_text = body.text
-            if "Bir Hata Oluştu" in page_text or "Hata" in page_text:
-                logger.warning("KAP hata sayfası döndürdü (%s)", fund_code)
-                return None
-
-            # Benchmark/endeks verilerini ara
-            benchmarks = self._parse_benchmarks(driver)
-
-            if benchmarks:
-                logger.info(
-                    "KAP'den benchmark bulundu (%s): %s adet",
-                    fund_code,
-                    len(benchmarks),
+        response = None
+        for attempt in range(3):
+            try:
+                response = requests.get(
+                    genel_url + "?_rsc=1",
+                    timeout=30,
+                    headers={
+                        "RSC": "1",
+                        "Accept": "text/x-component",
+                        "User-Agent": "Mozilla/5.0",
+                    },
                 )
-                self.save_cache(fund_code, benchmarks)
-                return benchmarks
+                if response.status_code == 429:
+                    time.sleep(2 ** attempt + 1)
+                    continue
+                response.raise_for_status()
+                break
+            except Exception as exc:
+                logger.warning("KAP sayfasi alinamadi (%s): %s", fund_code, exc)
+                response = None
+                time.sleep(1)
 
+        if response is None or response.status_code != 200:
+            logger.warning("KAP sayfasi alinamadi (%s)", fund_code)
+            return None
+
+        text = response.content.decode("utf-8", errors="replace")
+
+        pairs = re.findall(
+            r'"karsilastirmaOlcutu":"(.*?)","karsilastirmaOlcutununOrani":"(.*?)"',
+            text,
+        )
+
+        if not pairs:
             logger.warning("KAP sayfasinda benchmark verisi bulunamadi (%s)", fund_code)
             return None
 
-        except Exception as exc:
-            logger.error("KAP scraping hatasi (%s): %s", fund_code, exc)
-            return None
+        # Benchmark ad -> kod eslesmesi
+        from config.benchmarks import BIST_KYD_ENDEXLER
+        from config.yahoo_benchmarks import YAHOO_BENCHMARKS
 
-        finally:
-            if driver:
-                try:
-                    driver.quit()
-                except Exception:
-                    pass
+        name_to_code = {_norm_name(b["ad"]): b["kod"] for b in BIST_KYD_ENDEXLER}
+        name_to_code.update({_norm_name(b["ad"]): b["kod"] for b in YAHOO_BENCHMARKS})
 
-    def _parse_benchmarks(self, driver) -> list:
-        """Driver'daki sayfadan benchmark verilerini parse et."""
         benchmarks = []
+        seen_codes = set()
 
-        # Tablo satırlarını ara
-        rows = driver.find_elements(By.CSS_SELECTOR, "tr")
+        for raw_name, raw_pct in pairs:
+            name = raw_name.strip()
+            normalized = _norm_name(name)
 
-        for row in rows:
-            try:
-                cells = row.find_elements(By.TAG_NAME, "td")
-                if not cells:
-                    continue
+            code = name_to_code.get(normalized)
+            if code is None:
+                # Son çare: contains bazli eslesme
+                for known_name, known_code in name_to_code.items():
+                    if known_name and (known_name in normalized or normalized in known_name):
+                        code = known_code
+                        break
 
-                row_text = " ".join(cell.text for cell in cells).lower()
+            if code is None:
+                code = _map_kap_name_to_code(name)
 
-                if any(kw in row_text for kw in ["endeks", "benchmark", "kıyaslama", "karsilastir", "referans"]):
-                    parsed = self._extract_from_row(cells)
-                    if parsed:
-                        benchmarks.append(parsed)
-
-            except Exception:
+            if not code or code in seen_codes:
                 continue
 
-        # Tabloda bulunamadıysa metin içeriğinde ara
-        if not benchmarks:
-            benchmarks = self._parse_from_text(driver)
+            try:
+                weight = float(raw_pct.strip().replace(",", ".")) / 100.0
+            except ValueError:
+                weight = 1.0
 
-        return benchmarks
+            if weight <= 0:
+                weight = 1.0
 
-    def _extract_from_row(self, cells) -> Optional[dict]:
-        """Bir tablo satırından benchmark bilgisini çıkar."""
-        kod = None
-        agirlik = None
-        ad = None
-
-        for cell in cells:
-            text = cell.text.strip()
-            text_lower = text.lower()
-
-            if not kod:
-                code_match = re.search(r"\b([A-ZÇĞİÖŞÜ]{2,5})\b", text)
-                if code_match:
-                    kod = code_match.group(1)
-
-            if agirlik is None:
-                pct_match = re.search(r"(\d+\.?\d*)\s*%", text)
-                if pct_match:
-                    agirlik = float(pct_match.group(1)) / 100.0
-                else:
-                    decimal_match = re.search(r"\b(0\.\d+)\b", text)
-                    if decimal_match:
-                        agirlik = float(decimal_match.group(1))
-
-            if not ad and any(kw in text_lower for kw in ["endeks", "benchmark", "kıyaslama"]):
-                ad = text
-
-        if kod:
-            return {
-                "kod": kod,
-                "agirlik": agirlik if agirlik is not None else 1.0,
-                "ad": ad or kod,
-            }
-        return None
-
-    def _parse_from_text(self, driver) -> list:
-        """Sayfa metninden benchmark verilerini parse et."""
-        benchmarks = []
-        body = driver.find_element(By.TAG_NAME, "body")
-        text = body.text
-
-        pattern = r"([A-ZÇĞİÖŞÜ]{2,5})\s*[:\-]?\s*(\d+\.?\d*)\s*%"
-        matches = re.findall(pattern, text)
-
-        if matches:
-            total_weight = 0.0
-            for kod, pct in matches:
-                weight = float(pct) / 100.0
-                total_weight += weight
-                benchmarks.append({
-                    "kod": kod,
+            seen_codes.add(code)
+            benchmarks.append(
+                {
+                    "kod": code,
                     "agirlik": weight,
-                    "ad": kod,
-                })
+                    "ad": name,
+                }
+            )
 
-            if total_weight > 0 and abs(total_weight - 1.0) > 0.01:
-                for bm in benchmarks:
-                    bm["agirlik"] /= total_weight
+        if not benchmarks:
+            logger.warning("KAP benchmarklari kodlara eslestirilemedi (%s)", fund_code)
+            return None
 
+        # Agirliklar toplami 0'dan buyukse normalize et (KAP verisi bozuksa)
+        total = sum(b["agirlik"] for b in benchmarks)
+        if total > 0 and abs(total - 1.0) > 0.01:
+            for b in benchmarks:
+                b["agirlik"] /= total
+
+        logger.info("KAP'den benchmark bulundu (%s): %s adet", fund_code, len(benchmarks))
+        self.save_cache(fund_code, benchmarks)
         return benchmarks
