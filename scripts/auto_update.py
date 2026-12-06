@@ -27,6 +27,7 @@ REMOTE = "origin"
 MASTER_BRANCH = "master"
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MASTER_ZIP_URL = f"https://github.com/{REPO_OWNER}/{REPO_NAME}/archive/refs/heads/{MASTER_BRANCH}.zip"
+LATEST_COMMIT_API = f"https://api.github.com/repos/{REPO_OWNER}/{REPO_NAME}/commits/{MASTER_BRANCH}"
 
 PRESERVED_DIRS = {".git", ".venv", "env", "venv", "logs", "__pycache__"}
 PRESERVED_FILE_SUFFIXES = {".pyc", ".pyo", ".parquet", ".log"}
@@ -135,14 +136,31 @@ def copy_zip_contents(source_root: Path) -> None:
             shutil.copy2(source, target)
 
 
+def get_latest_zip_url() -> str:
+    """GitHub API'den son commit SHA'sini alip o commite ait zip URL'sini dondurur.
+
+    API erisilemezse branch zip URL'sine geri doner.
+    """
+    try:
+        with urllib.request.urlopen(LATEST_COMMIT_API, timeout=15) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        sha = data.get("sha")
+        if sha:
+            return f"https://github.com/{REPO_OWNER}/{REPO_NAME}/archive/{sha}.zip"
+    except Exception as exc:
+        log(f"Son commit SHA alinamadi; branch zip kullanilacak. ({exc})")
+    return MASTER_ZIP_URL
+
+
 def zip_fallback_update() -> None:
     log("Git bulunamadi veya bu klasor git repo degil; master.zip fallback kullaniliyor.")
+    zip_url = get_latest_zip_url()
     with tempfile.TemporaryDirectory(prefix="fas-update-") as temp_dir:
         temp_path = Path(temp_dir)
         zip_path = temp_path / "master.zip"
 
         try:
-            urllib.request.urlretrieve(MASTER_ZIP_URL, zip_path)
+            urllib.request.urlretrieve(zip_url, zip_path)
         except (urllib.error.URLError, OSError) as exc:
             log(f"Zip indirilemedi; update atlandi. ({exc})")
             return
@@ -154,10 +172,11 @@ def zip_fallback_update() -> None:
             log(f"Zip acilamadi; update atlandi. ({exc})")
             return
 
-        extracted = temp_path / f"{REPO_NAME}-{MASTER_BRANCH}"
-        if not extracted.exists():
-            log("Zip icinde beklenen proje klasoru bulunamadi; update atlandi.")
+        extracted_candidates = [p for p in temp_path.iterdir() if p.is_dir()]
+        if not extracted_candidates:
+            log("Zip icinde proje klasoru bulunamadi; update atlandi.")
             return
+        extracted = extracted_candidates[0]
 
         try:
             copy_zip_contents(extracted)
