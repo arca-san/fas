@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
+import time
 import subprocess
 import sys
 import tempfile
@@ -27,8 +28,8 @@ REPO_NAME = "fas"
 REMOTE = "origin"
 MASTER_BRANCH = "master"
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-MASTER_ZIP_URL = f"https://github.com/{REPO_OWNER}/{REPO_NAME}/archive/refs/heads/{MASTER_BRANCH}.zip"
-LATEST_COMMIT_API = f"https://api.github.com/repos/{REPO_OWNER}/{REPO_NAME}/commits/{MASTER_BRANCH}"
+MASTER_ZIP_URL = f"https://github.com/{REPO_OWNER}/{REPO_NAME}/archive/refs/heads/{MASTER_BRANCH}.zip?nocache={int(time.time())}"
+LATEST_COMMIT_API = f"https://api.github.com/repos/{REPO_OWNER}/{REPO_NAME}/commits/{MASTER_BRANCH}?nocache={int(time.time())}"
 
 PRESERVED_DIRS = {".git", ".venv", "env", "venv", "logs", "__pycache__"}
 PRESERVED_FILE_SUFFIXES = {".pyc", ".pyo", ".parquet", ".log"}
@@ -147,6 +148,7 @@ def get_latest_zip_url() -> str:
             data = json.loads(response.read().decode("utf-8"))
         sha = data.get("sha")
         if sha:
+            log(f"Son commit SHA alindi: {sha[:12]}")
             return f"https://github.com/{REPO_OWNER}/{REPO_NAME}/archive/{sha}.zip"
     except Exception as exc:
         log(f"Son commit SHA alinamadi; branch zip kullanilacak. ({exc})")
@@ -161,7 +163,16 @@ def zip_fallback_update() -> None:
         zip_path = temp_path / "master.zip"
 
         try:
-            urllib.request.urlretrieve(zip_url, zip_path)
+            request = urllib.request.Request(
+                zip_url,
+                headers={
+                    "User-Agent": "fas-auto-update/1.0",
+                    "Cache-Control": "no-cache, no-store, must-revalidate",
+                    "Pragma": "no-cache",
+                },
+            )
+            with urllib.request.urlopen(request, timeout=60) as response, open(zip_path, "wb") as out:
+                shutil.copyfileobj(response, out)
         except (urllib.error.URLError, OSError) as exc:
             log(f"Zip indirilemedi; update atlandi. ({exc})")
             return
@@ -188,18 +199,41 @@ def zip_fallback_update() -> None:
     log("Zip fallback update tamamlandi.")
 
 
+def _remove_tree(path: Path) -> None:
+    def on_error(func, p, exc_info):
+        try:
+            os.chmod(p, 0o777)
+            func(p)
+        except OSError:
+            pass
+
+    if path.exists():
+        shutil.rmtree(path, onerror=on_error)
+
+
 def cleanup_bytecode() -> None:
     """Eski .pyc/__pycache__ dosyalarini temizle (surum karisikligini onler)."""
+    removed_dirs = 0
+    removed_files = 0
     for root, dirs, files in os.walk(PROJECT_ROOT):
         if "__pycache__" in dirs:
-            shutil.rmtree(Path(root) / "__pycache__", ignore_errors=True)
+            _remove_tree(Path(root) / "__pycache__")
+            removed_dirs += 1
             dirs.remove("__pycache__")
         for name in files:
-            if name.endswith(".pyc"):
+            if name.endswith((".pyc", ".pyo")):
+                target = Path(root) / name
                 try:
-                    (Path(root) / name).unlink(missing_ok=True)
+                    target.unlink(missing_ok=True)
+                    removed_files += 1
                 except OSError:
-                    pass
+                    try:
+                        os.chmod(target, 0o777)
+                        target.unlink(missing_ok=True)
+                        removed_files += 1
+                    except OSError:
+                        pass
+    log(f"Onbellek temizlendi: {removed_dirs} __pycache__, {removed_files} .pyc/.pyo")
 
 
 def main() -> int:
