@@ -1,85 +1,148 @@
-import dash
-from dash import html, dcc
+from datetime import datetime
+
 import dash_bootstrap_components as dbc
+from dash import html
 
 
-def create_navbar() -> dbc.Navbar:
-    return dbc.Navbar(
+def _brand() -> html.A:
+    return html.A(
         [
-            # Mobil hamburger menü
-            dbc.Button(
-                html.I(className="bi bi-list", style={"fontSize": "1.5rem"}),
-                id="mobile-menu-btn",
-                color="light",
-                outline=True,
-                className="d-md-none me-2 border-0",
-                style={"--bs-btn-color": "white"},
-                title="Menüyü aç/kapat",
+            html.Img(
+                src="/assets/logo-fas.svg",
+                alt="",
+                className="fas-brand-mark fas-logo-light",
             ),
-            html.Div(
-                html.Img(
-                    src="/assets/logo.png",
-                    style={"height": "100%", "width": "auto", "maxWidth": "none"},
-                ),
-                style={"height": "100%", "maxWidth": "220px", "overflow": "hidden", "flexShrink": "0"},
+            html.Img(
+                src="/assets/logo-fas-white.svg",
+                alt="",
+                className="fas-brand-mark fas-logo-dark",
             ),
-            html.Span(
-                "Fon Analiz Sistemi",
-                className="text-white fw-semibold ms-2",
-                style={"fontSize": "1.1rem"},
+            html.Span("Fon Analiz Sistemi", className="fas-brand-text"),
+        ],
+        href="/",
+        className="fas-brand",
+    )
+
+
+def create_header() -> html.Header:
+    today = datetime.now().strftime("%d.%m.%Y")
+    return html.Header(
+        [
+            html.Button(
+                html.I(className="bi bi-list"),
+                id="nav-toggle",
+                className="fas-nav-toggle",
+                n_clicks=0,
+                **{"aria-label": "Menüyü aç", "aria-expanded": "false"},
             ),
+            _brand(),
+            html.Span(f"Veri: TEFAS · KAP · {today}", className="fas-header-meta"),
             html.Div(
                 [
-                    dbc.Button(
-                        "❓",
-                        id="onb-open",
-                        color="light",
-                        size="sm",
-                        outline=True,
-                        className="me-1 border-white",
-                        style={"--bs-btn-color": "white", "fontSize": "1.2rem", "padding": "0.2rem 0.5rem"},
-                        title="Yardım",
-                    ),
-                    dbc.Button(
-                        "🌙",
+                    html.Button(
+                        [
+                            html.I(className="bi bi-moon-stars", id="theme-icon"),
+                            html.Span("Karanlık", id="theme-label"),
+                        ],
                         id="theme-toggle",
-                        color="light",
-                        size="sm",
-                        outline=True,
-                        className="border-white",
-                        style={"--bs-btn-color": "white", "fontSize": "1.2rem", "padding": "0.2rem 0.5rem"},
+                        className="fas-theme-toggle",
+                        n_clicks=0,
+                        **{
+                            "aria-label": "Karanlık görünüme geç",
+                            "aria-pressed": "false",
+                            "title": "Görünüm temasını değiştir",
+                        },
                     ),
                 ],
-                className="ms-auto d-flex align-items-center",
+                className="fas-header-actions",
             ),
         ],
-        color="primary",
-        dark=True,
-        className="mb-0 px-3 d-flex align-items-center",
-        style={"height": "56px"},
+        className="fas-header",
     )
 
 
-def create_sidebar_nav() -> dbc.Nav:
-    """Sadece navigasyon linkleri (offcanvas için)."""
-    return dbc.Nav(
-        [
-            dbc.NavLink("Ana Sayfa", href="/", active="exact"),
-            dbc.NavLink("Fon Bulucu", href="/fon-bulucu", active="exact"),
-            dbc.NavLink("Portföy Analizi", href="/portfolio", active="exact"),
-            dbc.NavLink("API", href="/api-docs", active="exact"),
-        ],
-        vertical=True,
-        pills=True,
-        className="mb-3",
-    )
+def _nav_links() -> list:
+    return [
+        html.Div(
+            [
+                html.P("Analiz", className="fas-sidebar-label"),
+                dbc.Nav(
+                    [
+                        dbc.NavLink(
+                            [html.I(className="bi bi-house"), "Ana Sayfa"],
+                            href="/",
+                            active="exact",
+                        ),
+                        dbc.NavLink(
+                            [html.I(className="bi bi-search"), "Fon Bulucu"],
+                            href="/fon-bulucu",
+                            active="exact",
+                        ),
+                        dbc.NavLink(
+                            [html.I(className="bi bi-briefcase"), "Portföy Analizi"],
+                            href="/portfolio",
+                            active="exact",
+                        ),
+                    ],
+                    vertical=True,
+                    className="fas-nav",
+                ),
+            ],
+            className="fas-sidebar-group",
+        ),
+        html.Div(
+            [
+                html.P("Bilgi", className="fas-sidebar-label"),
+                dbc.Nav(
+                    [
+                        dbc.NavLink(
+                            [html.I(className="bi bi-journal-text"), "Metodoloji"],
+                            href="/detayli-bilgi",
+                            active="exact",
+                        ),
+                    ],
+                    vertical=True,
+                    className="fas-nav",
+                ),
+            ],
+            className="fas-sidebar-group",
+        ),
+    ]
 
 
 def create_sidebar() -> html.Div:
-    return html.Div(
-        [
-            create_sidebar_nav(),
-        ],
-        className="p-3",
-        **{"role": "navigation", "aria-label": "Ana navigasyon"},
+    return html.Div(_nav_links(), className="fas-sidebar")
+
+
+def create_mobile_nav() -> dbc.Offcanvas:
+    return dbc.Offcanvas(
+        _nav_links(),
+        id="nav-drawer",
+        title="Menü",
+        is_open=False,
+        placement="start",
+        className="fas-offcanvas",
+        style={"width": "280px"},
     )
+
+
+def create_footer() -> html.Footer:
+    stamp = datetime.now().strftime("%d.%m.%Y %H:%M")
+    year = datetime.now().year
+    return html.Footer(
+        html.Div(
+            [
+                html.Span([html.Strong("FAS"), f" © {year}"]),
+                html.Span("Veri kaynakları: TEFAS, KAP, TLREF"),
+                html.Span(f"Oturum: {stamp}"),
+                html.Span("Yatırım tavsiyesi değildir."),
+                html.A("Metodoloji", href="/detayli-bilgi"),
+            ],
+            className="fas-footer-inner",
+        ),
+        className="fas-footer",
+    )
+
+
+def create_navbar() -> html.Header:
+    return create_header()

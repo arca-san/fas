@@ -466,7 +466,7 @@ def fonlar_gunluk_detay_aralik(fon_tipi: str = "YAT",
 # ============================================================
 #  4) PORTFÖY DAĞILIMI — dagilimSiraliGetirT  ⭐
 # ============================================================
-def fon_portfoy_dagilimi(fon_kodu: str, tarih: Optional[str] = None, fon_tipi: str = "YAT") -> Optional[Dict[str, Any]]:
+def fon_portfoy_dagilimi(fon_kodu: str, tarih: Optional[str] = None) -> Optional[Dict[str, Any]]:
     """Tek fonun portföy dağılımı (kısa kod → yüzde).
 
     POST /api/funds/dagilimSiraliGetirT
@@ -476,7 +476,7 @@ def fon_portfoy_dagilimi(fon_kodu: str, tarih: Optional[str] = None, fon_tipi: s
     """
     t = tarih or _son_isgunu_yyyymmdd()
     body = {
-        "fonTipi": fon_tipi, "fonKodu": None, "aramaMetni": None,
+        "fonTipi": "YAT", "fonKodu": None, "aramaMetni": None,
         "fonTurKod": None, "fonGrubu": None, "sfonTurKod": None,
         "basTarih": t, "bitTarih": t,
         "basSira": 1, "bitSira": 1,
@@ -581,20 +581,16 @@ def fonlar_portfoy_dagilimi_aralik(
 def fonlar_donemsel_getiri(fon_tipi: str = "YAT",
                             bas_tarih: Optional[str] = None,
                             bit_tarih: Optional[str] = None,
-                            fon_tur_kod: Optional[int] = None,
-                            kurucu: Optional[str] = None,
-                            arama_metni: Optional[str] = None) -> List[Dict[str, Any]]:
+                            fon_tur_kod: Optional[int] = None) -> List[Dict[str, Any]]:
     """Tüm fonların dönemsel getiri yüzdeleri (TEK İSTEKTE).
 
     POST /api/funds/fonGetiriBazliBilgiGetir
     bas/bit verilirse: getiriOrani o aralık için döner; verilmezse 1a/3a/6a/yb/1y/3y/5y.
     fon_tur_kod: sfonTuru ile filtreleme (None=tümü).
-    kurucu: kurucuKodu ile filtreleme (None=tümü).
     """
     aralikli = bool(bas_tarih and bit_tarih)
     body = {
-        "dil": "TR", "fonTipi": fon_tipi, "kurucuKodu": kurucu,
-        "aramaMetni": arama_metni,
+        "dil": "TR", "fonTipi": fon_tipi, "kurucuKodu": None,
         "sfonTurKod": fon_tur_kod, "fonTurAciklama": None, "islem": 1,
         "fonTurKod": None, "fonGrubu": None,
         "donemGetiri1a": "0" if aralikli else "1",
@@ -653,8 +649,8 @@ def fon_grup_listesi() -> List[Dict[str, Any]]:
     return _post("/api/funds/fonGrupGetir", {}).get("resultList") or []
 
 
-def fon_tur_listesi(fon_tipi: str = "YAT") -> List[Dict[str, Any]]:
-    return _post("/api/funds/fonTurGetir", {"fonTipi": fon_tipi}).get("resultList") or []
+def fon_tur_listesi() -> List[Dict[str, Any]]:
+    return _post("/api/funds/fonTurGetir", {}).get("resultList") or []
 
 
 def doviz_listesi() -> List[Dict[str, Any]]:
@@ -662,23 +658,20 @@ def doviz_listesi() -> List[Dict[str, Any]]:
 
 
 def tum_fonlar(fon_tipi: str = "YAT") -> List[Dict[str, Any]]:
-    """Tüm fonların kod/ünvan/kurucu listesi.
-    NOT: TEFAS API'si BES (Emeklilik) fonlarını desteklemez.
-    Sadece YAT (Yatırım) fonları döndürülür."""
+    """Tüm fonların kod/ünvan/kurucu listesi."""
     return _post("/api/statistics/tefas/getFplFonList",
-                 {"fonTipi": "YAT"}).get("data") or []
+                 {"fonTipi": fon_tipi}).get("data") or []
 
 
-_fon_list_cache: dict = {}  # {"YAT": [...], "BES": [...]}
+_tum_fonlar_cache: Optional[List[Dict[str, Any]]] = None
 
 
-def get_all_fonlar(fon_tipi: str = None) -> List[Dict[str, Any]]:
-    """Tüm fonları cache'leyerek döndürür."""
-    global _fon_list_cache
-    tip = fon_tipi or "YAT"
-    if tip not in _fon_list_cache:
-        _fon_list_cache[tip] = tum_fonlar(tip)
-    return _fon_list_cache[tip]
+def get_all_fonlar() -> List[Dict[str, Any]]:
+    """Tüm fonları bir kez yükle, cache'le."""
+    global _tum_fonlar_cache
+    if _tum_fonlar_cache is None:
+        _tum_fonlar_cache = tum_fonlar("YAT")
+    return _tum_fonlar_cache
 
 
 def fon_unvan_ara_local(arama: str) -> List[Dict[str, Any]]:

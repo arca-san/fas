@@ -6,7 +6,7 @@ gore karsilastirir.
 """
 
 import dash
-from dash import html, dcc, callback, Output, Input, State, ALL, ClientsideFunction
+from dash import html, dcc, callback, Output, Input, State, ALL
 import dash_bootstrap_components as dbc
 import pandas as pd
 import plotly.graph_objects as go
@@ -16,7 +16,9 @@ import numpy as np
 
 from data.fetchers import _tefas_api
 from data.fetchers.tefas_fetcher import TefasFetcher
-from components.metrics import calculate_fund_metrics
+from components.metrics import calculate_fund_metrics, _max_drawdown
+from components.charts import apply_chart_theme
+from components.format import format_metric
 from config.logger import get_logger
 from config.constants import (
     METRIC_SHARPE, METRIC_SORTINO, METRIC_ALPHA,
@@ -27,7 +29,7 @@ from config.constants import (
 from tlref_scraper import TLREFScraper, TLREFConverter
 
 logger = get_logger(__name__)
-dash.register_page(__name__, path="/fon-bulucu")
+dash.register_page(__name__, path="/fon-bulucu", title="Fon Bulucu · FAS", description="Kategori ve vade seçin; en yüksek getirili fonları yönetici metrikleriyle karşılaştırın.", image="og-image.png")
 
 # ── Fon türlerini yükle ────────────────────────────────────────────
 try:
@@ -68,150 +70,220 @@ def _max_period_days(period_key: str) -> int:
 
 # ── Favoriler ────────────────────────────────────────────────────────
 def _is_fav(kod: str, fav_list: list) -> bool:
-    favs = fav_list if fav_list is not None else ["NJR"]
-    return kod in favs
+    return kod in (fav_list or [])
 
 
-def _fmt_fav_btn(kod: str, fav_list: list) -> html.Span:
+def _fmt_fav_btn(kod: str, fav_list: list) -> html.Button:
     is_fav = _is_fav(kod, fav_list)
-    star = "⭐" if is_fav else "☆"
-    return html.Span(
-        star,
+    icon = "bi-star-fill" if is_fav else "bi-star"
+    return html.Button(
+        html.I(className=f"bi {icon}"),
         id={"type": "fb-fav", "index": kod},
-        className="fav-star",
-        style={"cursor": "pointer", "fontSize": "1.1em"},
+        className=f"fas-favorite{' is-active' if is_fav else ''}",
         n_clicks=0,
-        **{"role": "button", "aria-label": "Favorilere ekle/çıkar"},
+        **{
+            "aria-label": f"{kod} fonunu favorilerden çıkar" if is_fav else f"{kod} fonunu favorilere ekle",
+            "aria-pressed": "true" if is_fav else "false",
+        },
     )
 
 
 # ── Info bar ────────────────────────────────────────────────────────
-info_bar = dbc.Alert([
-    "⚠ Burada yer alan bilgiler güncel olmayabilir ve 6362 sayılı Sermaye Piyasası Kanunu gereğince yatırım tavsiyesi olarak değerlendirilemez.",
-], color="warning", dismissable=False, className="py-2 mb-3", style={"fontSize": "0.9em"})
-
-
-# ── Layout ──────────────────────────────────────────────────────────
-layout = dbc.Container([
-    info_bar,
-    dcc.Store(id="fav-store", storage_type="local"),
-    dcc.Store(id="fb-cache"),
-
-    dbc.Row([
-        dbc.Col([
-            dbc.Card([
-                dbc.CardBody([
-                    html.H5("Kategori", className="card-title"),
-                    dcc.Dropdown(
-                        id="fb-kategori",
-                        options=[
-                            {"label": t["sfonTurAciklama"], "value": t["sfonTuru"]}
-                            for t in _FON_TURLERI
-                        ],
-                        placeholder="Kategori seçin...",
-                        clearable=False,
-                    ),
-                ])
-            ], className="h-100 mb-3"),
-        ], xs=12, md=4),
-
-        dbc.Col([
-            dbc.Card([
-                dbc.CardBody([
-                    html.H5("Vade", className="card-title"),
-                    dbc.RadioItems(
-                        id="fb-vade",
-                        className="fb-vade-radio",
-                        options=[
-                            {"label": "1 Ay", "value": "1a"},
-                            {"label": "3 Ay", "value": "3a"},
-                            {"label": "6 Ay", "value": "6a"},
-                            {"label": "Yılbaşı", "value": "yb"},
-                            {"label": "1 Yıl", "value": "1y"},
-                            {"label": "3 Yıl", "value": "3y"},
-                            {"label": "5 Yıl", "value": "5y"},
-                        ],
-                        value=_DEFAULT_PERIOD,
-                        inline=True,
-                    ),
-                ])
-            ], className="h-100 mb-3"),
-        ], xs=12, md=4),
-
-        dbc.Col([
-            dbc.Card([
-                dbc.CardBody([
-                    html.H5("Arama", className="card-title"),
-                    dbc.Button(
-                        "Fonları Bul",
-                        id="fb-ara-btn",
-                        color="primary",
-                        className="w-100",
-                        n_clicks=0,
-                    ),
-                    html.Div(id="fb-durum", className="mt-2 text-info"),
-                ])
-            ], className="h-100 mb-3"),
-        ], xs=12, md=4),
-    ], className="align-items-stretch"),
-
-    html.Div(id="fb-sonuclar", style={"display": "none"}, children=[
-        dbc.Card([
-            dbc.CardBody([
-                html.Div(id="fb-tavsiye", className="mb-3"),
-                dbc.Row([
-                    dbc.Col(html.Small("Sıralama:", className="text-muted me-2"), xs="auto"),
-                    dbc.Col(
-                        dcc.Dropdown(
-                            id="fb-sort",
-                            className="fb-sort-dropdown",
-                            options=[
-                                {"label": "Varsayılan (Getiri)", "value": "getiri"},
-                                {"label": "Sharpe Oranı", "value": "sharpe"},
-                                {"label": "Alfa", "value": "alpha"},
-                                {"label": "Sortino Oranı", "value": "sortino"},
-                                {"label": "Volatilite", "value": "vol"},
-                                {"label": "Maksimum Düşüş", "value": "dd"},
-                            ],
-                            value="getiri",
-                            clearable=False,
-                            style={"maxWidth": "250px"},
-                        ),
-                        xs=4,
-                    ),
-                ], className="mb-2 align-items-center"),
-                dcc.Loading(id="loading-fb-tablo", type="default", children=html.Div(id="fb-tablo")),
-            ])
-        ], className="mb-3"),
-        dbc.Card([
-            dbc.CardBody([
-                html.H5("Getiri Karşılaştırması", className="card-title"),
-                dcc.Loading(
-                    dcc.Graph(id="fb-grafik", config={"displayModeBar": True}),
-                ),
-            ])
-        ]),
-    ]),
-], fluid=True)
-
-
-# Fon tipi değişince kategori listesini güncelle
-@callback(
-    Output("fb-kategori", "options"),
-    Input("fon-tipi-store", "data"),
+info_bar = dbc.Alert(
+    [
+        html.I(className="bi bi-info-circle me-2"),
+        "Seçtiğiniz kategoride belirlediğiniz vadede en yüksek getirili fonları, "
+        "fon yöneticisi başarı metriklerine (Alpha, Sharpe, Information Ratio) göre karşılaştırın.",
+        html.A(
+            " Metodoloji",
+            href="/detayli-bilgi",
+            className="alert-link ms-1",
+        ),
+    ],
+    color="info",
+    dismissable=False,
+    className="py-2 mb-4",
 )
-def update_kategori_options(fon_tipi):
-    fon_tipi = fon_tipi or "YAT"
-    try:
-        turler = _tefas_api.fon_tur_listesi()
-    except Exception:
-        turler = _FON_TURLERI  # fallback
-    return [{"label": t["sfonTurAciklama"], "value": t["sfonTuru"]} for t in turler]
+
+layout = dbc.Container(
+    [
+        dcc.Store(id="fav-store", storage_type="local"),
+        dcc.Store(id="fb-cache"),
+        html.Div(
+            [
+                html.H1("Fon Bulucu"),
+                html.P(
+                    "Kategori ve vade seçin; en yüksek getirili fonları yönetici "
+                    "metrikleriyle karşılaştırın.",
+                    className="fas-lead",
+                ),
+            ],
+            className="fas-page-header",
+        ),
+        info_bar,
+        dbc.Card(
+            [
+                dbc.CardBody(
+                    [
+                        dbc.Row(
+                            [
+                                dbc.Col(
+                                    [
+                                        html.Label("Kategori", className="fas-label", htmlFor="fb-kategori"),
+                                        dcc.Dropdown(
+                                            id="fb-kategori",
+                                            options=[
+                                                {"label": t["sfonTurAciklama"], "value": t["sfonTuru"]}
+                                                for t in _FON_TURLERI
+                                            ],
+                                            placeholder="Kategori seçin...",
+                                            clearable=False,
+                                        ),
+                                    ],
+                                    xs=12,
+                                    lg=4,
+                                ),
+                                dbc.Col(
+                                    [
+                                        html.Fieldset(
+                                            [
+                                                html.Legend("Vade", className="fas-label"),
+                                                dbc.RadioItems(
+                                                    id="fb-vade",
+                                                    options=[
+                                                        {"label": "1 Ay", "value": "1a"},
+                                                        {"label": "3 Ay", "value": "3a"},
+                                                        {"label": "6 Ay", "value": "6a"},
+                                                        {"label": "Yılbaşı", "value": "yb"},
+                                                        {"label": "1 Yıl", "value": "1y"},
+                                                        {"label": "3 Yıl", "value": "3y"},
+                                                        {"label": "5 Yıl", "value": "5y"},
+                                                    ],
+                                                    value=_DEFAULT_PERIOD,
+                                                    inline=True,
+                                                    className="fas-chips",
+                                                ),
+                                            ],
+                                            className="fas-fieldset",
+                                        ),
+                                    ],
+                                    xs=12,
+                                    lg=4,
+                                ),
+                                dbc.Col(
+                                    [
+                                        html.Label("Sıralama", className="fas-label", htmlFor="fb-sort"),
+                                        dbc.Select(
+                                            id="fb-sort",
+                                            options=[
+                                                {"label": "Getiri", "value": "getiri"},
+                                                {"label": "Sharpe oranı", "value": "sharpe"},
+                                                {"label": "Alpha", "value": "alpha"},
+                                                {"label": "Sortino oranı", "value": "sortino"},
+                                                {"label": "Volatilite", "value": "vol"},
+                                                {"label": "Maksimum düşüş", "value": "dd"},
+                                            ],
+                                            value="getiri",
+                                        ),
+                                    ],
+                                    xs=12,
+                                    lg=2,
+                                ),
+                                dbc.Col(
+                                    [
+                                        dbc.Button(
+                                            [html.I(className="bi bi-search"), "Fonları Bul"],
+                                            id="fb-ara-btn",
+                                            color="primary",
+                                            className="w-100",
+                                            n_clicks=0,
+                                        ),
+                                    ],
+                                    xs=12,
+                                    lg=2,
+                                    className="d-flex align-items-end",
+                                ),
+                            ],
+                            className="g-3 align-items-end",
+                        ),
+                        html.Div(
+                            id="fb-durum",
+                            className="fas-status mt-3",
+                            role="status",
+                            **{"aria-live": "polite"},
+                        ),
+                    ]
+                )
+            ],
+            className="fas-panel mb-4",
+        ),
+        html.Div(
+            [
+                html.I(className="bi bi-funnel"),
+                html.P("Filtre seçerek başlayın", className="fas-empty-title"),
+                html.P(
+                    "Kategori ve vade seçip Fonları Bul’a basın. Sonuçlar özet, tablo ve "
+                    "getiri karşılaştırması olarak görünecek.",
+                    className="fas-empty-text",
+                ),
+            ],
+            id="fb-empty",
+            className="fas-empty",
+        ),
+        html.Div(
+            id="fb-sonuclar",
+            style={"display": "none"},
+            children=[
+                html.Div(id="fb-summary", className="fas-summary-strip mb-3"),
+                dbc.Card(
+                    [
+                        dbc.CardBody(
+                            [
+                                html.H2("Fon karşılaştırması", className="fas-panel-title"),
+                                html.Div(id="fb-tavsiye", className="mb-3"),
+                                dcc.Loading(
+                                    id="loading-fb-tablo",
+                                    type="default",
+                                    children=html.Div(id="fb-tablo"),
+                                ),
+                            ]
+                        )
+                    ],
+                    className="fas-panel mb-4",
+                ),
+                dbc.Card(
+                    [
+                        dbc.CardBody(
+                            [
+                                html.H2("Getiri karşılaştırması", className="fas-panel-title"),
+                                html.P(
+                                    "Seçili vadede fonların yüzde getirisi.",
+                                    className="fas-panel-subtitle",
+                                ),
+                                dcc.Loading(
+                                    dcc.Graph(
+                                        id="fb-grafik",
+                                        config={"displayModeBar": False, "responsive": True},
+                                    ),
+                                ),
+                            ]
+                        )
+                    ],
+                    className="fas-panel",
+                ),
+            ],
+        ),
+    ],
+    fluid=True,
+    className="px-0",
+)
 
 
 # ── Callback: arama ─────────────────────────────────────────────────
 @callback(
     Output("fb-sonuclar", "style"),
+    Output("fb-empty", "style"),
+    Output("fb-summary", "children"),
     Output("fb-cache", "data"),
     Output("fb-grafik", "figure"),
     Output("fb-durum", "children"),
@@ -220,26 +292,26 @@ def update_kategori_options(fon_tipi):
     State("fb-vade", "value"),
     State("fb-sort", "value"),
     State("theme-store", "data"),
-    State("fon-tipi-store", "data"),
     prevent_initial_call=True,
 )
-def fonlari_bul(n_clicks, kategori_kod, vade, sort_key, theme, fon_tipi):
+def fonlari_bul(n_clicks, kategori_kod, vade, sort_key, theme):
     if not kategori_kod:
-        return {"display": "none"}, None, go.Figure(), "Lütfen bir kategori seçin."
-    fon_tipi = fon_tipi or "YAT"
+        return {"display": "none"}, {"display": "flex"}, None, None, go.Figure(), "Lütfen bir kategori seçin."
 
     period_field = PERIOD_FIELD_MAP.get(vade, "getiri1y")
     period_label = PERIOD_LABELS.get(vade, vade)
 
     # 1. Tüm fon getirilerini çek (kategori filtresiyle)
     try:
-        fonlar = _tefas_api.fonlar_donemsel_getiri(fon_tipi=fon_tipi, fon_tur_kod=kategori_kod, kurucu=None)
+        fonlar = _tefas_api.fonlar_donemsel_getiri(fon_tipi="YAT", fon_tur_kod=kategori_kod)
     except Exception as exc:
         logger.warning("Fon getirileri cekilemedi: %s", exc)
-        return {"display": "none"}, None, go.Figure(), f"Veri alinamadi: {exc}"
+        return {"display": "none"}, {"display": "flex"}, None, None, go.Figure(), \
+            "Veriye ulaşılamadı. TEFAS yanıt vermiyor olabilir."
 
     if not fonlar:
-        return {"display": "none"}, None, go.Figure(), "Bu kategoride fon bulunamadi."
+        return {"display": "none"}, {"display": "flex"}, None, None, go.Figure(), \
+            "Bu kategoride fon bulunamadı."
 
     # 2. Getirisi olan fonlari filtrele ve sirala
     fon_list = []
@@ -250,7 +322,8 @@ def fonlari_bul(n_clicks, kategori_kod, vade, sort_key, theme, fon_tipi):
     fon_list.sort(key=lambda x: x[2], reverse=True)
 
     if not fon_list:
-        return {"display": "none"}, None, go.Figure(), f"Bu vadede ({period_label}) getiri verisi olan fon bulunamadi."
+        return {"display": "none"}, {"display": "flex"}, None, None, go.Figure(), \
+            f"Bu vadede ({period_label}) getiri verisi olan fon bulunamadı."
 
     # En fazla 10 fon
     top_fonlar = fon_list[:10]
@@ -279,7 +352,8 @@ def fonlari_bul(n_clicks, kategori_kod, vade, sort_key, theme, fon_tipi):
                     logger.warning("Veri cekme hatasi %s: %s", kod, exc)
 
         if not fund_dict:
-            return {"display": "none"}, None, go.Figure(), "Fon verileri cekilemedi."
+            return {"display": "none"}, {"display": "flex"}, None, None, go.Figure(), \
+                "Fon verileri çekilemedi."
 
         # Risksiz getiri ve market benchmark
         first_df = list(fund_dict.values())[0]
@@ -295,7 +369,8 @@ def fonlari_bul(n_clicks, kategori_kod, vade, sort_key, theme, fon_tipi):
         metrics = calculate_fund_metrics(fund_dict, rf_daily, market_prices)
 
         if not metrics:
-            return {"display": "none"}, None, go.Figure(), "Metrikler hesaplanamadi."
+            return {"display": "none"}, {"display": "flex"}, None, None, go.Figure(), \
+                "Metrikler hesaplanamadı."
 
         # Sıralama
         SORT_MAP = {
@@ -322,24 +397,55 @@ def fonlari_bul(n_clicks, kategori_kod, vade, sort_key, theme, fon_tipi):
             "period_field": period_field,
             "period_label": period_label,
         }
-        durum = f"Seçilen zaman aralığına ({period_label}) göre en yüksek getiriyi sağlamış {len(top_fonlar)} fon getirildi"
+        try:
+            son_tarih = max(pd.to_datetime(df["tarih"]).max() for df in fund_dict.values())
+            veri_notu = f" · Veri: {son_tarih.strftime('%d.%m.%Y')}"
+        except Exception:
+            veri_notu = ""
+        durum = f"{period_label} vadede en yüksek getirili {len(top_fonlar)} fon listelendi{veri_notu}."
+        summary = _build_summary_strip(top_fonlar, period_label)
 
-        return {"display": "block"}, cached, fig, durum
-    except Exception as exc:
+        return {"display": "block"}, {"display": "none"}, summary, cached, fig, durum
+    except Exception:
         logger.exception("Fon bulucu hatasi")
-        return {"display": "none"}, None, go.Figure(), f"Hata: {exc}"
+        return {"display": "none"}, {"display": "flex"}, None, None, go.Figure(), \
+            "Analiz tamamlanamadı. Lütfen yeniden deneyin."
 
 
-# ── Callback: tablo render (cache + favoriler + sıralama) ──────────
+def _build_summary_strip(top_fonlar, period_label):
+    if not top_fonlar:
+        return None
+    best = top_fonlar[0]
+    average = sum(f[2] for f in top_fonlar) / len(top_fonlar)
+    items = [
+        ("Fon", str(len(top_fonlar))),
+        ("Dönem", period_label),
+        ("En iyi getiri", f"{best[0]} · %{best[2]:.2f}".replace(".", ",")),
+        ("Ortalama", f"%{average:.2f}".replace(".", ",")),
+    ]
+    return html.Div(
+        [
+            html.Div(
+                [
+                    html.Span(label, className="fas-summary-strip-label"),
+                    html.Span(value, className="fas-summary-strip-value"),
+                ],
+                className="fas-summary-strip-item",
+            )
+            for label, value in items
+        ],
+        className="fas-summary-strip-inner",
+    )
+
+
 @callback(
     Output("fb-tablo", "children"),
     Output("fb-tavsiye", "children"),
     Input("fb-cache", "data"),
-    Input("fb-sort", "value"),
     Input("fav-store", "data"),
     prevent_initial_call=True,
 )
-def render_table(cached, sort_key, fav_data):
+def render_table(cached, fav_data):
     if not cached:
         return html.Div(), html.Div()
 
@@ -347,165 +453,156 @@ def render_table(cached, sort_key, fav_data):
     metrics = cached["metrics"]
     fon_unvan_map = cached["fon_unvan_map"]
     period_label = cached["period_label"]
-    period_field = cached["period_field"]
 
-    # Sıralama uygula
-    SORT_MAP = {
-        "getiri": (lambda x: x[2], True),
-        "sharpe": (lambda x: metrics.get(x[0], {}).get(METRIC_SHARPE, -9999), True),
-        "alpha":  (lambda x: metrics.get(x[0], {}).get(METRIC_ALPHA, -9999), True),
-        "sortino":(lambda x: metrics.get(x[0], {}).get(METRIC_SORTINO, -9999), True),
-        "vol":    (lambda x: metrics.get(x[0], {}).get(METRIC_VOLATILITY, 9999), False),
-        "dd":     (lambda x: metrics.get(x[0], {}).get(METRIC_MAX_DRAWDOWN, 9999), False),
-    }
-    if sort_key in SORT_MAP:
-        key_fn, reverse = SORT_MAP[sort_key]
-        top_fonlar = sorted(top_fonlar, key=key_fn, reverse=reverse)
+    table = _build_fon_table(
+        top_fonlar, metrics, cached["period_field"], period_label, fon_unvan_map, fav_data
+    )
 
-    table = _build_fon_table(top_fonlar, metrics, period_field, period_label, fon_unvan_map, fav_data)
-
-    # Sıralama etiketini belirle
-    sort_labels = {
-        "getiri": "en yüksek getiri",
-        "sharpe": "en yüksek Sharpe Oranı",
-        "alpha": "en yüksek Alfa",
-        "sortino": "en yüksek Sortino Oranı",
-        "vol": "en düşük Volatilite",
-        "dd": "en düşük Maksimum Düşüş",
-    }
-    sort_text = sort_labels.get(sort_key, "getiri")
-
-    tavsiye = html.Div([
-        html.H5(f"📊 {len(top_fonlar)} Fon Karşılaştırması", className="mb-2"),
-        html.P(
-            f"Seçili dönemde ({period_label}) {sort_text} göre sıralanmıştır. "
-            "Fon yöneticisi başarısını değerlendirmek için Alfa, Sharpe ve Enformasyon Oranı metriklerine "
-            "odaklanmanız önerilir.",
-            className="text-muted", style={"fontSize": "0.9em"},
-        ),
-    ])
+    tavsiye = html.P(
+        f"Seçili dönem ({period_label}) için en yüksek getirili fonlar listelenmiştir. "
+        "Sütun başlıklarına tıklayarak sıralayabilirsiniz. Fon yöneticisi başarısını "
+        "değerlendirmek için Alpha, Sharpe ve Information Ratio metriklerine odaklanın.",
+        className="fas-help-text",
+    )
     return table, tavsiye
 
 
-# ── Helper: fon tablosu ─────────────────────────────────────────────
 def _build_fon_table(top_fonlar, metrics, period_field, period_label, fon_unvan_map, fav_list=None):
     metric_keys = [
-        METRIC_SHARPE, METRIC_ALPHA, METRIC_INFORMATION_RATIO,
-        METRIC_SORTINO, METRIC_ANNUALIZED_RETURN,
-        METRIC_VOLATILITY, METRIC_MAX_DRAWDOWN,
+        METRIC_SHARPE,
+        METRIC_ALPHA,
+        METRIC_INFORMATION_RATIO,
+        METRIC_SORTINO,
+        METRIC_ANNUALIZED_RETURN,
+        METRIC_VOLATILITY,
+        METRIC_MAX_DRAWDOWN,
     ]
-    headers = [html.Th(""), html.Th("Fon"), html.Th("Derece"), html.Th("Tip")]
+    headers = [html.Th("", scope="col"), html.Th("Fon", scope="col")]
     tooltip_components = []
     for idx, mk in enumerate(metric_keys):
         desc = METRIC_DESCRIPTIONS.get(mk, "")
         header_id = f"fb-hdr-{idx}"
         if desc:
-            headers.append(html.Th([
-                mk,
-                html.Span("?", id=header_id, className="ms-1 text-muted fb-hdr-help"),
-            ]))
-            tooltip_components.append(dbc.Tooltip(desc, target=header_id, placement="top"))
+            headers.append(
+                html.Th(
+                    [
+                        mk,
+                        html.Button(
+                            html.I(className="bi bi-question-circle"),
+                            id=header_id,
+                            className="fas-help ms-1",
+                            **{"aria-label": f"{mk} açıklaması"},
+                        ),
+                    ],
+                    scope="col",
+                )
+            )
+            tooltip_components.append(
+                dbc.Tooltip(desc, target=header_id, placement="top", trigger="hover focus")
+            )
         else:
-            headers.append(html.Th(mk))
+            headers.append(html.Th(mk, scope="col"))
 
-    # Her metrikte en iyi değeri bul
     best_vals = {}
     for mk in metric_keys:
         vals = [(kod, m.get(mk)) for kod, m in metrics.items() if m.get(mk) is not None]
         if vals:
-            higher_better = mk in (METRIC_SHARPE, METRIC_ALPHA, METRIC_INFORMATION_RATIO,
-                                   METRIC_SORTINO, METRIC_ANNUALIZED_RETURN)
+            higher_better = mk in (
+                METRIC_SHARPE,
+                METRIC_ALPHA,
+                METRIC_INFORMATION_RATIO,
+                METRIC_SORTINO,
+                METRIC_ANNUALIZED_RETURN,
+            )
             best_vals[mk] = max(vals, key=lambda x: x[1]) if higher_better else min(vals, key=lambda x: x[1])
 
     rows = []
-    total_fon = len(top_fonlar)  # tüm fon sayısı (percentile için)
     for i, (kod, unvan, getiri) in enumerate(top_fonlar):
         m = metrics.get(kod, {})
         is_first = i == 0
-        rank_pct = round((i + 1) / max(total_fon, 1) * 100, 1)
-        row_class = ""
         fav_btn = _fmt_fav_btn(kod, fav_list)
-        cells = [html.Td(fav_btn, className="fb-cell-center", style={"width": "36px"})]
-        cells.append(html.Td(html.Strong(kod) if is_first else kod, className="fb-cell-center"))
-        cells.append(html.Td(
-            f"Top %{rank_pct}",
-            className="fb-rank-best" if is_first else "fb-rank-other",
-        ))
-        # Katılım/Serbest etiketi
-        unvan_lower = unvan.lower()
-        if "katilim" in unvan_lower or "katılım" in unvan_lower:
-            cells.append(html.Td(html.Span("KATILIM", className="badge bg-success fb-badge-sm"), className="fb-cell-center"))
-        elif "serbest" in unvan_lower:
-            cells.append(html.Td(html.Span("SERBEST", className="badge bg-warning text-dark fb-badge-sm"), className="fb-cell-center"))
-        elif "surdurulebilir" in unvan_lower or "sürdürülebilir" in unvan_lower or "esg" in unvan_lower:
-            cells.append(html.Td(html.Span("ESG", className="badge bg-success fb-badge-sm"), className="fb-cell-center"))
-        elif "borsa yatirim" in unvan_lower or "byf" in unvan_lower or "etf" in unvan_lower:
-            cells.append(html.Td(html.Span("BYF", className="badge bg-info fb-badge-sm"), className="fb-cell-center"))
-        else:
-            cells.append(html.Td("", className="fb-cell-center"))
+        cells = [
+            html.Td(fav_btn, className="text-center", style={"width": "44px"}),
+            html.Th(html.Strong(kod) if is_first else kod, scope="row"),
+        ]
         for mk in metric_keys:
-            val = m.get(mk, "-")
-            is_best = best_vals.get(mk) and best_vals[mk][0] == kod
-            cell_class = "fb-cell-best" if is_best else "fb-cell-center"
-            cells.append(html.Td(f"{val}", className=cell_class))
-        rows.append(html.Tr(cells, className=row_class))
+            value = format_metric(mk, m.get(mk))
+            is_best = bool(best_vals.get(mk) and best_vals[mk][0] == kod)
+            if is_best:
+                cells.append(
+                    html.Td(
+                        [
+                            html.I(className="bi bi-arrow-up-right me-1"),
+                            value,
+                        ],
+                        className="fas-num fas-cell-best",
+                        **{"aria-label": f"{mk}: {value}, en iyi"},
+                    )
+                )
+            else:
+                cells.append(html.Td(value, className="fas-num"))
+        rows.append(html.Tr(cells))
 
     return html.Div(
-        tooltip_components + [
-            dbc.Table(
-                [html.Thead(html.Tr(headers)), html.Tbody(rows)],
-                striped=True, bordered=True, hover=True, size="sm", responsive=True,
-                className="fb-table",
+        [
+            html.Div(
+                dbc.Table(
+                    [
+                        html.Caption("Fon karşılaştırma tablosu", className="visually-hidden"),
+                        html.Thead(html.Tr(headers)),
+                        html.Tbody(rows),
+                    ],
+                    striped=True,
+                    hover=True,
+                    size="sm",
+                    className="mb-0",
+                ),
+                className="fas-table-scroll",
             ),
-            html.Small("⭐ renkli değerler o metrikte en iyi performansı gösterir.",
-                       className="text-muted d-block mt-1", style={"fontSize": "0.8em"}),
+            html.Div(
+                [
+                    html.I(className="bi bi-arrow-up-right"),
+                    "Yeşil ve oklu değerler o metrikte en iyi performansı gösterir.",
+                ],
+                className="fas-table-note",
+            ),
         ]
+        + tooltip_components
     )
 
 
-# ── Helper: bar chart ───────────────────────────────────────────────
 def _build_bar_chart(top_fonlar, period_field, period_label, fon_kodlari, theme="light"):
+    theme = "dark" if theme == "dark" else "light"
     kod_list = [f[0] for f in top_fonlar]
     getiri_list = [f[2] for f in top_fonlar]
-    is_dark = theme == "dark"
-
-    # Tema uyumlu renkler
-    if is_dark:
-        pozitif_renk = "#2ecc71"
-        negatif_renk = "#e74c3c"
-        birinci_renk = "#bb86fc"
-        text_color = "#e0e0e0"
+    if theme == "dark":
+        positive, negative, accent = "#4ade80", "#f87171", "#60a5fa"
     else:
-        pozitif_renk = "#2ca02c"
-        negatif_renk = "#d62728"
-        birinci_renk = "#1f77b4"
-        text_color = "#212529"
+        positive, negative, accent = "#15803d", "#b91c1c", "#1d4ed8"
+    colors = [positive if g > 0 else negative for g in getiri_list]
+    if colors:
+        colors[0] = accent
 
-    renkler = [pozitif_renk if g > 0 else negatif_renk for g in getiri_list]
-    renkler[0] = birinci_renk  # en iyi fon ayri renk
-
-    fig = go.Figure(data=[
-        go.Bar(
-            x=kod_list,
-            y=getiri_list,
-            marker_color=renkler,
-            marker_line=dict(width=0),
-            text=[f"%{g:.2f}" for g in getiri_list],
-            textposition="outside",
-            textfont=dict(color=text_color, size=11),
-        )
-    ])
+    fig = go.Figure(
+        data=[
+            go.Bar(
+                x=kod_list,
+                y=getiri_list,
+                marker_color=colors,
+                text=[f"%{g:.2f}".replace(".", ",") for g in getiri_list],
+                textposition="outside",
+                cliponaxis=False,
+            )
+        ]
+    )
     fig.update_layout(
-        title=f"Dönemsel Getiri Karşılaştırması ({period_label})",
+        title="",
         xaxis_title="Fon",
         yaxis_title="Getiri (%)",
-        template="plotly_dark" if is_dark else "plotly_white",
-        hovermode="x unified",
-        margin=dict(l=40, r=40, t=60, b=40),
-        xaxis=dict(tickangle=-30),
-        bargap=0.2,
+        hovermode="x",
+        bargap=0.35,
     )
-    return fig
+    return apply_chart_theme(fig, theme)
 
 
 # ── Helper: TLREF ───────────────────────────────────────────────────
@@ -566,7 +663,7 @@ def _load_market_for_category(fon_kodlari: list, fon_unvan_map: dict) -> pd.Seri
 
 # ── Callback: favori toggle ──────────────────────────────────────────
 @callback(
-    Output("fav-store", "data", allow_duplicate=True),
+    Output("fav-store", "data"),
     Input({"type": "fb-fav", "index": ALL}, "n_clicks"),
     State("fav-store", "data"),
     prevent_initial_call=True,
@@ -575,7 +672,7 @@ def toggle_fav(n_clicks_list, fav_data):
     if not dash.callback_context.triggered_id:
         return fav_data
     kod = dash.callback_context.triggered_id["index"]
-    favs = list(fav_data if fav_data is not None else ["NJR"])
+    favs = list(fav_data or [])
     if kod in favs:
         favs.remove(kod)
     else:
@@ -583,15 +680,4 @@ def toggle_fav(n_clicks_list, fav_data):
     return favs
 
 
-# ── Clientside: bar chart re-theming on theme toggle ──────────────────
-dash.clientside_callback(
-    ClientsideFunction(
-        namespace='clientside',
-        function_name='update_fonbulucu_charts'
-    ),
-    Output("fb-grafik", "figure", allow_duplicate=True),
-    Input("theme-store", "data"),
-    State("fb-grafik", "figure"),
-    prevent_initial_call=True,
-)
 

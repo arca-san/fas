@@ -5,7 +5,7 @@ Portföy Analizi — birden çok dönemde fon metriklerini karşılaştırma.
 """
 
 import dash
-from dash import html, dcc, callback, Output, Input, State, ALL, ClientsideFunction
+from dash import html, dcc, callback, Output, Input, State, ALL
 import dash_bootstrap_components as dbc
 import dash_mantine_components as dmc
 from datetime import date, timedelta
@@ -21,18 +21,8 @@ from components.metrics import (
     calculate_mix_metrics,
     get_fund_benchmarks,
 )
-from components.charts import create_price_chart, create_efficient_frontier_chart, create_portfolio_distribution_chart, create_monte_carlo_chart, create_backtest_chart, create_rebalancing_chart, create_goal_projection_chart, create_style_drift_chart, create_factor_loading_chart, create_stress_test_chart, create_brinson_chart
-from components.optimizer import (
-    compute_covariance_matrix, compute_expected_returns,
-    max_sharpe_portfolio, min_variance_portfolio, risk_parity_portfolio,
-    efficient_frontier_points, simulate_rebalancing, walk_forward_backtest,
-    monte_carlo_simulation, monte_carlo_stats, goal_based_projection,
-)
-from components.attribution import (
-    te_decomposition, fama_french_regression, construct_simple_factors,
-    rbsa_analysis, style_drift_tracking, run_stress_test_batch,
-    brinson_attribution,
-)
+from components.charts import create_price_chart
+from components.format import format_metric
 from config.logger import get_logger
 from config.benchmarks import benchmark_koda_gore, all_benchmark_options, get_benchmark_data
 from config.constants import (
@@ -49,12 +39,10 @@ from config.constants import (
     METRIC_TREYNOR,
     METRIC_DESCRIPTIONS,
 )
-from data.dao import save_portfolio, list_portfolios, delete_portfolio
-from flask_login import current_user
 from tlref_scraper import TLREFScraper, TLREFConverter
 
 logger = get_logger(__name__)
-dash.register_page(__name__, path="/portfolio")
+dash.register_page(__name__, path="/portfolio", title="Portföy Analizi · FAS", description="Fonları, kıyas ölçütlerini ve dönemleri tek tabloda karşılaştırın; portföy risk-getiri profilini görün.", image="og-image.png")
 
 # ── Tüm fonları yükle ────────────────────────────────────────────────
 try:
@@ -129,9 +117,9 @@ def _get_period_dates(period_key: str, end_date: date):
 # ── Mix Benchmark Modal ──────────────────────────────────────────────
 mix_modal = dbc.Modal(
     [
-        dbc.ModalHeader(dbc.ModalTitle("Mix Benchmark Oluştur")),
+        dbc.ModalHeader(dbc.ModalTitle("Karma Kıyas Oluştur")),
         dbc.ModalBody([
-            html.P("Benchmarklar için ağırlık atayın (toplam otomatik %100'e normalize edilir):"),
+            html.P("Kıyas ölçütleri için ağırlık atayın (toplam otomatik olarak %100’e normalize edilir):"),
             html.Div(id="pf-mix-benchmark-inputs"),
             html.Hr(),
             html.Div(id="pf-mix-weight-total", className="mt-2 fw-bold"),
@@ -148,207 +136,236 @@ mix_modal = dbc.Modal(
 
 
 # ── Sayfa Layout ─────────────────────────────────────────────────────
-layout = dbc.Container([
-    dbc.Alert([
-        "⚠ Burada yer alan bilgiler güncel olmayabilir ve 6362 sayılı Sermaye Piyasası Kanunu gereğince yatırım tavsiyesi olarak değerlendirilemez.",
-    ], color="warning", dismissable=False, className="py-2 mb-3", style={"fontSize": "0.9em"}),
-    dcc.Store(id="pf-mix-store"),
-    dcc.Store(id="pf-results-store"),
-    dcc.Store(id="portfoy-weight-store", storage_type="session"),
-
-    html.H3("Portföy Analizi", className="mb-3"),
-
-    dbc.Row([
-        dbc.Col([
-            dbc.Card([
-                dbc.CardBody([
-                    html.H5("Portföy", className="card-title"),
-                    dmc.MultiSelect(
-                        id="pf-fund-select",
-                        label="Fon kodu veya ünvanı yazın",
-                        placeholder="Fon seçin...",
-                        searchable=True,
-                        clearable=True,
-                        data=[
-                            {"value": f.get("fonKod", ""),
-                             "label": f"{f.get('fonKod', '')} - {f.get('unvan', '')}"}
-                            for f in _ALL_FUNDS if f.get("fonKod")
-                        ],
-                    ),
-                ])
-            ], className="h-100 mb-3"),
-        ], xs=12, md=4),
-
-        dbc.Col([
-            dbc.Card([
-                dbc.CardBody([
-                    html.H5("Benchmark(lar)", className="card-title"),
-                dmc.MultiSelect(
-                    id="pf-benchmark-select",
-                    data=_BENCHMARK_OPTIONS,
-                    placeholder="Benchmark seçin...",
-                    searchable=True,
-                    clearable=True,
+layout = dbc.Container(
+    [
+        dcc.Store(id="pf-mix-store"),
+        dcc.Store(id="pf-results-store"),
+        html.Div(
+            [
+                html.H1("Portföy Analizi"),
+                html.P(
+                    "Birden çok fonu, kıyas ölçütünü ve dönemi aynı tabloda "
+                    "karşılaştırın; risk-getiri profilini bütün olarak görün.",
+                    className="fas-lead",
                 ),
-                    dbc.Button(
-                        "Mix Benchmark Oluştur",
-                        id="pf-open-mix-btn",
-                        color="secondary",
-                        size="sm",
-                        className="mt-2 w-100",
-                    ),
-                ])
-            ], className="h-100 mb-3"),
-        ], xs=12, md=4),
-
-        dbc.Col([
-            dbc.Card([
-                dbc.CardBody([
-                    html.H5("Dönemler", className="card-title"),
-                    dbc.Checklist(
-                        id="pf-periods",
-                        options=[
-                            {"label": "1 Ay", "value": "1m"},
-                            {"label": "3 Ay", "value": "3m"},
-                            {"label": "6 Ay", "value": "6m"},
-                            {"label": "Yılbaşından Bu Yana", "value": "ytd"},
-                            {"label": "1 Yıl", "value": "1y"},
-                            {"label": "3 Yıl", "value": "3y"},
-                            {"label": "5 Yıl", "value": "5y"},
-                        ],
-                        value=_DEFAULT_PERIODS,
-                        inline=True,
-                        switch=True,
-                    ),
-                    dbc.Button(
-                        "Analiz Et",
-                        id="pf-analiz-btn",
-                        color="primary",
-                        className="mt-4 w-100",
-                    ),
-                    html.Div(id="pf-analiz-status", className="mt-2 text-info"),
-                    html.Small(
-                        "TEFAS'tan veri aliniyor, bu islem 10-30 saniye surebilir.",
-                        className="text-muted d-block mt-1",
-                    ),
-                ])
-            ], className="h-100 mb-3"),
-        ], xs=12, md=4),
-    ], className="align-items-stretch"),
-
-    html.Div(id="pf-portfolio-actions", className="mb-2"),
-    # Kayıtlı portföy yükleme (ilk açılışta gizli, sadece giriş yapmış kullanıcılar)
-
-    html.Div(id="pf-results", style={"display": "none"}, children=[
-        dbc.Tabs([
-            dbc.Tab(
-                label="Özet",
-                tab_id="pf-tab-ozet",
-                children=[
-                    html.Div([
-                        html.H5("Metrik Karşılaştırma", className="mt-2"),
-                        dcc.Dropdown(
-                            id="pf-metric-selector",
-                            options=[{"label": m, "value": m} for m in SUMMARY_METRICS_ORDER],
-                            value=METRIC_SHARPE,
-                            clearable=False,
-                            className="mb-3",
-                            style={"maxWidth": "400px"},
+            ],
+            className="fas-page-header",
+        ),
+        dbc.Row(
+            [
+                dbc.Col(
+                    [
+                        dbc.Card(
+                            [
+                                dbc.CardBody(
+                                    [
+                                        html.H2("Portföy", className="fas-panel-title"),
+                                        dmc.MultiSelect(
+                                            id="pf-fund-select",
+                                            label="Fon kodu veya ünvanı yazın",
+                                            placeholder="Fon seçin...",
+                                            searchable=True,
+                                            clearable=True,
+                                            data=[
+                                                {
+                                                    "value": f.get("fonKod", ""),
+                                                    "label": f"{f.get('fonKod', '')} - {f.get('unvan', '')}",
+                                                }
+                                                for f in _ALL_FUNDS
+                                                if f.get("fonKod")
+                                            ],
+                                        ),
+                                    ]
+                                )
+                            ],
+                            className="fas-panel h-100",
+                        )
+                    ],
+                    xs=12,
+                    md=5,
+                ),
+                dbc.Col(
+                    [
+                        dbc.Card(
+                            [
+                                dbc.CardBody(
+                                    [
+                                        html.H2("Kıyas ölçütü", className="fas-panel-title"),
+                                        dmc.MultiSelect(
+                                            id="pf-benchmark-select",
+                                            label="Kıyas ölçütü (benchmark)",
+                                            data=_BENCHMARK_OPTIONS,
+                                            placeholder="Kıyas seçin...",
+                                            searchable=True,
+                                            clearable=True,
+                                        ),
+                                        dbc.Button(
+                                            [html.I(className="bi bi-layers"), "Karma kıyas oluştur"],
+                                            id="pf-open-mix-btn",
+                                            color="secondary",
+                                            size="sm",
+                                            className="mt-3",
+                                        ),
+                                    ]
+                                )
+                            ],
+                            className="fas-panel h-100",
+                        )
+                    ],
+                    xs=12,
+                    md=3,
+                ),
+                dbc.Col(
+                    [
+                        dbc.Card(
+                            [
+                                dbc.CardBody(
+                                    [
+                                        html.H2("Dönemler", className="fas-panel-title"),
+                                        html.Fieldset(
+                                            [
+                                                html.Legend("Karşılaştırılacak dönemler"),
+                                                dbc.Checklist(
+                                                    id="pf-periods",
+                                                    options=[
+                                                        {"label": "1 Ay", "value": "1m"},
+                                                        {"label": "3 Ay", "value": "3m"},
+                                                        {"label": "6 Ay", "value": "6m"},
+                                                        {"label": "Yılbaşından Bu Yana", "value": "ytd"},
+                                                        {"label": "1 Yıl", "value": "1y"},
+                                                        {"label": "3 Yıl", "value": "3y"},
+                                                        {"label": "5 Yıl", "value": "5y"},
+                                                    ],
+                                                    value=_DEFAULT_PERIODS,
+                                                    inline=True,
+                                                    className="fas-chips",
+                                                ),
+                                            ],
+                                            className="fas-fieldset",
+                                        ),
+                                    ]
+                                )
+                            ],
+                            className="fas-panel h-100",
+                        )
+                    ],
+                    xs=12,
+                    md=4,
+                ),
+            ],
+            className="g-4",
+        ),
+        html.Div(
+            [
+                dbc.Button(
+                    [html.I(className="bi bi-play-fill"), "Analiz Et"],
+                    id="pf-analiz-btn",
+                    color="primary",
+                    className="fas-cta",
+                ),
+                html.Div(
+                    [
+                        html.Div(
+                            id="pf-analiz-status",
+                            className="fas-status",
+                            role="status",
+                            **{"aria-live": "polite"},
                         ),
-                        dcc.Loading(id="loading-pf-summary", type="default", children=html.Div(id="pf-summary-table")),
-                    ])
-                ],
-            ),
-            dbc.Tab(
-                label="Dönem Detayları",
-                tab_id="pf-tab-detay",
-                children=[
-                    dcc.Loading(id="loading-pf-detail", type="default", children=dbc.Tabs(id="pf-period-detail-tabs")),
-                ],
-            ),
-            dbc.Tab(
-                label="Grafik",
-                tab_id="pf-tab-chart",
-                children=[
-                    dcc.Loading(
-                        id="pf-loading-chart",
-                        type="default",
-                        children=dcc.Graph(id="pf-chart", config={"displayModeBar": True}),
-                    ),
-                ],
-            ),
-            dbc.Tab(
-                label="Optimizasyon",
-                tab_id="pf-tab-optimizasyon",
-                children=[
-                    dbc.Row([
-                        dbc.Col([
-                            dbc.Card(dbc.CardBody([
-                                html.H5("Optimizasyon Ayarları", className="card-title mb-3"),
-                                dbc.RadioItems(
-                                    id="pf-optim-method",
-                                    options=[
-                                        {"label": "Max Sharpe", "value": "sharpe"},
-                                        {"label": "Min Varyans", "value": "minvar"},
-                                        {"label": "Risk Parity (ERC)", "value": "riskparity"},
-                                    ],
-                                    value="sharpe",
-                                    className="mb-3",
+                        html.Small(
+                            "Analiz genellikle 10–30 saniye sürer.",
+                            className="fas-help-text",
+                        ),
+                    ],
+                    className="flex-grow-1",
+                ),
+            ],
+            className="fas-actionbar mt-4",
+        ),
+        html.Div(
+            [
+                html.I(className="bi bi-briefcase"),
+                html.P("Henüz portföy analizi yok", className="fas-empty-title"),
+                html.P(
+                    "Fonlarınızı, kıyas ölçütlerinizi ve dönemleri seçip Analiz Et’e basın.",
+                    className="fas-empty-text",
+                ),
+            ],
+            id="pf-empty",
+            className="fas-empty mt-4",
+        ),
+        html.Div(
+            id="pf-results",
+            style={"display": "none"},
+            className="mt-4",
+            children=[
+                dbc.Tabs(
+                    [
+                        dbc.Tab(
+                            label="Özet",
+                            tab_id="pf-tab-ozet",
+                            children=[
+                                html.Div(
+                                    [
+                                        html.Div(
+                                            [
+                                                html.H2("Metrik karşılaştırma", className="fas-panel-title"),
+                                                dbc.Select(
+                                                    id="pf-metric-selector",
+                                                    options=[
+                                                        {"label": m, "value": m}
+                                                        for m in SUMMARY_METRICS_ORDER
+                                                    ],
+                                                    value=METRIC_SHARPE,
+                                                    className="mb-3",
+                                                    style={"maxWidth": "320px"},
+                                                ),
+                                            ],
+                                            className="mt-2",
+                                        ),
+                                        dcc.Loading(
+                                            id="loading-pf-summary",
+                                            type="default",
+                                            children=html.Div(id="pf-summary-table"),
+                                        ),
+                                    ]
+                                )
+                            ],
+                        ),
+                        dbc.Tab(
+                            label="Dönem Detayları",
+                            tab_id="pf-tab-detay",
+                            children=[
+                                dcc.Loading(
+                                    id="loading-pf-detail",
+                                    type="default",
+                                    children=dbc.Tabs(id="pf-period-detail-tabs"),
                                 ),
-                                html.Label("Max Tek Fon Ağırlığı (%)", className="fw-semibold"),
-                                dbc.Input(id="pf-optim-maxw", type="number", value=40, min=1, max=100, className="mb-2"),
-                                html.Label("Min Tek Fon Ağırlığı (%)", className="fw-semibold"),
-                                dbc.Input(id="pf-optim-minw", type="number", value=1, min=0, max=50, className="mb-2"),
-                                html.Label("Hedef Getiri (%) (opsiyonel)", className="fw-semibold"),
-                                dbc.Input(id="pf-optim-target", type="number", placeholder="boş = otomatik", className="mb-3"),
-                                dbc.Button("Optimize Et", id="pf-optim-btn", color="primary", className="w-100"),
-                                html.Div(id="pf-optim-status", className="mt-2 text-info"),
-                            ])),
-                        ], xs=12, md=4),
-                        dbc.Col([
-                            dcc.Loading(html.Div([
-                                html.Div(id="pf-optim-sonuc"),
-                                dcc.Graph(id="pf-ef-grafik", config={"displayModeBar": False}),
-                                dcc.Graph(id="pf-optim-pie", config={"displayModeBar": False}),
-                            ]))
-                        ], xs=12, md=8),
-                    ]),
-                    html.Hr(),
-                    html.H5("Rebalancing & Backtest", className="mt-4"),
-                    dcc.Loading(html.Div([
-                        dcc.Graph(id="pf-backtest-chart", config={"displayModeBar": False}),
-                        dcc.Graph(id="pf-mc-chart", config={"displayModeBar": False}),
-                        html.Div(id="pf-mc-stats"),
-                    ])),
-                ],
-            ),
-            dbc.Tab(
-                label="Atıf & Faktör",
-                tab_id="pf-tab-attribution",
-                children=[
-                    dcc.Loading(html.Div([
-                        html.Div(id="pf-te-sonuc"),
-                        dcc.Graph(id="pf-ff-chart", config={"displayModeBar": False}),
-                        dcc.Graph(id="pf-style-drift-chart", config={"displayModeBar": False}),
-                        dcc.Graph(id="pf-brinson-chart", config={"displayModeBar": False}),
-                    ])),
-                ],
-            ),
-            dbc.Tab(
-                label="Stres Testi",
-                tab_id="pf-tab-stress",
-                children=[
-                    dcc.Loading(html.Div([
-                        dcc.Graph(id="pf-stress-chart", config={"displayModeBar": False}),
-                        html.Div(id="pf-stress-table"),
-                    ])),
-                ],
-            ),
-        ], active_tab="pf-tab-ozet"),
-    ]),
-
-    mix_modal,
-], fluid=True)
+                            ],
+                        ),
+                        dbc.Tab(
+                            label="Grafik",
+                            tab_id="pf-tab-chart",
+                            children=[
+                                dcc.Loading(
+                                    id="pf-loading-chart",
+                                    type="default",
+                                    children=dcc.Graph(
+                                        id="pf-chart",
+                                        config={"displayModeBar": False, "responsive": True},
+                                    ),
+                                ),
+                            ],
+                        ),
+                    ],
+                    active_tab="pf-tab-ozet",
+                ),
+            ],
+        ),
+        mix_modal,
+    ],
+    fluid=True,
+    className="px-0",
+)
 
 
 # ── Callback: uppercase search ───────────────────────────────────────
@@ -591,9 +608,11 @@ def _build_summary_table(results_data: dict, selected_metric: str) -> html.Div:
                 best_in_col[pv] = min(vals, key=lambda x: x[1])[0]
                 worst_in_col[pv] = max(vals, key=lambda x: x[1])[0]
 
-    headers = [html.Th("Fon / Dönem")]
+    headers = [html.Th("Fon / Dönem", scope="col")]
     for p in sorted_periods:
-        headers.append(html.Th(PERIOD_DEFS[p["value"]]["label"], style={"textAlign": "center"}))
+        headers.append(
+            html.Th(PERIOD_DEFS[p["value"]]["label"], scope="col", className="text-center")
+        )
 
     rows = []
     for label in row_labels:
@@ -602,47 +621,83 @@ def _build_summary_table(results_data: dict, selected_metric: str) -> html.Div:
         if is_mix:
             label_el = html.Strong(label)
         elif is_bm:
-            label_el = html.Span(label, style={"fontStyle": "italic", "color": "#555"}, className="pf-cell-bm")
+            label_el = html.Span(label, className="text-muted fst-italic")
         else:
             label_el = label
-        cells = [label_el]
+        cells = [html.Th(label_el, scope="row")]
         for p in sorted_periods:
             pv = p["value"]
             val = values[pv].get(label)
             if val is None:
-                cells.append(html.Td("-", style={"textAlign": "center", "color": "#ccc"}, className="pf-cell-na"))
+                cells.append(html.Td("–", className="fas-num text-muted"))
             else:
-                style = {"textAlign": "center"}
-                cell_class = None
+                value = format_metric(selected_metric, val)
                 if label == best_in_col.get(pv):
-                    style["backgroundColor"] = "#d4edda"
-                    style["fontWeight"] = "bold"
-                    cell_class = "pf-cell-best"
+                    cells.append(
+                        html.Td(
+                            [html.I(className="bi bi-arrow-up-right me-1"), value],
+                            className="fas-num fas-cell-best",
+                            **{"aria-label": f"{label}, {value}, en iyi"},
+                        )
+                    )
                 elif label == worst_in_col.get(pv):
-                    style["backgroundColor"] = "#f8d7da"
-                    cell_class = "pf-cell-worst"
-                cells.append(html.Td(f"{val}", style=style, className=cell_class) if cell_class else html.Td(f"{val}", style=style))
+                    cells.append(
+                        html.Td(value, className="fas-num fas-cell-worst")
+                    )
+                else:
+                    cells.append(html.Td(value, className="fas-num"))
         rows.append(html.Tr(cells))
 
-    # Alt satır: en iyi fon ismi
-    best_row_cells = [html.Strong("En İyi", style={"color": "#155724"}, className="pf-cell-eniyi")]
+    best_row_cells = [
+        html.Th(
+            html.Strong([html.I(className="bi bi-check2-circle me-1"), "En iyi"]),
+            scope="row",
+            className="fas-value-good",
+        )
+    ]
     for p in sorted_periods:
         pv = p["value"]
         best = best_in_col.get(pv)
-        best_label = f"⭐ {best}" if best else "-"
-        best_row_cells.append(html.Td(best_label, style={"textAlign": "center", "color": "#155724", "fontWeight": "bold"}, className="pf-cell-eniyi"))
-    rows.append(html.Tr(best_row_cells))
+        if best:
+            best_row_cells.append(
+                html.Td(
+                    [html.I(className="bi bi-arrow-up-right me-1"), best],
+                    className="fas-num fas-value-good",
+                )
+            )
+        else:
+            best_row_cells.append(html.Td("–", className="fas-num text-muted"))
+    rows.append(html.Tr(best_row_cells, className="fas-table-summary-row"))
 
     desc = METRIC_DESCRIPTIONS.get(selected_metric, "")
-    desc_el = html.Small(desc, className="text-muted d-block mb-2") if desc else ""
+    desc_el = html.P(desc, className="fas-help-text mb-3") if desc else ""
 
-    return html.Div([
-        desc_el,
-        dbc.Table(
-            [html.Thead(html.Tr(headers)), html.Tbody(rows)],
-            striped=True, bordered=True, hover=True, size="sm", responsive=True,
-        ),
-    ])
+    return html.Div(
+        [
+            desc_el,
+            html.Div(
+                dbc.Table(
+                    [
+                        html.Caption("Dönemlere göre metrik karşılaştırması", className="visually-hidden"),
+                        html.Thead(html.Tr(headers)),
+                        html.Tbody(rows),
+                    ],
+                    striped=True,
+                    hover=True,
+                    size="sm",
+                    className="mb-0",
+                ),
+                className="fas-table-scroll",
+            ),
+            html.Div(
+                [
+                    html.I(className="bi bi-arrow-up-right"),
+                    "Oklu ve yeşil hücreler ilgili dönemin en iyi değerini gösterir.",
+                ],
+                className="fas-table-note",
+            ),
+        ]
+    )
 
 
 # ── Helper: detail tablolari ─────────────────────────────────────────
@@ -665,56 +720,60 @@ def _build_detail_tab_content(
         METRIC_BETA, METRIC_INFORMATION_RATIO,
     ]
 
-    headers = [html.Th("Fon")]
+    headers = [html.Th("Fon", scope="col")]
     tooltip_components = []
     for k_idx, mk in enumerate(metric_keys):
         desc = METRIC_DESCRIPTIONS.get(mk, "")
         header_id = f"pf-detail-hdr-{period_data['value']}-{k_idx}"
         if desc:
-            headers.append(html.Th([
-                mk,
-                html.Span("?", id=header_id, className="ms-1 text-muted",
-                          style={"cursor": "help", "fontSize": "0.85em"}),
-            ]))
-            tooltip_components.append(dbc.Tooltip(desc, target=header_id, placement="top"))
+            headers.append(
+                html.Th(
+                    [
+                        mk,
+                        html.Button(
+                            html.I(className="bi bi-question-circle"),
+                            id=header_id,
+                            className="fas-help ms-1",
+                            **{"aria-label": f"{mk} açıklaması"},
+                        ),
+                    ],
+                    scope="col",
+                )
+            )
+            tooltip_components.append(
+                dbc.Tooltip(desc, target=header_id, placement="top", trigger="hover focus")
+            )
         else:
-            headers.append(html.Th(mk))
+            headers.append(html.Th(mk, scope="col"))
 
     rows = []
     for kod, m in metrics.items():
         unvan = fon_unvan_map.get(kod.upper(), kod)
-        row = [unvan]
+        cells = [html.Th(unvan, scope="row")]
         for k in metric_keys:
-            val = m.get(k, "-")
-            row.append(f"{val}" if val != "-" else "-")
-        rows.append(html.Tr([html.Td(c) for c in row]))
+            cells.append(html.Td(format_metric(k, m.get(k)), className="fas-num"))
+        rows.append(html.Tr(cells))
 
-    # Fon benchmark mix satirlari
     bm_mix_metrics = period_data.get("benchmark_mix_metrics", {})
     for fon_kodu, bm_m in bm_mix_metrics.items():
-        row = [html.Span(f"{fon_kodu} BM", style={"fontStyle": "italic", "color": "#555"}, className="pf-cell-bm")]
+        cells = [html.Th(html.Span(f"{fon_kodu} BM", className="fst-italic text-muted"), scope="row")]
         for k in metric_keys:
-            val = bm_m.get(k, "-")
-            row.append(f"{val}" if val != "-" else "-")
-        rows.append(html.Tr([html.Td(c) for c in row]))
+            cells.append(html.Td(format_metric(k, bm_m.get(k)), className="fas-num"))
+        rows.append(html.Tr(cells))
 
-    # Kullanici mix benchmark varsa satir ekle
     if mix_metrics:
-        mix_name = period_data.get("mix_name", "Mix Benchmark")
-        row = [html.Strong(mix_name)]
+        mix_name = period_data.get("mix_name", "Karma kıyas")
+        cells = [html.Th(html.Strong(mix_name), scope="row")]
         for k in metric_keys:
-            val = mix_metrics.get(k, "-")
-            row.append(html.Span(f"{val}", style={"fontWeight": "bold"}) if val != "-" else "-")
-        rows.append(html.Tr([html.Td(c) for c in row]))
+            cells.append(html.Td(format_metric(k, mix_metrics.get(k)), className="fas-num fw-semibold"))
+        rows.append(html.Tr(cells))
 
-    # Kullanici secimi benchmark satirlari
     user_benchmark_metrics = period_data.get("user_benchmark_metrics", {})
     for bm_ad, bm_m in user_benchmark_metrics.items():
-        row = [html.Span(bm_ad, style={"fontStyle": "italic", "color": "#555"}, className="pf-cell-bm")]
+        cells = [html.Th(html.Span(bm_ad, className="fst-italic text-muted"), scope="row")]
         for k in metric_keys:
-            val = bm_m.get(k, "-")
-            row.append(f"{val}" if val != "-" else "-")
-        rows.append(html.Tr([html.Td(c) for c in row]))
+            cells.append(html.Td(format_metric(k, bm_m.get(k)), className="fas-num"))
+        rows.append(html.Tr(cells))
 
     # Benchmark uyarilari
     notifications = []
@@ -743,18 +802,18 @@ def _build_detail_tab_content(
 
             if source == "kap_cache":
                 color = "success"
-                source_msg = "KAP.org.tr cache'den okundu."
+                source_msg = "KAP.org.tr önbelleğinden okundu."
             elif source == "kap_scraping":
                 color = "success"
-                source_msg = "KAP.org.tr'den canlı çekildi."
+                source_msg = "KAP.org.tr üzerinden canlı çekildi."
             else:
                 color = "info"
-                source_msg = f"Fon turune gore atandi ({kategori})."
+                source_msg = f"Fon türüne göre atandı ({kategori})."
 
             notifications.append(
                 dbc.Alert([
                     html.I(className="bi bi-info-circle me-2"),
-                    html.Strong(f"{fon_kodu} Benchmark Mix: "),
+                    html.Strong(f"{fon_kodu} karma kıyası: "),
                     html.Br(),
                     html.Small(" + ".join(bm_details)),
                     html.Br(),
@@ -764,12 +823,24 @@ def _build_detail_tab_content(
             )
 
     return html.Div(
-        notifications + [
-            dbc.Table(
-                [html.Thead(html.Tr(headers)), html.Tbody(rows)],
-                striped=True, bordered=True, hover=True, size="sm", responsive=True,
+        notifications
+        + [
+            html.Div(
+                dbc.Table(
+                    [
+                        html.Caption("Dönem metrik detayları", className="visually-hidden"),
+                        html.Thead(html.Tr(headers)),
+                        html.Tbody(rows),
+                    ],
+                    striped=True,
+                    hover=True,
+                    size="sm",
+                    className="mb-0",
+                ),
+                className="fas-table-scroll",
             ),
-        ] + tooltip_components
+        ]
+        + tooltip_components
     )
 
 
@@ -815,7 +886,7 @@ def _compute_fund_benchmark_series(
                 bm_aligned = bm_series.reindex(tarihler).ffill()
                 mix_cum += bm_aligned * agirlik
 
-        mix_name = f"{fon_kodu} Benchmark Mix"
+        mix_name = f"{fon_kodu} Karma Kıyas"
         fon_benchmark_series[fon_kodu] = mix_cum.rename(mix_name)
 
     return fon_benchmark_series, fon_benchmark_sources, auto_bm_codes
@@ -824,8 +895,10 @@ def _compute_fund_benchmark_series(
 # ── Callback: ana analiz ─────────────────────────────────────────────
 @callback(
     Output("pf-results", "style"),
+    Output("pf-empty", "style"),
     Output("pf-results-store", "data"),
     Output("pf-period-detail-tabs", "children"),
+    Output("pf-period-detail-tabs", "active_tab"),
     Output("pf-chart", "figure"),
     Output("pf-analiz-status", "children"),
     Input("pf-analiz-btn", "n_clicks"),
@@ -836,13 +909,19 @@ def _compute_fund_benchmark_series(
     State("theme-store", "data"),
     prevent_initial_call=True,
 )
-def run_portfolio_analysis(n_clicks, fon_kodlari, benchmark_values, period_values, mix_data, theme=None):
+def run_portfolio_analysis(n_clicks, fon_kodlari, benchmark_values, period_values, mix_data, theme):
     fon_kodlari = [k.upper() for k in (fon_kodlari or [])]
     if not fon_kodlari:
-        return {"display": "none"}, dash.no_update, [], go.Figure(), "Lutfen en az bir fon secin."
+        return (
+            {"display": "none"}, {"display": "flex"}, dash.no_update, [], None,
+            go.Figure(), "Analiz için en az bir fon seçin.",
+        )
 
     if not period_values or len(period_values) < 1:
-        return {"display": "none"}, dash.no_update, [], go.Figure(), "En az bir dönem seçin."
+        return (
+            {"display": "none"}, {"display": "flex"}, dash.no_update, [], None,
+            go.Figure(), "En az bir dönem seçin.",
+        )
 
     try:
         # En uzun donemi bul
@@ -888,16 +967,24 @@ def run_portfolio_analysis(n_clicks, fon_kodlari, benchmark_values, period_value
                         except Exception:
                             pass
                     else:
-                        hata_list.append(f"{fon_kodu}: veri bulunamadi")
+                        hata_list.append(f"{fon_kodu}: veri bulunamadı")
                 except Exception as exc:
                     logger.warning("Veri cekme hatasi %s: %s", fon_kodu, exc)
-                    hata_list.append(f"{fon_kodu}: {exc}")
+                    hata_list.append(f"{fon_kodu}: veri alınamadı")
 
         if not fund_dict:
-            return {"display": "none"}, dash.no_update, [], go.Figure(), \
-                   " | ".join(hata_list) if hata_list else "Veri bulunamadi."
+            return (
+                {"display": "none"}, {"display": "flex"}, dash.no_update, [], None,
+                go.Figure(),
+                " | ".join(hata_list) if hata_list else "Veri bulunamadı.",
+            )
 
-        status_parts = [f"{len(fund_dict)} fon, {min(len(d) for d in fund_dict.values())} gun"]
+        status_parts = [f"{len(fund_dict)} fon · {min(len(d) for d in fund_dict.values())} gün"]
+        try:
+            son_tarih = max(pd.to_datetime(df["tarih"]).max() for df in fund_dict.values())
+            status_parts.append(f"Veri: {son_tarih.strftime('%d.%m.%Y')}")
+        except Exception:
+            pass
 
         # Benchmark verilerini yukle
         benchmark_dict = {}
@@ -932,10 +1019,10 @@ def run_portfolio_analysis(n_clicks, fon_kodlari, benchmark_values, period_value
                             risk_free_cum, index=first_df["tarih"], name="TLREF",
                         ) * 100.0 - 100.0
                     toplam_getiri = (risk_free_cum[-1] - 1.0) * 100.0 if risk_free_cum else 0
-                    status_parts.append(f"TLREF: Kum: %{toplam_getiri:.1f}")
+                    status_parts.append("TLREF yüklendi")
                 except Exception as exc:
                     logger.warning("TLREF cekilemedi: %s", exc)
-                    status_parts.append(f"TLREF alinamadi: {exc}")
+                    status_parts.append("TLREF alınamadı")
             else:
                 bm_series = _load_benchmark_series(bm, bas, bit, list(fund_dict.values())[0]["tarih"])
                 if bm_series is not None:
@@ -943,36 +1030,19 @@ def run_portfolio_analysis(n_clicks, fon_kodlari, benchmark_values, period_value
                     endeks_adi = endeks_bilgi["ad"] if endeks_bilgi else bm
                     bm_series.name = endeks_adi
                     benchmark_dict[bm] = bm_series
-                    status_parts.append(f"{endeks_adi}: {bm_series.notna().sum()} ortak gun")
+                    status_parts.append(f"{endeks_adi} yüklendi")
 
         # Fon benchmark mix serileri
         fon_benchmark_series, fon_benchmark_sources, auto_bm_codes = _compute_fund_benchmark_series(
             fund_dict, fund_kategoriler, bas, bit, benchmark_dict,
         )
 
-        # Eger bir kullanıcı benchmark'ı, herhangi bir fonun benchmark mix'i ile birebir aynıysa (değer bazında)
-        # onu benchmark_dict'ten çıkaralım ki grafikte tekrar çizilmesin.
-        filtered_benchmark_dict = {}
-        for bm_kod, bm_series in benchmark_dict.items():
-            is_duplicate = False
-            for fon_kodu, mix_series in fon_benchmark_series.items():
-                common_idx = bm_series.index.intersection(mix_series.index)
-                if len(common_idx) > 0:
-                    diff = (bm_series.loc[common_idx] - mix_series.loc[common_idx]).abs().max()
-                    if diff < 0.05:  # Yüzde bazında 0.05% fark (birebir aynı)
-                        is_duplicate = True
-                        logger.info("Benchmark %s, %s fonunun benchmark mix'i ile birebir ayni oldugu icin filtrelendi.", bm_kod, fon_kodu)
-                        break
-            if not is_duplicate:
-                filtered_benchmark_dict[bm_kod] = bm_series
-        benchmark_dict = filtered_benchmark_dict
-
         # Kullanici mix benchmark
         user_mix_series = None
         user_mix_name = None
         if mix_data and mix_data.get("benchmarks"):
             mix_weights = mix_data["benchmarks"]
-            user_mix_name = mix_data.get("name", "Mix Benchmark")
+            user_mix_name = mix_data.get("name", "Karma Kıyas")
             first_df = list(fund_dict.values())[0]
             tarihler = first_df["tarih"]
             mix_cum = pd.Series(0.0, index=tarihler, dtype=float)
@@ -1085,16 +1155,24 @@ def run_portfolio_analysis(n_clicks, fon_kodlari, benchmark_values, period_value
         fig = create_price_chart(
             fund_dict=fund_dict,
             benchmark_dict=benchmark_dict,
-            title=f"{', '.join(fund_dict.keys())} - Getiri Grafigi (En Uzun Donem)",
+            title="",
             metrics=tooltip_metrics,
             mix_benchmark=chart_mix,
             theme=theme,
         )
 
-        return {"display": "block"}, results_data, detail_tabs, fig, " | ".join(status_parts)
+        active_detail = detail_tabs[0].tab_id if detail_tabs else None
+        return (
+            {"display": "block"}, {"display": "none"}, results_data,
+            detail_tabs, active_detail, fig, " · ".join(status_parts),
+        )
     except Exception as exc:
         logger.exception("Portföy analizi hatasi")
-        return {"display": "none"}, dash.no_update, [], go.Figure(), f"Hata: {exc}"
+        return (
+            {"display": "none"}, {"display": "flex"}, dash.no_update, [], None,
+            go.Figure(),
+            "Analiz tamamlanamadı. Veriye ulaşılamıyor olabilir; yeniden deneyin.",
+        )
 
 
 # ── Callback: ozet tablosu (store degisimi veya metrik secimi) ───────
@@ -1106,520 +1184,8 @@ def run_portfolio_analysis(n_clicks, fon_kodlari, benchmark_values, period_value
 )
 def update_summary_table(results_data, selected_metric):
     if not results_data:
-        return html.Small("Veri bulunamadi. Lütfen analiz yapin.", className="text-muted")
+        return html.Small("Veri bulunamadı. Lütfen analiz yapın.", className="text-muted")
     ctx = dash.callback_context
     if ctx.triggered_id == "pf-results-store":
         selected_metric = selected_metric or METRIC_SHARPE
     return _build_summary_table(results_data, selected_metric)
-
-
-# ── Optimizasyon callback ──────────────────────────────────────────────
-@callback(
-    Output("pf-ef-grafik", "figure"),
-    Output("pf-optim-pie", "figure"),
-    Output("pf-optim-sonuc", "children"),
-    Output("pf-optim-status", "children"),
-    Output("pf-backtest-chart", "figure"),
-    Output("pf-mc-chart", "figure"),
-    Output("pf-mc-stats", "children"),
-    Input("pf-optim-btn", "n_clicks"),
-    State("pf-fund-select", "value"),
-    State("pf-optim-method", "value"),
-    State("pf-optim-maxw", "value"),
-    State("pf-optim-minw", "value"),
-    State("pf-optim-target", "value"),
-    State("theme-store", "data"),
-    prevent_initial_call=True,
-)
-def run_optimization(n_clicks, fon_kodlari, method, max_w_pct, min_w_pct, target_w_pct, theme):
-    if not fon_kodlari or len(fon_kodlari) < 2:
-        return (go.Figure(), go.Figure(), "", "En az 2 fon seçmelisiniz.",
-                go.Figure(), go.Figure(), "")
-    fon_kodlari = [k.upper() for k in fon_kodlari]
-    max_w = max_w_pct / 100.0 if max_w_pct else 0.4
-    min_w = min_w_pct / 100.0 if min_w_pct is not None else 0.01
-
-    try:
-        from datetime import date, timedelta
-        end = date.today()
-        start = end - timedelta(days=365 * 2)
-        fetcher = TefasFetcher()
-        fund_dict = {}
-        with ThreadPoolExecutor(max_workers=5) as executor:
-            futures = {executor.submit(fetcher.get_historical_data, f, start, end): f for f in fon_kodlari}
-            for future in as_completed(futures):
-                f = futures[future]
-                try:
-                    df = future.result()
-                    if not df.empty and len(df) >= 20:
-                        fund_dict[f] = df
-                except Exception:
-                    pass
-        if len(fund_dict) < 2:
-            return (go.Figure(), go.Figure(), "", "Yeterli veri bulunamadı.",
-                    go.Figure(), go.Figure(), "")
-
-        # Kovaryans ve getiri
-        cov, kodlar = compute_covariance_matrix(fund_dict)
-        rets, _ = compute_expected_returns(fund_dict)
-        if len(cov) < 2 or np.isnan(cov).any():
-            return (go.Figure(), go.Figure(), "", "Kovaryans matrisi hesaplanamadı.",
-                    go.Figure(), go.Figure(), "")
-        # Kovaryans düzeltme (pozitif tanımlı değilse)
-        try:
-            np.linalg.cholesky(cov)
-        except np.linalg.LinAlgError:
-            cov = cov + np.eye(len(cov)) * 1e-6
-
-        # TLREF
-        rf_annual = 0.45
-        try:
-            tlref_scraper = TLREFScraper()
-            tlref_all = tlref_scraper.from_zip()
-            fon_tarihler = pd.to_datetime(fund_dict[kodlar[0]]["tarih"])
-            min_t, max_t = fon_tarihler.min(), fon_tarihler.max()
-            tlref_filtre = tlref_all[(tlref_all["date"] >= min_t) & (tlref_all["date"] <= max_t)]
-            if not tlref_filtre.empty:
-                rf_annual = tlref_filtre["value"].mean() / 100.0
-        except Exception:
-            pass
-
-        # Optimize et
-        if method == "sharpe":
-            weights = max_sharpe_portfolio(rets, cov, rf_annual, min_w, max_w)
-            method_label = "Max Sharpe"
-        elif method == "minvar":
-            weights = min_variance_portfolio(cov, min_w, max_w)
-            method_label = "Min Varyans"
-        else:
-            weights = risk_parity_portfolio(cov, max_iter=100, tol=1e-8, min_w=min_w, max_w=max_w)
-            method_label = "Risk Parity (ERC)"
-
-        # Hedef getiri override
-        if target_w_pct and method == "sharpe":
-            target_ret = target_w_pct / 100.0
-            try:
-                from components.optimizer import min_variance_for_return
-                w_target = min_variance_for_return(rets, cov, target_ret, min_w, max_w)
-                weights = w_target
-                method_label = f"Hedef %{target_w_pct:.0f}"
-            except Exception:
-                pass
-
-        w_dict = {k: round(float(weights[i]), 4) for i, k in enumerate(kodlar) if weights[i] > 0.001}
-        n_selected = len(w_dict)
-        port_ret = sum(weights[i] * rets[i] for i in range(len(kodlar)))
-        port_vol = np.sqrt(np.dot(weights.T, np.dot(cov, weights)))
-        sharpe = (port_ret - rf_annual) / port_vol if port_vol > 0 else 0
-
-        # Efficient frontier
-        frontier = efficient_frontier_points(rets, cov, rf_annual, n_points=50, min_w=min_w, max_w=max_w)
-
-        # Fon metrikleri (scatter için)
-        fund_metrics = {}
-        for i, k in enumerate(kodlar):
-            fund_metrics[k] = {
-                "Volatilite (Yıllık)": round(np.sqrt(cov[i, i]) * 100, 2),
-                "Yıllıklandırılmış Getiri": round(rets[i] * 100, 2),
-            }
-
-        # EF chart
-        ef_fig = create_efficient_frontier_chart(
-            frontier, fund_metrics, w_dict,
-            optimal_label=f"Optimal ({method_label})",
-            rf_rate=rf_annual, theme=theme,
-        )
-
-        # Optimal weights pie
-        pie_fig = create_portfolio_distribution_chart(
-            w_dict, title=f"Optimal Ağırlıklar ({method_label})", theme=theme,
-        )
-
-        # Özet kartı
-        sonuc = dbc.Card(dbc.CardBody([
-            html.H5(f"Optimal Portföy — {method_label}", className="card-title"),
-            dbc.Table([
-                html.Tbody([
-                    html.Tr([html.Td("Beklenen Getiri"), html.Td(f"%{port_ret*100:.2f}", className="fw-bold")]),
-                    html.Tr([html.Td("Portföy Volatilitesi"), html.Td(f"%{port_vol*100:.2f}")]),
-                    html.Tr([html.Td("Sharpe Oranı"), html.Td(f"{sharpe:.3f}")]),
-                    html.Tr([html.Td("Seçilen Fon"), html.Td(f"{n_selected}/{len(kodlar)}")]),
-                ])
-            ], size="sm", bordered=False, className="mb-0"),
-        ]), className="mb-3")
-
-        status = f"Optimizasyon tamamlandı: {method_label}, {n_selected} fon"
-
-        # Backtest
-        backtest_df = walk_forward_backtest(
-            fund_dict, rets, cov, window_years=1, step_months=3,
-            method=method, rf_rate=rf_annual, min_w=min_w, max_w=max_w,
-        )
-        bt_fig = create_backtest_chart(backtest_df, theme=theme)
-
-        # Monte Carlo
-        paths, terminal = monte_carlo_simulation(rets, cov, weights, initial=100000, horizon_days=252, n_sim=500)
-        mc_fig = create_monte_carlo_chart(paths, initial=100000, theme=theme)
-        mc_stats_data = monte_carlo_stats(terminal, confidence=0.95, initial=100000)
-        mc_rows = [html.Tr([html.Td(k), html.Td(str(v))]) for k, v in mc_stats_data.items()]
-        mc_stats_div = dbc.Card(dbc.CardBody([
-            html.H6("Monte Carlo İstatistikleri (1 Yıl)", className="card-title"),
-            dbc.Table(html.Tbody(mc_rows), size="sm", bordered=False, className="mb-0"),
-        ]), className="mt-2")
-
-        # TWR vs MWR
-        twr_mwr_card = ""
-        try:
-            from components.metrics import estimate_mwr_vs_twr
-            first_returns = list(fund_dict.values())[0].set_index("tarih")["fiyat"].pct_change().dropna()
-            twr_mwr = estimate_mwr_vs_twr(first_returns, initial=100000, monthly_add=1000, years=1)
-            if twr_mwr:
-                twr_mwr_card = dbc.Card(dbc.CardBody([
-                    html.H6("TWR vs MWR Karşılaştırması", className="card-title"),
-                    html.Small(f"TWR (Zaman Ağırlıklı): %{twr_mwr['twr']} | "
-                               f"MWR (Para Ağırlıklı): %{twr_mwr['mwr'] if twr_mwr['mwr'] else '—'}",
-                               className="text-muted"),
-                ]), className="mt-1")
-        except Exception:
-            pass
-
-        # Rebalancing simülasyonu
-        rebal_df = simulate_rebalancing(fund_dict, w_dict, rebalance_freq="monthly", threshold=0.05)
-        rebal_chart = create_rebalancing_chart(rebal_df, theme=theme)
-
-        # Hedef bazlı projeksiyon
-        goal = goal_based_projection(rets, cov, weights, initial=100000, monthly_add=1000, years=10)
-        goal_chart = create_goal_projection_chart(
-            goal["projeksiyon"], goal["nominal_son"], goal["reel_son"], theme=theme,
-        )
-
-        sonuc_plus = html.Div([
-            sonuc,
-            html.H6("Rebalancing Simülasyonu", className="mt-3"),
-            dcc.Graph(figure=rebal_chart, config={"displayModeBar": False}),
-            html.H6("Hedef Bazlı Projeksiyon (10 Yıl)", className="mt-3"),
-            dcc.Graph(figure=goal_chart, config={"displayModeBar": False}),
-            twr_mwr_card,
-        ])
-
-        return ef_fig, pie_fig, sonuc_plus, status, bt_fig, mc_fig, mc_stats_div
-
-    except Exception as exc:
-        logger.warning("Optimizasyon hatasi: %s", exc)
-        return (go.Figure(), go.Figure(), "", f"Hata: {exc}",
-                go.Figure(), go.Figure(), "")
-
-
-# ── Atıf & Stres callback ─────────────────────────────────────────────
-@callback(
-    Output("pf-portfolio-actions", "children"),
-    Output("pf-portfolio-actions", "className"),
-    Input("url", "pathname"),
-    prevent_initial_call=False,
-)
-def show_portfolio_actions(pathname):
-    if current_user.is_authenticated:
-        pfs = list_portfolios(current_user.id) or []
-        options = [{"label": p["name"], "value": p["id"]} for p in pfs]
-        return html.Div([
-            dbc.Button("Portföyü Kaydet", id="pf-save-btn", color="outline-primary", size="sm", className="me-2"),
-            dbc.Button("Kayıtlı Yükle", id="pf-load-btn", color="outline-secondary", size="sm", className="me-2"),
-            dcc.Dropdown(id="pf-load-select", options=options, placeholder="Portföy seç...",
-                        searchable=True, clearable=True, style={"display": "inline-block", "width": "300px", "verticalAlign": "middle"}),
-            _make_save_modal(),
-        ]), "mb-2"
-    return "", "d-none"
-
-
-def _make_save_modal():
-    return dbc.Modal([
-        dbc.ModalHeader(dbc.ModalTitle("Portföyü Kaydet")),
-        dbc.ModalBody([
-            dbc.Input(id="pf-save-name", placeholder="Portföy adı...", className="mb-2"),
-        ]),
-        dbc.ModalFooter([
-            dbc.Button("Kaydet", id="pf-confirm-save", color="primary", className="me-2"),
-            dbc.Button("İptal", id="pf-cancel-save", color="secondary"),
-        ]),
-    ], id="pf-save-modal", size="sm", is_open=False)
-
-
-@callback(
-    Output("pf-save-modal", "is_open"),
-    Input("pf-save-btn", "n_clicks"),
-    Input("pf-confirm-save", "n_clicks"),
-    Input("pf-cancel-save", "n_clicks"),
-    prevent_initial_call=True,
-)
-def toggle_save_modal(save_btn, confirm, cancel):
-    if save_btn:
-        return True
-    return False
-
-
-@callback(
-    Output("pf-portfolio-actions", "children", allow_duplicate=True),
-    Input("pf-confirm-save", "n_clicks"),
-    State("pf-save-name", "value"),
-    State("pf-fund-select", "value"),
-    State("portfoy-weight-store", "data"),
-    State("fon-tipi-store", "data"),
-    prevent_initial_call=True,
-)
-def confirm_save(n_clicks, name, fund_codes, weights, fon_tipi):
-    if not name or not fund_codes or not current_user.is_authenticated:
-        return dash.no_update
-    save_portfolio(current_user.id, name, fund_codes, weights, fon_tipi or "YAT")
-    pfs = list_portfolios(current_user.id) or []
-    options = [{"label": p["name"], "value": p["id"]} for p in pfs]
-    return html.Div([
-        dbc.Button("Portföyü Kaydet", id="pf-save-btn", color="outline-primary", size="sm", className="me-2"),
-        dbc.Button("Kayıtlı Yükle", id="pf-load-btn", color="outline-secondary", size="sm", className="me-2"),
-        dcc.Dropdown(id="pf-load-select", options=options, placeholder="Portföy seç...",
-                    searchable=True, clearable=True, style={"display": "inline-block", "width": "300px", "verticalAlign": "middle"}),
-    ])
-
-
-@callback(
-    Output("pf-fund-select", "value"),
-    Output("fon-tipi-store", "data", allow_duplicate=True),
-    Input("pf-load-select", "value"),
-    prevent_initial_call=True,
-)
-def load_portfolio(portfolio_id):
-    if not portfolio_id:
-        return dash.no_update, dash.no_update
-    from data.dao import list_portfolios
-    pfs = list_portfolios(current_user.id) if current_user.is_authenticated else []
-    pf = next((p for p in pfs if p["id"] == portfolio_id), None)
-    if pf:
-        return pf["fund_codes"], pf.get("fon_tipi", "YAT")
-    return dash.no_update, dash.no_update
-
-
-@callback(
-    Output("pf-te-sonuc", "children"),
-    Output("pf-ff-chart", "figure"),
-    Output("pf-style-drift-chart", "figure"),
-    Output("pf-brinson-chart", "figure"),
-    Output("pf-stress-chart", "figure"),
-    Output("pf-stress-table", "children"),
-    Input("pf-fund-select", "value"),
-    State("theme-store", "data"),
-    State("fon-tipi-store", "data"),
-    prevent_initial_call=True,
-)
-def run_attribution(fon_kodlari, theme, fon_tipi):
-    if not fon_kodlari or len(fon_kodlari) < 1:
-        return ("", go.Figure(), go.Figure(), go.Figure(), go.Figure(), "")
-    fon_kodlari = [k.upper() for k in fon_kodlari]
-    fon_tipi = fon_tipi or "YAT"
-
-    try:
-        from datetime import date, timedelta
-        end = date.today()
-        start = end - timedelta(days=365 * 2)
-        fetcher = TefasFetcher()
-        fund_dict = {}
-        with ThreadPoolExecutor(max_workers=5) as executor:
-            futures = {executor.submit(fetcher.get_historical_data, f, start, end): f for f in fon_kodlari}
-            for future in as_completed(futures):
-                f = futures[future]
-                try:
-                    df = future.result()
-                    if not df.empty and len(df) >= 20:
-                        fund_dict[f] = df
-                except Exception:
-                    pass
-        if not fund_dict:
-            return ("", go.Figure(), go.Figure(), go.Figure(), go.Figure(), "")
-
-        # Benchmark verileri
-        from config.benchmarks import get_benchmark_data
-        fhise_df = get_benchmark_data("FHISE", start, end)
-        td91g_df = get_benchmark_data("TD91G", start, end)
-        atkap_df = get_benchmark_data("ATKAP", start, end)
-        osabt_df = get_benchmark_data("OSABT", start, end)
-        repbr_df = get_benchmark_data("REPBR", start, end)
-
-        def to_ret(df):
-            if df.empty:
-                return pd.Series(dtype=float)
-            s = df.set_index("tarih")["fiyat"]
-            return s.pct_change().dropna()
-
-        fhise_ret = to_ret(fhise_df)
-        td91g_ret = to_ret(td91g_df)
-        atkap_ret = to_ret(atkap_df)
-        osabt_ret = to_ret(osabt_df)
-        repbr_ret = to_ret(repbr_df)
-
-        first_kod = list(fund_dict.keys())[0]
-        fund_df = fund_dict[first_kod].set_index("tarih")["fiyat"]
-        fund_ret = fund_df.pct_change().dropna()
-
-        # TE Decomposition
-        te_html = ""
-        if not fhise_ret.empty:
-            te = te_decomposition(fund_ret, fhise_ret)
-            if te:
-                te_html = dbc.Card(dbc.CardBody([
-                    html.H6("Tracking Error Dekompozisyonu", className="card-title"),
-                    dbc.Row([
-                        dbc.Col(html.Div([
-                            html.Small("Toplam TE"), html.H5(f"%{te['total_te']}"),
-                        ]), xs=4),
-                        dbc.Col(html.Div([
-                            html.Small("Sistematik"), html.H5(f"%{te['systematic_te']} ({te['systematic_ratio']}%)"),
-                        ]), xs=4),
-                        dbc.Col(html.Div([
-                            html.Small("İdiosinkratik"), html.H5(f"%{te['idiosyncratic_te']} ({te['idiosyncratic_ratio']}%)"),
-                        ]), xs=4),
-                    ]),
-                    html.Small(f"Beta: {te['beta']:.3f} | Alpha: {te['alpha']:.4f} | R²: {te['r_squared']:.3f}",
-                              className="text-muted"),
-                ]), className="mb-3")
-
-        # FF Regression
-        ff_factors = {"MKT": fhise_ret}
-        if not fhise_ret.empty:
-            # SMB proxy ekle
-            try:
-                bist30_df = get_benchmark_data("XU030.IS", start, end)
-                if not bist30_df.empty:
-                    bist30_ret = bist30_df.set_index("tarih")["fiyat"].pct_change().dropna()
-                    common = fhise_ret.index.intersection(bist30_ret.index)
-                    if len(common) > 20:
-                        ff_factors["SMB"] = (fhise_ret.loc[common] - bist30_ret.loc[common]).dropna()
-            except Exception:
-                pass
-        ff_result = fama_french_regression(fund_ret, ff_factors)
-        ff_fig = create_factor_loading_chart(ff_result, theme=theme) if ff_result else go.Figure()
-
-        # RBSA Style Drift
-        asset_rets = {}
-        for name, s in [("Hisse", fhise_ret), ("Tahvil", td91g_ret), ("Altın", atkap_ret),
-                         ("Özel Sektör", osabt_ret), ("Repo", repbr_ret)]:
-            if not s.empty:
-                asset_rets[name] = s
-        drift_df = style_drift_tracking(fund_ret, asset_rets, window=min(252, len(fund_ret) - 1))
-        drift_fig = create_style_drift_chart(drift_df, theme=theme) if not drift_df.empty else go.Figure()
-
-        # Brinson (point-in-time)
-        brinson_fig = go.Figure()
-        try:
-            dist = fetcher.get_portfolio_distribution(first_kod, fon_tipi=fon_tipi)
-            if dist:
-                # Benchmark: fon kategorisine göre mapping
-                benchmark_w = {"Hisse Senedi": 60, "Devlet Tahvili": 40}  # default
-                asset_rets_pct = {}
-                if not fhise_ret.empty:
-                    asset_rets_pct["Hisse Senedi"] = (fhise_df.set_index("tarih")["fiyat"].iloc[-1] / fhise_df.set_index("tarih")["fiyat"].iloc[0] - 1) * 100
-                if not td91g_ret.empty:
-                    asset_rets_pct["Devlet Tahvili"] = (td91g_df.set_index("tarih")["fiyat"].iloc[-1] / td91g_df.set_index("tarih")["fiyat"].iloc[0] - 1) * 100
-                br = brinson_attribution(dist, benchmark_w, asset_rets_pct)
-                if br:
-                    brinson_fig = create_brinson_chart(br, theme=theme)
-        except Exception:
-            pass
-
-        # ADF + Cointegration
-        adf_coint_html = ""
-        try:
-            from components.attribution import adf_test, cointegration_test
-            if not fhise_ret.empty:
-                adf = adf_test(fund_ret)
-                if adf:
-                    stat_str = "Durağan" if adf["stationary"] else "Durağan Değil"
-                    adf_coint_html += dbc.Card(dbc.CardBody([
-                        html.H6(f"ADF Birim Kök Testi — {first_kod}", className="card-title"),
-                        html.Small(f"ADF: {adf['stat']} | p-value: {adf['pvalue']} | "
-                                   f"Sonuç: {stat_str} (kritik %5: {adf['critical_5pct']})",
-                                   className="text-muted"),
-                    ]), className="mb-2")
-            # Cointegration: ilk 2 fon arasında
-            if len(fund_dict) >= 2:
-                kodlar_c = list(fund_dict.keys())
-                ret_a = fund_dict[kodlar_c[0]].set_index("tarih")["fiyat"].pct_change().dropna()
-                ret_b = fund_dict[kodlar_c[1]].set_index("tarih")["fiyat"].pct_change().dropna()
-                coint = cointegration_test(ret_a, ret_b)
-                if coint:
-                    coint_str = "Eşbütünleşik" if coint["cointegrated"] else "Eşbütünleşik Değil"
-                    adf_coint_html += dbc.Card(dbc.CardBody([
-                        html.H6(f"Eşbütünleşme Testi — {kodlar_c[0]} & {kodlar_c[1]}", className="card-title"),
-                        html.Small(f"EG-tau: {coint['stat']} | p-value: {coint['pvalue']} | "
-                                   f"Sonuç: {coint_str} | Hedge: {coint['hedge_ratio']}",
-                                   className="text-muted"),
-                    ]), className="mb-2")
-        except Exception:
-            pass
-
-        # Stres Testi
-        fund_metrics_simple = {}
-        for kod, df in fund_dict.items():
-            rets = df.set_index("tarih")["fiyat"].pct_change().dropna()
-            if len(rets) > 5:
-                fund_metrics_simple[kod] = {"Beta": rets.corr(fhise_ret) if not fhise_ret.empty else 1.0}
-        stress_results = run_stress_test_batch(fund_dict, fund_metrics_simple)
-        stress_fig = create_stress_test_chart(stress_results, theme=theme)
-        stress_table = ""
-        if stress_results:
-            rows = []
-            for kod in fund_dict.keys():
-                cells = [html.Td(html.Strong(kod))]
-                for scenario_name in stress_results.keys():
-                    val = stress_results[scenario_name].get(kod)
-                    color = "#d62728" if val is not None and val < 0 else "#2ca02c" if val is not None else "#888"
-                    cells.append(html.Td(f"%{val:.1f}" if val is not None else "-",
-                                         style={"textAlign": "center", "color": color}))
-                rows.append(html.Tr(cells))
-            header = [html.Th("Fon")] + [html.Th(s, style={"fontSize": "0.8em"}) for s in stress_results.keys()]
-            stress_table = dbc.Card(dbc.CardBody([
-                html.H6("Tüm Fonlar — Senaryo Etkileri", className="card-title"),
-                dbc.Table([html.Thead(html.Tr(header)), html.Tbody(rows)],
-                          striped=True, bordered=True, hover=True, size="sm", responsive=True),
-            ]), className="mt-2")
-
-        return te_html + adf_coint_html, ff_fig, drift_fig, brinson_fig, stress_fig, stress_table
-
-    except Exception as exc:
-        logger.warning("Atıf hatasi: %s", exc)
-        return (f"Hata: {exc}", go.Figure(), go.Figure(), go.Figure(), go.Figure(), "")
-
-
-dash.clientside_callback(
-    ClientsideFunction(
-        namespace='clientside',
-        function_name='update_portfolio_charts'
-    ),
-    Output("pf-chart", "figure", allow_duplicate=True),
-    Input("theme-store", "data"),
-    State("pf-chart", "figure"),
-    prevent_initial_call=True,
-)
-
-# Optimizasyon chart'ları için clientside theme güncelleme
-dash.clientside_callback(
-    ClientsideFunction(
-        namespace='clientside',
-        function_name='update_optimization_charts'
-    ),
-    Output("pf-ef-grafik", "figure", allow_duplicate=True),
-    Output("pf-optim-pie", "figure", allow_duplicate=True),
-    Output("pf-backtest-chart", "figure", allow_duplicate=True),
-    Output("pf-mc-chart", "figure", allow_duplicate=True),
-    Output("pf-ff-chart", "figure", allow_duplicate=True),
-    Output("pf-style-drift-chart", "figure", allow_duplicate=True),
-    Output("pf-brinson-chart", "figure", allow_duplicate=True),
-    Output("pf-stress-chart", "figure", allow_duplicate=True),
-    Input("theme-store", "data"),
-    State("pf-ef-grafik", "figure"),
-    State("pf-optim-pie", "figure"),
-    State("pf-backtest-chart", "figure"),
-    State("pf-mc-chart", "figure"),
-    State("pf-ff-chart", "figure"),
-    State("pf-style-drift-chart", "figure"),
-    State("pf-brinson-chart", "figure"),
-    State("pf-stress-chart", "figure"),
-    prevent_initial_call=True,
-)
