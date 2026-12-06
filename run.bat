@@ -8,9 +8,6 @@ echo   Fon Analiz Sistemi - Baslatma Scripti
 echo ==========================================
 echo.
 
-echo Guncelleme kontrol ediliyor...
-python scripts\auto_update.py
-
 if not exist "%VENV_DIR%\Scripts\python.exe" (
     echo Sanal ortam bulunamadi. Olusturuluyor...
     where py >nul 2>&1
@@ -38,7 +35,20 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo Yerel ortam kontrol ediliyor...
+echo Surum kontrol ediliyor...
+%VENV_DIR%\Scripts\python scripts\check_update.py
+if errorlevel 1 (
+    echo.
+    echo Guncelleme mevcut. Yukaridaki komutu calistirip yeniden baslatin.
+    pause
+    exit /b 1
+)
+
+echo Eski onbellek dosyalari temizleniyor...
+for /d /r %%d in (__pycache__) do @if exist "%%d" rmdir /s /q "%%d"
+del /s /q *.pyc >nul 2>&1
+if exist ".pytest_cache" rmdir /s /q ".pytest_cache"
+
 %VENV_DIR%\Scripts\python scripts\check_local.py
 if errorlevel 1 (
     echo HATA: Yerel ortam kontrolu basarisiz.
@@ -47,11 +57,6 @@ if errorlevel 1 (
 )
 
 :start_app
-echo Eski onbellek dosyalari temizleniyor...
-for /d /r %%d in (__pycache__) do @if exist "%%d" rmdir /s /q "%%d"
-del /s /q *.pyc >nul 2>&1
-if exist ".pytest_cache" rmdir /s /q ".pytest_cache"
-
 echo Uygulama baslatiliyor...
 start /B "" "%VENV_DIR%\Scripts\python" index.py
 
