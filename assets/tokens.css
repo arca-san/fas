@@ -1,0 +1,61 @@
+:root,
+[data-bs-theme="light"] {
+  --fas-bg: #f6f8fb;
+  --fas-surface: #ffffff;
+  --fas-surface-2: #f1f5f9;
+  --fas-border: #e2e8f0;
+  --fas-border-strong: #cbd5e1;
+  --fas-ink: #0f172a;
+  --fas-ink-2: #475569;
+  --fas-text-muted: #55657d;
+  --fas-primary: #1d4ed8;
+  --fas-primary-hover: #1e40af;
+  --fas-primary-active: #1e3a8a;
+  --fas-primary-soft: #dbeafe;
+  --fas-on-primary: #ffffff;
+  --fas-success: #15803d;
+  --fas-success-soft: #f0fdf4;
+  --fas-danger: #b91c1c;
+  --fas-danger-soft: #fef2f2;
+  --fas-warning: #b45309;
+  --fas-warning-soft: #fffbeb;
+  --fas-info: #1d4ed8;
+  --fas-info-soft: #eff6ff;
+  --fas-focus: #2563eb;
+  --fas-chart-grid: #e2e8f0;
+  --fas-chart-mix: #0f172a;
+  --fas-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 8px 24px rgba(15, 23, 42, .05);
+  --bs-body-bg: var(--fas-bg);
+  --bs-body-color: var(--fas-ink);
+  --bs-border-color: var(--fas-border);
+  --bs-link-color: var(--fas-primary);
+  --bs-link-hover-color: var(--fas-primary-hover);
+}
+
+[data-bs-theme="dark"] {
+  --fas-bg: #0b1220;
+  --fas-surface: #111a2c;
+  --fas-surface-2: #16223a;
+  --fas-border: #22304a;
+  --fas-border-strong: #33415c;
+  --fas-ink: #e6edf7;
+  --fas-ink-2: #b6c2d6;
+  --fas-text-muted: #94a3b8;
+  --fas-primary: #60a5fa;
+  --fas-primary-hover: #93c5fd;
+  --fas-primary-active: #bfdbfe;
+  --fas-primary-soft: #1e3a5f;
+  --fas-on-primary: #0b1220;
+  --fas-success: #4ade80;
+  --fas-success-soft: #12351f;
+  --fas-danger: #f87171;
+  --fas-danger-soft: #3a1414;
+  --fas-warning: #fbbf24;
+  --fas-warning-soft: #3a2a0a;
+  --fas-info: #60a5fa;
+  --fas-info-soft: #12243d;
+  --fas-focus: #93c5fd;
+  --fas-chart-grid: #22304a;
+  --fas-chart-mix: #e6edf7;
+  --fas-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 32px rgba(0, 0, 0, .35);
+}
