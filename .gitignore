@@ -15,11 +15,10 @@ venv/
 # Uygulama
 logs/
 data/cache/*.parquet
-# Veritabanları (lokalde oluşur)
-*.db
 
 
 
 # IDE
 .vscode/
 .idea/
+.DS_Store
