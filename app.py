@@ -7,51 +7,53 @@ Dash uygulaması giriş noktası.
 import dash
 import dash_bootstrap_components as dbc
 import dash_mantine_components as dmc
-from flask import redirect, request
-from flask_login import current_user
 
-from database import init_db
-from auth import init_auth
-from api import api
+from scripts.auto_update import main as auto_update
 
-# .env dosyasını yükle (opsiyonel)
 try:
-    from dotenv import load_dotenv
-    load_dotenv()
-except ImportError:
+    auto_update()
+except Exception:
     pass
-
-
-FLATLY_URL = "https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/flatly/bootstrap.min.css"
 
 app = dash.Dash(
     __name__,
     use_pages=True,
-    external_stylesheets=[FLATLY_URL, dmc.styles.ALL],
+    external_stylesheets=[
+        dbc.themes.BOOTSTRAP,
+        "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css",
+        dmc.styles.ALL,
+    ],
     suppress_callback_exceptions=True,
     title="Fon Analiz Sistemi",
 )
 
 app.index_string = """
 <!DOCTYPE html>
-<html data-bs-theme="light">
+<html lang="tr" data-bs-theme="light">
     <head>
         {%metas%}
-        <title>{%title%}</title>
-        {%favicon%}
-        {%css%}
+        <meta name="color-scheme" content="light dark">
+        <meta name="theme-color" content="#f6f8fb">
         <script>
         (function() {
             try {
-                var t = sessionStorage.getItem('theme-store');
-                if (t) {
-                    var theme = JSON.parse(t);
-                    theme = typeof theme === 'string' ? theme : 'light';
-                    document.documentElement.setAttribute('data-bs-theme', theme);
-                }
-            } catch(e) {}
+                var raw = localStorage.getItem('theme-store');
+                var saved = raw ? JSON.parse(raw) : null;
+                var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = (saved === 'dark' || saved === 'light') ? saved : (systemDark ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-bs-theme', theme);
+                document.documentElement.style.colorScheme = theme;
+                if (!raw) localStorage.setItem('theme-store', JSON.stringify(theme));
+            } catch (e) {}
         })();
         </script>
+        <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <title>{%title%}</title>
+        {%favicon%}
+        {%css%}
     </head>
     <body class="dbc">
         {%app_entry%}
@@ -65,30 +67,3 @@ app.index_string = """
 """
 
 server = app.server
-
-# Flask oturum anahtarı
-from config.settings import SECRET_KEY
-server.secret_key = SECRET_KEY
-
-# Veritabanı + Auth başlatma
-init_db()
-init_auth(server)
-
-# REST API
-server.register_blueprint(api)
-
-
-# Login koruması — giriş yapmamış kullanıcıları /giris sayfasına yönlendir
-@server.before_request
-def require_login():
-    try:
-        if request.path.startswith(("/_dash-", "/assets", "/api/", "/_realtime-", "/_pages/")):
-            return None
-        if request.method == "POST":
-            return None
-        if request.path in ("/giris", "/", ""):
-            return None
-        if not current_user.is_authenticated:
-            return redirect("/giris")
-    except Exception:
-        pass

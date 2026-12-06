@@ -1,63 +1,67 @@
 import dash
-from dash import html, dcc, page_container, clientside_callback, Output, Input, State, callback
-import dash_bootstrap_components as dbc
+from dash import callback, clientside_callback, dcc, html, Input, Output, State, page_container
 import dash_mantine_components as dmc
 
 from app import app
-from components.layout import create_navbar, create_sidebar, create_sidebar_nav
-from components.onboarding import make_onboarding_modal
+from components.layout import create_footer, create_header, create_mobile_nav, create_sidebar
 
 app.layout = dmc.MantineProvider(
-    children=dbc.Container(
+    html.Div(
         [
             dcc.Location(id="url", refresh=False),
             dcc.Store(id="analysis-store", storage_type="session"),
-            dcc.Store(id="theme-store", data="light", storage_type="session"),
-            dcc.Store(id="fon-tipi-store", data="YAT", storage_type="session"),
-            create_navbar(),
-            # Mobil offcanvas sidebar
-            dbc.Offcanvas(
-                create_sidebar_nav(),
-                id="mobile-sidebar",
-                title="Navigasyon",
-                is_open=False,
-                placement="start",
+            dcc.Store(id="theme-store", storage_type="local", data="light"),
+            dcc.Store(id="theme-applied"),
+            dcc.Store(id="page-guard"),
+            dcc.Store(
+                id="valid-paths",
+                data=sorted({page["path"] for page in dash.page_registry.values()}),
             ),
-            dbc.Row(
+            html.A("İçeriğe atla", href="#main-content", className="fas-skip-link"),
+            create_header(),
+            html.Div(
                 [
-                    dbc.Col(
-                        create_sidebar(),
-                        xs=0, sm=0, md=2,
-                        className="bg-light sidebar d-none d-md-block vh-100",
-                        id="sidebar-col",
-                    ),
-                    dbc.Col(
-                        page_container,
-                        xs=12, sm=12, md=10,
-                        className="p-3 p-md-4",
-                        id="page-content",
+                    create_sidebar(),
+                    html.Main(
+                        html.Div(page_container, className="fas-page"),
+                        id="main-content",
+                        className="fas-main",
                     ),
                 ],
-                className="g-0",
+                className="fas-shell",
             ),
-            make_onboarding_modal(),
+            create_footer(),
+            create_mobile_nav(),
         ],
-        fluid=True,
-        className="dbc",
+        className="fas-app",
     ),
     id="mantine-provider",
 )
 
+
+@callback(
+    Output("nav-drawer", "is_open"),
+    Output("nav-toggle", "aria-expanded"),
+    Input("nav-toggle", "n_clicks"),
+    State("nav-drawer", "is_open"),
+    prevent_initial_call=True,
+)
+def toggle_mobile_nav(n_clicks, is_open):
+    new_state = not bool(is_open)
+    return new_state, "true" if new_state else "false"
+
+
 clientside_callback(
     """
     function(n_clicks, current) {
-        var newTheme = current === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-bs-theme', newTheme);
-
-        var btn = document.getElementById('theme-toggle');
-        if (btn) btn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
-
-        return newTheme;
+        if (!n_clicks) {
+            return window.dash_clientside.no_update;
+        }
+        var next = current === 'dark' ? 'light' : 'dark';
+        if (window.fasSetTheme) {
+            window.fasSetTheme(next);
+        }
+        return next;
     }
     """,
     Output("theme-store", "data"),
@@ -66,16 +70,59 @@ clientside_callback(
     prevent_initial_call=True,
 )
 
-
-# Mobil menü toggle
-@callback(
-    Output("mobile-sidebar", "is_open"),
-    Input("mobile-menu-btn", "n_clicks"),
-    State("mobile-sidebar", "is_open"),
-    prevent_initial_call=True,
+clientside_callback(
+    """
+    function(pathname, validPaths) {
+        if (!pathname || !validPaths) {
+            return window.dash_clientside.no_update;
+        }
+        if (validPaths.indexOf(pathname) === -1) {
+            window.location.assign('/404');
+            return pathname;
+        }
+        return pathname;
+    }
+    """,
+    Output("page-guard", "data"),
+    Input("url", "pathname"),
+    State("valid-paths", "data"),
 )
-def toggle_mobile_sidebar(n_clicks, is_open):
-    return not is_open
+
+clientside_callback(
+    """
+    function(theme) {
+        if (!theme) {
+            theme = document.documentElement.getAttribute('data-bs-theme') || 'light';
+        }
+        if (window.fasSetTheme) {
+            window.fasSetTheme(theme);
+        }
+        var label = document.getElementById('theme-label');
+        var icon = document.getElementById('theme-icon');
+        var button = document.getElementById('theme-toggle');
+        if (label) {
+            label.textContent = theme === 'dark' ? 'Aydınlık' : 'Karanlık';
+        }
+        if (icon) {
+            icon.className = theme === 'dark' ? 'bi bi-sun' : 'bi bi-moon-stars';
+        }
+        if (button) {
+            button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+            button.setAttribute(
+                'aria-label',
+                theme === 'dark' ? 'Aydınlık görünüme geç' : 'Karanlık görünüme geç'
+            );
+        }
+        return theme;
+    }
+    """,
+    Output("theme-applied", "data"),
+    Input("theme-store", "data"),
+)
+
 
 if __name__ == "__main__":
-    app.run(debug=True, port=8050)
+    import os
+
+    debug = os.getenv("DASH_DEBUG", "0") == "1"
+    app.run(debug=debug, port=8050)
