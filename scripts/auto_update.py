@@ -168,6 +168,20 @@ def zip_fallback_update() -> None:
     log("Zip fallback update tamamlandi.")
 
 
+def cleanup_bytecode() -> None:
+    """Eski .pyc/__pycache__ dosyalarini temizle (surum karisikligini onler)."""
+    for root, dirs, files in os.walk(PROJECT_ROOT):
+        if "__pycache__" in dirs:
+            shutil.rmtree(Path(root) / "__pycache__", ignore_errors=True)
+            dirs.remove("__pycache__")
+        for name in files:
+            if name.endswith(".pyc"):
+                try:
+                    (Path(root) / name).unlink(missing_ok=True)
+                except OSError:
+                    pass
+
+
 def main() -> int:
     os.chdir(PROJECT_ROOT)
     try:
@@ -177,6 +191,10 @@ def main() -> int:
             zip_fallback_update()
     except Exception as exc:
         log(f"Beklenmeyen update hatasi; uygulama mevcut surumle acilacak. ({exc})")
+    try:
+        cleanup_bytecode()
+    except Exception as exc:
+        log(f"Onbellek temizleme hatasi; uygulama mevcut surumle acilacak. ({exc})")
     return 0
 
 
