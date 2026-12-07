@@ -152,7 +152,7 @@ def create_price_chart(
                 name=kod,
                 line=dict(color=color, width=2),
                 hovertext=f"Sharpe: {sharpe_str}<br>Volatilite: {vol_str}%<br>BM Korelasyon: {corr_str}",
-                hoverinfo="x+y+text+name",
+                hoverinfo="y+text+name",
             )
         )
 
