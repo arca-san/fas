@@ -271,6 +271,7 @@ layout = dbc.Container(
                                     type="default",
                                     children=dcc.Graph(
                                         id="fiyat-grafigi",
+                                        style={"height": "460px"},
                                         config={"displayModeBar": False, "responsive": True},
                                     ),
                                 ),
@@ -312,6 +313,7 @@ layout = dbc.Container(
                                     type="default",
                                     children=dcc.Graph(
                                         id="risk-getiri-scatter",
+                                        style={"height": "420px"},
                                         config={"displayModeBar": False, "responsive": True},
                                     ),
                                 ),
