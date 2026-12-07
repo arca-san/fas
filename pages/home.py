@@ -266,15 +266,15 @@ layout = dbc.Container(
                                     "Seçilen dönemde fonların ve kıyas ölçütlerinin yüzde getirisi.",
                                     className="fas-panel-subtitle",
                                 ),
-                                dcc.Loading(
-                                    id="loading-chart",
-                                    type="default",
-                                    children=html.Div(
-                                        style={"height": "460px", "overflow": "hidden"},
+                                html.Div(
+                                    style={"height": "460px", "overflow": "hidden"},
+                                    children=dcc.Loading(
+                                        id="loading-chart",
+                                        type="default",
                                         children=dcc.Graph(
                                             id="fiyat-grafigi",
                                             style={"height": "100%"},
-                                            config={"displayModeBar": False, "responsive": True},
+                                            config={"displayModeBar": False, "responsive": False},
                                         ),
                                     ),
                                 ),
@@ -311,15 +311,15 @@ layout = dbc.Container(
                                     "Yatay eksende volatilite, dikey eksende yıllık getiri.",
                                     className="fas-panel-subtitle",
                                 ),
-                                dcc.Loading(
-                                    id="loading-scatter",
-                                    type="default",
-                                    children=html.Div(
-                                        style={"height": "420px", "overflow": "hidden"},
+                                html.Div(
+                                    style={"height": "420px", "overflow": "hidden"},
+                                    children=dcc.Loading(
+                                        id="loading-scatter",
+                                        type="default",
                                         children=dcc.Graph(
                                             id="risk-getiri-scatter",
                                             style={"height": "100%"},
-                                            config={"displayModeBar": False, "responsive": True},
+                                            config={"displayModeBar": False, "responsive": False},
                                         ),
                                     ),
                                 ),
