@@ -2,9 +2,9 @@ name: FAS CI
 
 on:
   push:
-    branches: [dev, main]
+    branches: [master]
   pull_request:
-    branches: [main]
+    branches: [master]
 
 jobs:
   test:

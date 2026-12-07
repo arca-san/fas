@@ -1,0 +1,37 @@
+name: FAS Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify VERSION matches tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          FILE="$(cat VERSION)"
+          echo "tag=$TAG version=$FILE"
+          if [ "$TAG" != "$FILE" ]; then
+            echo "HATA: VERSION ($FILE) ile tag ($TAG) uyusmuyor." >&2
+            exit 1
+          fi
+
+      - name: Build release zip
+        run: |
+          mkdir -p dist
+          git archive --format=zip --prefix=fas/ -o "dist/fas-${GITHUB_REF_NAME}.zip" HEAD
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "FAS ${{ github.ref_name }}"
+          files: dist/fas-${{ github.ref_name }}.zip
+          generate_release_notes: true
