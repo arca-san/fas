@@ -177,7 +177,7 @@ def create_price_chart(
                     mode="lines",
                     name=bm_kod,
                     line=dict(color=bm_colors[i % len(bm_colors)], width=1.5, dash="dash"),
-                    hovertemplate="%{x|%d.%m.%Y}<br>%{y:.2f}%<extra></extra>",
+                    hovertemplate="%{fullData.name}: %{y:.2f}%<extra></extra>",
                 )
             )
 
@@ -197,7 +197,7 @@ def create_price_chart(
                     mode="lines",
                     name=mix_name,
                     line=dict(color=style["mix"], width=2.5, dash="dot"),
-                    hovertemplate="%{x|%d.%m.%Y}<br>%{y:.2f}%<extra></extra>",
+                    hovertemplate="%{fullData.name}: %{y:.2f}%<extra></extra>",
                 )
             )
 
