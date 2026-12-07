@@ -168,12 +168,7 @@ def create_price_chart(
                 continue
 
             tarihler = list(ortak_tarihler)
-            bm_aligned = bm_filled.reindex(pd.DatetimeIndex(tarihler)).ffill()
-            bm_values = bm_aligned.values
-            # Ham endeks seviyesini kumulatif getiriye (%) cevir
-            if len(bm_values) > 0 and bm_values[0] not in (0, None):
-                base = bm_values[0]
-                bm_values = (bm_values / base - 1.0) * 100.0
+            bm_values = bm_filled.reindex(pd.DatetimeIndex(tarihler)).ffill().values
 
             fig.add_trace(
                 go.Scatter(
@@ -193,11 +188,7 @@ def create_price_chart(
         if not mix_series.empty:
             mix_filled = mix_series.ffill()
             tarihler = list(ortak_tarihler)
-            mix_aligned = mix_filled.reindex(pd.DatetimeIndex(tarihler)).ffill()
-            mix_values = mix_aligned.values
-            if len(mix_values) > 0 and mix_values[0] not in (0, None):
-                base = mix_values[0]
-                mix_values = (mix_values / base - 1.0) * 100.0
+            mix_values = mix_filled.reindex(pd.DatetimeIndex(tarihler)).ffill().values
 
             fig.add_trace(
                 go.Scatter(
