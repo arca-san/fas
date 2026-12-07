@@ -269,10 +269,13 @@ layout = dbc.Container(
                                 dcc.Loading(
                                     id="loading-chart",
                                     type="default",
-                                    children=dcc.Graph(
-                                        id="fiyat-grafigi",
-                                        style={"height": "460px"},
-                                        config={"displayModeBar": False, "responsive": True},
+                                    children=html.Div(
+                                        style={"height": "460px", "overflow": "hidden"},
+                                        children=dcc.Graph(
+                                            id="fiyat-grafigi",
+                                            style={"height": "100%"},
+                                            config={"displayModeBar": False, "responsive": True},
+                                        ),
                                     ),
                                 ),
                             ]
@@ -311,10 +314,13 @@ layout = dbc.Container(
                                 dcc.Loading(
                                     id="loading-scatter",
                                     type="default",
-                                    children=dcc.Graph(
-                                        id="risk-getiri-scatter",
-                                        style={"height": "420px"},
-                                        config={"displayModeBar": False, "responsive": True},
+                                    children=html.Div(
+                                        style={"height": "420px", "overflow": "hidden"},
+                                        children=dcc.Graph(
+                                            id="risk-getiri-scatter",
+                                            style={"height": "100%"},
+                                            config={"displayModeBar": False, "responsive": True},
+                                        ),
                                     ),
                                 ),
                             ]

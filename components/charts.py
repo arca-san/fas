@@ -207,6 +207,7 @@ def create_price_chart(
         yaxis_title="Getiri (%)",
         hovermode="x unified",
         uirevision=True,
+        height=460,
     )
     fig = apply_chart_theme(fig, theme)
     fig.update_xaxes(tickformat="%m.%Y")
@@ -254,6 +255,7 @@ def create_risk_return_scatter(
         yaxis_title="Getiri (Yıllık, %)",
         hovermode="closest",
         uirevision=True,
+        height=420,
     )
     fig.add_hline(y=0, line_width=1, line_color=CHART_STYLE[theme]["grid"])
     fig.add_vline(x=0, line_width=1, line_color=CHART_STYLE[theme]["grid"])
