@@ -7,6 +7,8 @@ Plotly grafik fabrikasi — fiyat ve getiri grafikleri.
 import pandas as pd
 import plotly.graph_objects as go
 
+from config.constants import METRIC_SHARPE, METRIC_VOLATILITY
+
 CHART_COLORS = {
     "light": ["#1d4ed8", "#0891b2", "#b45309", "#15803d", "#7c3aed", "#64748b"],
     "dark": ["#60a5fa", "#22d3ee", "#fbbf24", "#4ade80", "#c084fc", "#94a3b8"],
@@ -137,8 +139,8 @@ def create_price_chart(
         color = palette[i % len(palette)]
 
         m = metrics.get(kod, {}) if metrics else {}
-        sharpe_str = f"{m.get('Sharpe Orani', 0):.3f}" if m else "N/A"
-        vol_str = f"{m.get('Volatilite (Yillik)', 0):.2f}" if m else "N/A"
+        sharpe_str = f"{m.get(METRIC_SHARPE, 0):.3f}" if m else "N/A"
+        vol_str = f"{m.get(METRIC_VOLATILITY, 0):.2f}" if m else "N/A"
         corr_val = correlations.get(kod) if correlations else None
         corr_str = f"{corr_val:.4f}" if corr_val is not None else "N/A"
 
@@ -166,7 +168,12 @@ def create_price_chart(
                 continue
 
             tarihler = list(ortak_tarihler)
-            bm_values = bm_filled.reindex(pd.DatetimeIndex(tarihler)).ffill().values
+            bm_aligned = bm_filled.reindex(pd.DatetimeIndex(tarihler)).ffill()
+            bm_values = bm_aligned.values
+            # Ham endeks seviyesini kumulatif getiriye (%) cevir
+            if len(bm_values) > 0 and bm_values[0] not in (0, None):
+                base = bm_values[0]
+                bm_values = (bm_values / base - 1.0) * 100.0
 
             fig.add_trace(
                 go.Scatter(
@@ -186,7 +193,11 @@ def create_price_chart(
         if not mix_series.empty:
             mix_filled = mix_series.ffill()
             tarihler = list(ortak_tarihler)
-            mix_values = mix_filled.reindex(pd.DatetimeIndex(tarihler)).ffill().values
+            mix_aligned = mix_filled.reindex(pd.DatetimeIndex(tarihler)).ffill()
+            mix_values = mix_aligned.values
+            if len(mix_values) > 0 and mix_values[0] not in (0, None):
+                base = mix_values[0]
+                mix_values = (mix_values / base - 1.0) * 100.0
 
             fig.add_trace(
                 go.Scatter(
