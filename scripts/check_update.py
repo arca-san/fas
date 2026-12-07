@@ -70,7 +70,8 @@ def main() -> int:
         print(f"  Uzak  : {latest}")
         if zip_url:
             print(f"Indirme: {zip_url}")
-        print("Guncel surumu GitHub Releases sayfasindan indirip klasorun uzerine yazin.")
+        print("Kullanmaniz gereken komut: git pull origin master")
+        print("(Git yoksa: GitHub Releases sayfasindan guncel zip'i indirip klasorun uzerine yazin.)")
         return 1
 
     print(f"Surum guncel: {local}")
