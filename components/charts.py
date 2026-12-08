@@ -214,7 +214,7 @@ def create_price_chart(
         height=460,
     )
     fig = apply_chart_theme(fig, theme)
-    fig.update_xaxes(tickformat="%m.%Y")
+    fig.update_xaxes(tickformat="%m.%Y", hoverformat="%d.%m.%Y")
     return fig
 
 
