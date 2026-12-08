@@ -1042,6 +1042,33 @@ def update_weight_total(weight_values):
 
 
 @callback(
+    Output({"type": "mix-weight-input", "index": ALL}, "value"),
+    Input({"type": "mix-weight-input", "index": ALL}, "n_blur"),
+    State({"type": "mix-weight-input", "index": ALL}, "value"),
+    prevent_initial_call=True,
+)
+def normalize_mix_weights(n_blur, weight_values):
+    """Kutucuktan cikinca agirliklari normalize edip yuzde olarak yaz."""
+    if not weight_values or all(v is None for v in weight_values):
+        return dash.no_update
+
+    values = []
+    for v in weight_values:
+        try:
+            values.append(max(float(v), 0.0) if v is not None else 0.0)
+        except (TypeError, ValueError):
+            values.append(0.0)
+
+    total = sum(values)
+    if total > 0:
+        normalized = [v / total * 100.0 for v in values]
+    else:
+        normalized = [100.0 / len(values)] * len(values)
+
+    return [round(v, 2) for v in normalized]
+
+
+@callback(
     Output("mix-benchmark-store", "data"),
     Input("create-mix-btn", "n_clicks"),
     State("benchmark-dropdown", "value"),
