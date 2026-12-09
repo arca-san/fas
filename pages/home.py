@@ -68,6 +68,7 @@ mix_modal = dbc.Modal(
         ]),
         dbc.ModalFooter([
             dbc.Button("Oluştur", id="create-mix-btn", color="primary", className="me-2"),
+            dbc.Button("Tamam", id="tamam-mix-btn", color="success", className="me-2"),
             dbc.Button("İptal", id="cancel-mix-btn", color="secondary"),
         ]),
     ],
@@ -984,11 +985,11 @@ def _build_metrics_table(fund_dict: dict, mix_series: pd.Series = None, mix_name
     Output("mix-modal", "is_open"),
     Input("open-mix-modal-btn", "n_clicks"),
     Input("cancel-mix-btn", "n_clicks"),
-    Input("create-mix-btn", "n_clicks"),
+    Input("tamam-mix-btn", "n_clicks"),
     State("mix-modal", "is_open"),
     prevent_initial_call=True,
 )
-def toggle_mix_modal(open_click, cancel_click, create_click, is_open):
+def toggle_mix_modal(open_click, cancel_click, tamam_click, is_open):
     if dash.callback_context.triggered_id == "open-mix-modal-btn":
         return True
     return False
@@ -1043,13 +1044,13 @@ def update_weight_total(weight_values):
 
 @callback(
     Output({"type": "mix-weight-input", "index": ALL}, "value"),
-    Input({"type": "mix-weight-input", "index": ALL}, "n_blur"),
+    Input("create-mix-btn", "n_clicks"),
     State({"type": "mix-weight-input", "index": ALL}, "value"),
     prevent_initial_call=True,
 )
-def normalize_mix_weights(n_blur, weight_values):
-    """Kutucuktan cikinca agirliklari normalize edip yuzde olarak yaz."""
-    if not weight_values or all(v is None for v in weight_values):
+def normalize_mix_weights(n_clicks, weight_values):
+    """Oluştur'a basinca agirliklari normalize edip yuzde olarak kutulara yaz."""
+    if not n_clicks or not weight_values:
         return dash.no_update
 
     values = []
@@ -1070,7 +1071,7 @@ def normalize_mix_weights(n_blur, weight_values):
 
 @callback(
     Output("mix-benchmark-store", "data"),
-    Input("create-mix-btn", "n_clicks"),
+    Input("tamam-mix-btn", "n_clicks"),
     State("benchmark-dropdown", "value"),
     State({"type": "mix-weight-input", "index": ALL}, "value"),
     State({"type": "mix-weight-input", "index": ALL}, "id"),
