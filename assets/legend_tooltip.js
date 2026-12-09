@@ -26,7 +26,6 @@
     }
 
     function fullName(code, gd) {
-        // Once trace meta bilgisinden dene (fon ve benchmark tam adlari)
         try {
             if (gd && gd.data) {
                 var trace = gd.data.find(function (tr) {
@@ -38,17 +37,28 @@
         return nameMap()[code] || "";
     }
 
+    // Lejant ogesi: hover hedefi metin, renk cizgisi veya seffaf toggle alani olabilir.
+    function legendText(target) {
+        var legend = target.closest(".js-plotly-plot .legend");
+        if (!legend) return null;
+        var item = target.closest("g.traces") || target.closest("g.legendtoggle");
+        if (!item) item = legend;
+        return item.querySelector ? item.querySelector("text.legendtext, text") : null;
+    }
+
     function onOver(event) {
         var target = event.target;
         if (!target || !target.closest) return;
-        var legend = target.closest(".js-plotly-plot .legend");
-        if (!legend) return;
-        var textEl = target.closest("text");
+        var textEl = legendText(target);
         if (!textEl) return;
         var code = (textEl.textContent || "").trim();
         var gd = target.closest(".js-plotly-plot");
         var full = fullName(code, gd);
         if (!full || full === code) return;
+
+        // Tarayici tooltip'i (yedek)
+        textEl.setAttribute("title", code + " - " + full);
+
         var el = ensureTip();
         el.textContent = code + " - " + full;
         el.style.display = "block";
