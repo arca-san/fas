@@ -1203,6 +1203,6 @@ def update_summary_table(results_data, selected_metric):
     if not results_data:
         return html.Small("Veri bulunamadı. Lütfen analiz yapın.", className="text-muted")
     ctx = dash.callback_context
-    if ctx.triggered_id == "pf-results-store":
+    if ctx.triggered_id == "pf-results-store" or not selected_metric:
         selected_metric = selected_metric or METRIC_SHARPE
     return _build_summary_table(results_data, selected_metric)
