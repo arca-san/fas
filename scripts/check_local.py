@@ -32,6 +32,7 @@ REQUIRED_MODULES = [
 VERSION_CHECKS = {
     "dash": ((4, 1), (4, 5)),
     "dash_mantine_components": ((2, 0), (3, 0)),
+    "dash_bootstrap_components": ((2, 0), (3, 0)),
 }
 
 
