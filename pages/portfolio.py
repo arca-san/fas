@@ -346,12 +346,16 @@ layout = dbc.Container(
                             label="Grafik",
                             tab_id="pf-tab-chart",
                             children=[
-                                dcc.Loading(
-                                    id="pf-loading-chart",
-                                    type="default",
-                                    children=dcc.Graph(
-                                        id="pf-chart",
-                                        config={"displayModeBar": False, "responsive": True},
+                                html.Div(
+                                    style={"height": "460px", "overflow": "hidden"},
+                                    children=dcc.Loading(
+                                        id="pf-loading-chart",
+                                        type="default",
+                                        children=dcc.Graph(
+                                            id="pf-chart",
+                                            style={"height": "100%"},
+                                            config={"displayModeBar": False, "responsive": False},
+                                        ),
                                     ),
                                 ),
                             ],
