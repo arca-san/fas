@@ -4,6 +4,8 @@
 Ana Sayfa — Fon seçimi, benchmark, tarih aralığı ve analiz parametreleri.
 """
 
+import json
+
 import dash
 from dash import html, dcc, callback, Output, Input, State, MATCH, ALL
 import dash_bootstrap_components as dbc
@@ -19,7 +21,8 @@ from components.metrics import calculate_fund_metrics, select_fund_benchmark, ca
 from components.format import format_metric
 from config.logger import get_logger
 from config.benchmarks import benchmark_options as kyd_benchmark_options
-from config.benchmarks import benchmark_koda_gore, all_benchmark_options, get_benchmark_data
+from config.benchmarks import benchmark_koda_gore, all_benchmark_options, get_benchmark_data, BIST_KYD_ENDEXLER
+from config.yahoo_benchmarks import YAHOO_BENCHMARKS
 from config.settings import CALENDAR_ALIGN_METHOD
 from tlref_scraper import TLREFScraper, TLREFConverter
 import plotly.graph_objects as go
@@ -52,6 +55,11 @@ _TLREF_OPTION = {"label": "TLREF (Risksiz Getiri)", "value": "TLREF"}
 
 _BENCHMARK_OPTIONS = [_TLREF_OPTION] + all_benchmark_options()
 
+# Lejant tooltip'i icin kod -> tam ad haritasi
+_BENCHMARK_NAME_MAP = {e["kod"]: e["ad"] for e in BIST_KYD_ENDEXLER}
+_BENCHMARK_NAME_MAP.update({e["kod"]: e["ad"] for e in YAHOO_BENCHMARKS})
+_BENCHMARK_NAME_MAP["TLREF"] = "TLREF (Risksiz Getiri)"
+
 # Varsayılan tarih aralığı: son 1 yıl
 _DEFAULT_END = date.today()
 _DEFAULT_START = _DEFAULT_END - timedelta(days=365)
@@ -79,6 +87,11 @@ mix_modal = dbc.Modal(
 
 layout = dbc.Container(
     [
+        html.Script(
+            json.dumps(_BENCHMARK_NAME_MAP, ensure_ascii=False),
+            id="benchmark-name-map",
+            type="application/json",
+        ),
         dcc.Store(id="mix-benchmark-store"),
         dcc.Store(id="auto-benchmarks-store"),
         dcc.Store(id="fav-store", storage_type="local"),
@@ -151,6 +164,7 @@ layout = dbc.Container(
                                                     searchable=True,
                                                     clearable=True,
                                                 ),
+                                                html.Div(id="auto-benchmark-notice", className="mt-2"),
                                                 dbc.Button(
                                                     [
                                                         html.I(className="bi bi-layers"),
@@ -1113,6 +1127,7 @@ def create_mix_benchmark(create_click, selected_benchmarks, weight_values, weigh
 
 @callback(
     Output("benchmark-dropdown", "value"),
+    Output("auto-benchmark-notice", "children"),
     Input("auto-benchmarks-store", "data"),
     State("benchmark-dropdown", "value"),
     prevent_initial_call=True,
@@ -1120,15 +1135,31 @@ def create_mix_benchmark(create_click, selected_benchmarks, weight_values, weigh
 def update_benchmark_with_auto(auto_bm_codes, current_value):
     """Auto-benchmark kodlarini dropdown'a ekle (sadece ilk yuklemede)."""
     if not auto_bm_codes:
-        return dash.no_update
+        return dash.no_update, dash.no_update
 
     current = current_value or []
     has_auto = any(c in current for c in auto_bm_codes)
     if has_auto:
-        return dash.no_update
+        return dash.no_update, dash.no_update
 
     merged = list(current) + list(auto_bm_codes)
-    return merged
+
+    parts = []
+    for code in auto_bm_codes:
+        full = _BENCHMARK_NAME_MAP.get(code)
+        parts.append(f"{code} ({full})" if full else code)
+
+    notice = dbc.Alert(
+        [
+            html.I(className="bi bi-info-circle me-2"),
+            html.Span("Otomatik kıyas ölçütü eklendi: "),
+            html.Span(", ".join(parts), className="fw-semibold"),
+        ],
+        color="info",
+        dismissable=True,
+        className="py-2 mb-0 small",
+    )
+    return merged, notice
 
 
 # ── Callback: favorileri goster ──────────────────────────────────────
