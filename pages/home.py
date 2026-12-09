@@ -50,6 +50,8 @@ except Exception as exc:
     logger.warning("Fon listesi yuklenemedi: %s", exc)
     _ALL_FUNDS = []
 
+_FUND_NAME_MAP = {f.get("fonKod"): f.get("unvan") for f in _ALL_FUNDS if f.get("fonKod")}
+
 # Benchmark seçenekleri
 _TLREF_OPTION = {"label": "TLREF (Risksiz Getiri)", "value": "TLREF"}
 
@@ -707,6 +709,7 @@ def run_analysis(
             mix_benchmark=chart_mix,
             correlations=fon_benchmark_correlations,
             theme=theme,
+            fund_names=_FUND_NAME_MAP,
         )
         auto_bm_codes = list(auto_bm_codes_set)
 

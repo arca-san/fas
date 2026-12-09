@@ -114,6 +114,7 @@ def create_price_chart(
     mix_benchmark: dict = None,
     correlations: dict = None,
     theme: str = "light",
+    fund_names: dict = None,
 ) -> go.Figure:
     """Fon ve benchmark(lar) kumulatif getiri grafigi."""
     theme = normalize_theme(theme)
@@ -169,6 +170,7 @@ def create_price_chart(
                 y=cum_return,
                 mode="lines",
                 name=kod,
+                meta=(fund_names or {}).get(kod, kod),
                 line=dict(color=color, width=2),
                 hovertemplate=(
                     f"%{{fullData.name}}<br>"
@@ -199,6 +201,7 @@ def create_price_chart(
                     y=bm_values,
                     mode="lines",
                     name=bm_kod,
+                    meta=benchmark_full_name(bm_kod),
                     line=dict(color=bm_colors[i % len(bm_colors)], width=1.5, dash="dash"),
                     hovertemplate=(
                         f"{bm_kod} ({benchmark_full_name(bm_kod)}): "
@@ -222,6 +225,7 @@ def create_price_chart(
                     y=mix_values,
                     mode="lines",
                     name=mix_name,
+                    meta=mix_name,
                     line=dict(color=style["mix"], width=2.5, dash="dot"),
                     hovertemplate="%{fullData.name}: %{y:.2f}%<extra></extra>",
                 )

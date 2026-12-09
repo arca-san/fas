@@ -25,7 +25,16 @@
         return tip;
     }
 
-    function fullName(code) {
+    function fullName(code, gd) {
+        // Once trace meta bilgisinden dene (fon ve benchmark tam adlari)
+        try {
+            if (gd && gd.data) {
+                var trace = gd.data.find(function (tr) {
+                    return tr && tr.name && String(tr.name).trim() === code;
+                });
+                if (trace && trace.meta) return String(trace.meta);
+            }
+        } catch (e) {}
         return nameMap()[code] || "";
     }
 
@@ -37,8 +46,9 @@
         var textEl = target.closest("text");
         if (!textEl) return;
         var code = (textEl.textContent || "").trim();
-        var full = fullName(code);
-        if (!full) return;
+        var gd = target.closest(".js-plotly-plot");
+        var full = fullName(code, gd);
+        if (!full || full === code) return;
         var el = ensureTip();
         el.textContent = code + " - " + full;
         el.style.display = "block";
