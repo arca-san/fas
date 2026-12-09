@@ -451,21 +451,31 @@ def update_weight_total(weight_values):
 def create_mix_benchmark(create_click, selected_benchmarks, weight_values, weight_ids):
     if not create_click or not selected_benchmarks:
         return None
-    weights = {}
-    total = 0
+
+    raw = {}
     for i, input_id in enumerate(weight_ids):
         bm = input_id["index"]
         w = weight_values[i] if i < len(weight_values) else None
-        if w is not None and w > 0:
-            weights[bm] = w
-            total += w
-    if total == 0:
+        try:
+            w = float(w) if w is not None else 0.0
+        except (TypeError, ValueError):
+            w = 0.0
+        raw[bm] = max(w, 0.0)
+
+    if not raw:
         return None
-    normalized = {bm: w / total for bm, w in weights.items()}
-    mix_parts = [f"{bm} %{w*100:.0f}" for bm, w in normalized.items()]
+
+    total = sum(raw.values())
+    if total > 0:
+        normalized = {bm: w / total for bm, w in raw.items() if w > 0}
+    else:
+        n = len(raw)
+        normalized = {bm: 1.0 / n for bm in raw}
+
+    mix_parts = [f"%{w*100:.0f} {bm}" for bm, w in normalized.items()]
     return {
         "benchmarks": normalized,
-        "name": f"Mix ({', '.join(mix_parts)})",
+        "name": f"Özel kıyas ({' + '.join(mix_parts)})",
     }
 
 
