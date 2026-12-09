@@ -61,6 +61,8 @@ except Exception as exc:
     logger.warning("Fon listesi yuklenemedi: %s", exc)
     _ALL_FUNDS = []
 
+_FUND_NAME_MAP = {f.get("fonKod"): f.get("unvan") for f in _ALL_FUNDS if f.get("fonKod")}
+
 _TLREF_OPTION = {"label": "TLREF (Risksiz Getiri)", "value": "TLREF"}
 _BENCHMARK_OPTIONS = [_TLREF_OPTION] + all_benchmark_options()
 
@@ -1173,6 +1175,7 @@ def run_portfolio_analysis(n_clicks, fon_kodlari, benchmark_values, period_value
             metrics=tooltip_metrics,
             mix_benchmark=chart_mix,
             theme=theme,
+            fund_names=_FUND_NAME_MAP,
         )
 
         active_detail = detail_tabs[0].tab_id if detail_tabs else None
