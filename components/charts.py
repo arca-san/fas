@@ -9,6 +9,25 @@ import plotly.graph_objects as go
 
 from config.constants import METRIC_SHARPE, METRIC_VOLATILITY
 
+
+def benchmark_full_name(code: str) -> str:
+    """Benchmark kodunun tam adini dondur (bilinmiyorsa kodun kendisi)."""
+    try:
+        from config.benchmarks import benchmark_koda_gore
+        info = benchmark_koda_gore(code)
+        if info:
+            return info["ad"]
+    except Exception:
+        pass
+    try:
+        from config.yahoo_benchmarks import yahoo_benchmark_koda_gore
+        info = yahoo_benchmark_koda_gore(code)
+        if info:
+            return info["ad"]
+    except Exception:
+        pass
+    return code
+
 CHART_COLORS = {
     "light": ["#1d4ed8", "#0891b2", "#b45309", "#15803d", "#7c3aed", "#64748b"],
     "dark": ["#60a5fa", "#22d3ee", "#fbbf24", "#4ade80", "#c084fc", "#94a3b8"],
@@ -181,7 +200,10 @@ def create_price_chart(
                     mode="lines",
                     name=bm_kod,
                     line=dict(color=bm_colors[i % len(bm_colors)], width=1.5, dash="dash"),
-                    hovertemplate="%{fullData.name}: %{y:.2f}%<extra></extra>",
+                    hovertemplate=(
+                        f"{bm_kod} ({benchmark_full_name(bm_kod)}): "
+                        "%{y:.2f}%<extra></extra>"
+                    ),
                 )
             )
 
