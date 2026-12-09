@@ -1399,3 +1399,19 @@ legend {
 .fas-table-scroll thead th[data-sort="desc"]::after { content: "▼"; }
 
 .dash-datepicker-input-wrapper { border: 0 !important; }
+
+/* Lejant kisaltma tooltip */
+.fas-legend-tip {
+  position: fixed;
+  z-index: 2000;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: var(--fas-surface);
+  color: var(--fas-ink);
+  border: 1px solid var(--fas-border);
+  font-size: 12px;
+  line-height: 1.4;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+  max-width: 320px;
+}
