@@ -53,3 +53,9 @@ def test_percentage_prefix_stripped():
 def test_legal_text_has_no_substitute():
     code, _ = resolve_benchmark_name("Fon serbest fon niteliğinde olduğu için uygulanmaz.")
     assert code is None
+
+
+def test_audit_aliases():
+    assert resolve_benchmark_name("BIST-KYD Özel Sektör Kira Sert. Endeksi")[0] == "KOZEL"
+    assert resolve_benchmark_name("BİS 100 Getiri Endeksi")[0] == "XU100.IS"
+    assert resolve_benchmark_name("Dynamic Food & Beverage Intellidex Getiri Endeksi (DZFTR)")[0] == "FHISE"
