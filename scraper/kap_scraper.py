@@ -38,6 +38,101 @@ def _norm_name(value: str) -> str:
     return " ".join(value.split())
 
 
+# KAP'ta gecen ancak config/benchmarks.py'deki adlarla birebir eslesmeyen
+# endeks adlari icin acik ikame (alias) eslesmeleri.
+# Anahtar: normalize edilmis KAP adi, Deger: sistemdeki benchmark kodu.
+KAP_INDEX_ALIASES = {
+    # BIST hisse endeksleri
+    "bist 100 getiri": "XU100.IS",
+    "bist 100": "XU100.IS",
+    "bist-100 getiri": "XU100.IS",
+    "bist 100-30 getiri": "XU030.IS",
+    "bist 30 getiri": "XU030.IS",
+    "bist-30 getiri": "XU030.IS",
+    "bist tüm-100 getiri": "XUTUM.IS",
+    "bist tüm getiri": "XUTUM.IS",
+    "bist sinai getiri": "XU100.IS",
+    "bist gıda içecek getiri": "XU100.IS",
+    "bist elektrik getiri (xelkt_cfnn tltl)": "XU100.IS",
+    "bist katılım 50 getiri": "XU100.IS",
+    "bist katılım tüm getiri": "XU100.IS",
+    "%80 bist 100 getiri": "XU100.IS",
+    "35 bist teknoloji ağırlık sınırlamalı getiri (xtkjs_g)": "XU100.IS",
+    # KYD varyantlari
+    "bist kyd altın fiyat ağırlıklı ortalama": "ATORT",
+    "bist-kyd altın fiyat ağırlıklı ortalama": "ATORT",
+    "bist-kyd altın": "ATKAP",
+    "bist-kyd repo (brüt)": "REPBR",
+    "bist kyd repo (brüt)": "REPBR",
+    "bist-kyd repo brüt": "REPBR",
+    "bist kyd repo brüt": "REPBR",
+    "bist-kyd o/n repo brüt": "REPBR",
+    "bist-kyd 1 aylık mevduat tl": "MEVTL",
+    "bist-kyd 1aylık mevduat tl": "MEVTL",
+    "bist- kyd 1 aylık mevduat usd": "MEVUS",
+    "bist-kyd 1 aylık mevduat usd": "MEVUS",
+    "bist-kyd 1 aylık kar payı": "KARTL",
+    "bist-kyd 1 aylık kar payı tl": "KARTL",
+    "bist-kyd 1 aylık kar payı (tl)": "KARTL",
+    "bist-kyd 1 aylık kar payı usd": "KARUS",
+    "1 aylık kar payı usd": "KARUS",
+    "bist-kyd kamu eurobond usd (tl)": "EUSTL",
+    "bist-kyd kamu eurobond usd": "EBUSD",
+    "bist- kyd kamu eurobond (usd-tl)": "EUSTL",
+    "bist-kyd ösba sabit": "OSABT",
+    "bist-kyd osba sabit": "OSABT",
+    "bist ösba değişken": "ODEGS",
+    "bist-kyd özel sektör kira sertifikaları": "KOZEL",
+    "bist-kyd kamu kira sertifikaları": "KDEVL",
+    "bist-kyd di̇bs 91 gün": "TD91G",
+    "bist-kyd dibs 91 gün": "TD91G",
+    "bist-kyd di̇bs tüm": "TDTUM",
+    "bist-kyd dibs tüm": "TDTUM",
+    "bist-kyd tüfe": "TTUFE",
+    # Yabanci endeksler: hisse senedi karisimiyla temsil edilir
+    "msci türkiye": "XU100.IS",
+    "nasdaq us benchmark aerospace and defense total return index (nqusb502010) net total return": "FHISE",
+    "solactive global uranium & nuclear components total return index (solurant)": "FHISE",
+}
+
+
+def resolve_benchmark_name(name: str) -> tuple[Optional[str], str]:
+    """KAP endeks adini sistemdeki benchmark koduna esle.
+
+    Returns
+    -------
+    (code, source)
+        source: "exact" | "alias" | "keyword" | None
+    """
+    normalized = _norm_name(name)
+
+    from config.benchmarks import BIST_KYD_ENDEXLER
+    from config.yahoo_benchmarks import YAHOO_BENCHMARKS
+
+    name_to_code = {_norm_name(b["ad"]): b["kod"] for b in BIST_KYD_ENDEXLER}
+    name_to_code.update({_norm_name(b["ad"]): b["kod"] for b in YAHOO_BENCHMARKS})
+
+    code = name_to_code.get(normalized)
+    if code:
+        return code, "exact"
+
+    # Acik alias ikameleri
+    code = KAP_INDEX_ALIASES.get(normalized)
+    if code:
+        return code, "alias"
+
+    # Contains bazli eslesme
+    for known_name, known_code in name_to_code.items():
+        if known_name and (known_name in normalized or normalized in known_name):
+            return known_code, "exact"
+
+    code = _map_kap_name_to_code(name)
+    if code:
+        return code, "keyword"
+
+    return None, None
+
+
 def _map_kap_name_to_code(name: str) -> Optional[str]:
     """KAP karsilastirma olcutu adini mevcut benchmark koduna esle.
 
@@ -239,18 +334,13 @@ class KAPScraper:
         self._fund_path_cache[code] = slug
         return slug
 
-    def scrape_benchmark(self, fund_code: str) -> Optional[list]:
-        """KAP sayfasından benchmark verilerini çeker.
-
-        Parameters
-        ----------
-        fund_code : str
-            TEFAS fon kodu (orn: "NJR")
+    def fetch_raw_benchmarks(self, fund_code: str) -> Optional[list]:
+        """KAP sayfasindaki karsilastirma olcutu satirlarini ham olarak ceker.
 
         Returns
         -------
         list | None
-            [{"kod": str, "agirlik": float, "ad": str}, ...] veya None
+            [{"ad": str, "agirlik": float}, ...] veya None
         """
         fund_code = fund_code.upper().strip()
 
@@ -294,42 +384,48 @@ class KAPScraper:
         )
 
         if not pairs:
-            logger.warning("KAP sayfasinda benchmark verisi bulunamadi (%s)", fund_code)
             return None
 
-        # Benchmark ad -> kod eslesmesi
-        from config.benchmarks import BIST_KYD_ENDEXLER
-        from config.yahoo_benchmarks import YAHOO_BENCHMARKS
-
-        name_to_code = {_norm_name(b["ad"]): b["kod"] for b in BIST_KYD_ENDEXLER}
-        name_to_code.update({_norm_name(b["ad"]): b["kod"] for b in YAHOO_BENCHMARKS})
-
-        benchmarks = []
-        seen_codes = set()
-
+        raw = []
         for raw_name, raw_pct in pairs:
             name = raw_name.strip()
-            normalized = _norm_name(name)
-
-            code = name_to_code.get(normalized)
-            if code is None:
-                # Son çare: contains bazli eslesme
-                for known_name, known_code in name_to_code.items():
-                    if known_name and (known_name in normalized or normalized in known_name):
-                        code = known_code
-                        break
-
-            if code is None:
-                code = _map_kap_name_to_code(name)
-
-            if not code or code in seen_codes:
-                continue
-
             try:
                 weight = float(raw_pct.strip().replace(",", ".")) / 100.0
             except ValueError:
                 weight = 1.0
+            raw.append({"ad": name, "agirlik": weight})
+        return raw
 
+    def scrape_benchmark(self, fund_code: str) -> Optional[list]:
+        """KAP sayfasından benchmark verilerini çeker.
+
+        Parameters
+        ----------
+        fund_code : str
+            TEFAS fon kodu (orn: "NJR")
+
+        Returns
+        -------
+        list | None
+            [{"kod": str, "agirlik": float, "ad": str}, ...] veya None
+        """
+        fund_code = fund_code.upper().strip()
+
+        raw = self.fetch_raw_benchmarks(fund_code)
+        if not raw:
+            logger.warning("KAP sayfasinda benchmark verisi bulunamadi (%s)", fund_code)
+            return None
+
+        benchmarks = []
+        seen_codes = set()
+
+        for item in raw:
+            name = item["ad"]
+            code, source = resolve_benchmark_name(name)
+            if not code or code in seen_codes:
+                continue
+
+            weight = item["agirlik"]
             if weight <= 0:
                 weight = 1.0
 
