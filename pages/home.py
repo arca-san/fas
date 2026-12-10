@@ -598,6 +598,7 @@ def run_analysis(
         # Fon benchmarklarını yükle ve karışım hesapla
         fon_benchmark_series = {}
         fon_benchmark_sources = {}
+        fon_benchmark_details = {}
         auto_bm_codes_set = set()
         
         for fon_kodu in fund_dict:
@@ -606,6 +607,7 @@ def run_analysis(
             fon_benchmark_sources[fon_kodu] = bm_result["source"]
             
             benchmarks = bm_result["benchmarks"]
+            fon_benchmark_details[fon_kodu] = benchmarks
             if benchmarks:
                 for bm_info in benchmarks:
                     auto_bm_codes_set.add(bm_info["kod"])
@@ -692,6 +694,7 @@ def run_analysis(
             fon_benchmark_series=fon_benchmark_series,
             fon_benchmark_sources=fon_benchmark_sources,
             fon_benchmark_correlations=fon_benchmark_correlations,
+            fon_benchmark_details=fon_benchmark_details,
         )
 
         chart_mix = None
@@ -729,7 +732,7 @@ def run_analysis(
         )
 
 
-def _build_metrics_table(fund_dict: dict, mix_series: pd.Series = None, mix_name: str = None, fon_benchmark_series: dict = None, fon_benchmark_sources: dict = None, fon_benchmark_correlations: dict = None):
+def _build_metrics_table(fund_dict: dict, mix_series: pd.Series = None, mix_name: str = None, fon_benchmark_series: dict = None, fon_benchmark_sources: dict = None, fon_benchmark_correlations: dict = None, fon_benchmark_details: dict = None):
     """Fon metriklerini tablo olarak olustur."""
     from config.constants import (
         METRIC_TOTAL_RETURN,
@@ -842,14 +845,22 @@ def _build_metrics_table(fund_dict: dict, mix_series: pd.Series = None, mix_name
                         pass
                     break
             
-            # Benchmark detaylarını çıkar
+            # Benchmark detaylarını çıkar (KAP'tan gelen gerçek bileşim)
             bm_details = []
-            from config.benchmark_mapping import get_fallback_benchmarks
-            mapping = get_fallback_benchmarks(kategori)
-            for kod, agirlik in mapping.items():
-                bm_info = benchmark_koda_gore(kod)
-                ad = bm_info["ad"] if bm_info else kod
-                bm_details.append(f"{ad} (%{agirlik*100:.0f})")
+            ikame_details = []
+            actual = (fon_benchmark_details or {}).get(fon_kodu) or []
+            if actual:
+                for bm in actual:
+                    bm_details.append(f"{bm['kod']} (%{bm['agirlik']*100:.0f})")
+                    if bm.get("ad") and bm.get("eslesme") in ("alias", "keyword"):
+                        ikame_details.append(f"{bm['ad']} → {bm['kod']}")
+            else:
+                from config.benchmark_mapping import get_fallback_benchmarks
+                mapping = get_fallback_benchmarks(kategori)
+                for kod, agirlik in mapping.items():
+                    bm_info = benchmark_koda_gore(kod)
+                    ad = bm_info["ad"] if bm_info else kod
+                    bm_details.append(f"{ad} (%{agirlik*100:.0f})")
             
             # Kaynaga gore alert rengi ve mesaji
             if source == "kap_cache":
@@ -867,7 +878,15 @@ def _build_metrics_table(fund_dict: dict, mix_series: pd.Series = None, mix_name
                     "KAP taraması başarısız oldu; kategori bazlı eşleme kullanıldı.",
                     className="text-warning d-block mt-1",
                 )
-            
+
+            if ikame_details:
+                ikame_msg = html.Small(
+                    "İkame endeks: " + " · ".join(ikame_details),
+                    className="text-muted d-block mt-1",
+                )
+            else:
+                ikame_msg = None
+
             notifications.append(
                 dbc.Alert(
                     [
@@ -877,7 +896,7 @@ def _build_metrics_table(fund_dict: dict, mix_series: pd.Series = None, mix_name
                         html.Small(" + ".join(bm_details)),
                         html.Br(),
                         html.Small(f"Kaynak: {source_msg}", className="text-muted"),
-                    ] + ([extra_msg] if extra_msg else []),
+                    ] + ([extra_msg] if extra_msg else []) + ([ikame_msg] if ikame_msg else []),
                     color=color,
                     dismissable=True,
                     className="mb-2 py-2",
