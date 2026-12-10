@@ -91,6 +91,7 @@ KAP_INDEX_ALIASES = {
     "bist-kyd osba sabit": "OSABT",
     "bist ösba değişken": "ODEGS",
     "bist-kyd özel sektör kira sertifikaları": "KOZEL",
+    "bist-kyd ozel sektor kira sert.": "KOZEL",
     "bist-kyd kamu kira sertifikaları": "KDEVL",
     "bist-kyd di̇bs 91 gün": "TD91G",
     "bist-kyd dibs 91 gün": "TD91G",
@@ -100,6 +101,8 @@ KAP_INDEX_ALIASES = {
     # Yabanci endeksler: hisse senedi karisimiyla temsil edilir
     "msci türkiye": "XU100.IS",
     "garanti bbva iklim getiri (gbnie)": "XU100.IS",
+    "bis 100 getiri": "XU100.IS",
+    "dynamic food & beverage intellidex getiri (dzftr)": "FHISE",
     "nasdaq us benchmark aerospace and defense total return index (nqusb502010) net total return": "FHISE",
     "solactive global uranium & nuclear components total return index (solurant)": "FHISE",
 }
