@@ -466,6 +466,7 @@ class KAPScraper:
                     "kod": code,
                     "agirlik": weight,
                     "ad": name,
+                    "eslesme": source,
                 }
             )
 

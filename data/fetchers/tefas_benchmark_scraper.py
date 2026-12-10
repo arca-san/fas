@@ -80,7 +80,12 @@ class TefasBenchmarkScraper:
         if cached:
             dbg(f"KAP cache'den bulundu: {len(cached)} benchmark")
             benchmarks = [
-                {"kod": bm["kod"], "agirlik": bm["agirlik"]}
+                {
+                    "kod": bm["kod"],
+                    "agirlik": bm["agirlik"],
+                    "ad": bm.get("ad"),
+                    "eslesme": bm.get("eslesme"),
+                }
                 for bm in cached
             ]
             return {
@@ -96,7 +101,12 @@ class TefasBenchmarkScraper:
         if kap_result:
             dbg(f"KAP scraping'den bulundu: {len(kap_result)} benchmark")
             benchmarks = [
-                {"kod": bm["kod"], "agirlik": bm["agirlik"]}
+                {
+                    "kod": bm["kod"],
+                    "agirlik": bm["agirlik"],
+                    "ad": bm.get("ad"),
+                    "eslesme": bm.get("eslesme"),
+                }
                 for bm in kap_result
             ]
             return {
