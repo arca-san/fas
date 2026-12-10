@@ -31,10 +31,18 @@ CACHE_TTL_HOURS = 24
 KAP_FUND_LIST_URL = "https://www.kap.org.tr/tr/YatirimFonlari/YF"
 
 
+_TR_FOLD = str.maketrans({
+    "ı": "i", "İ": "i", "ş": "s", "Ş": "s", "ğ": "g", "Ğ": "g",
+    "ü": "u", "Ü": "u", "ö": "o", "Ö": "o", "ç": "c", "Ç": "c",
+    "â": "a", "Â": "a", "î": "i", "Î": "i", "û": "u", "Û": "u",
+})
+
+
 def _norm_name(value: str) -> str:
     """Karsilastirma olcutu adini benchmark eslesmesi icin normalize et."""
-    value = (value or "").strip().lower()
+    value = (value or "").strip().translate(_TR_FOLD).lower()
     value = value.replace("endeksi", "")
+    value = re.sub(r"^[%\d.,\s]+", "", value)
     return " ".join(value.split())
 
 
@@ -91,6 +99,7 @@ KAP_INDEX_ALIASES = {
     "bist-kyd tüfe": "TTUFE",
     # Yabanci endeksler: hisse senedi karisimiyla temsil edilir
     "msci türkiye": "XU100.IS",
+    "garanti bbva iklim getiri (gbnie)": "XU100.IS",
     "nasdaq us benchmark aerospace and defense total return index (nqusb502010) net total return": "FHISE",
     "solactive global uranium & nuclear components total return index (solurant)": "FHISE",
 }
@@ -138,17 +147,39 @@ def _map_kap_name_to_code(name: str) -> Optional[str]:
 
     Tam eslesme bulunamadiginda anahtar kelime bazli eslesme yapar.
     """
-    low = (name or "").lower()
-    low = " ".join(low.split())
+    low = _norm_name(name)
 
     # Yahoo / BIST endeksleri
-    if "bist 100" in low or "bist-100" in low or "bist100" in low:
-        return "XU100.IS"
-    if "bist 30" in low or "bist-30" in low:
+    if "bist 30" in low or "bist-30" in low or "bist30" in low:
         return "XU030.IS"
-    if "bist tüm" in low or "bist tum" in low or "bist-100" in low:
-        if "tüm" in low or "tum" in low:
-            return "XUTUM.IS"
+    if "bist tum" in low or "bist-tum" in low:
+        return "XUTUM.IS"
+    if ("bist" in low or "borsa istanbul" in low) and "kyd" not in low:
+        return "XU100.IS"
+
+    # Yabanci hisse endeksleri
+    if "nasdaq 100" in low or "nasdaq-100" in low or "ndx" in low:
+        return "^NDX"
+    if "nasdaq" in low:
+        return "^IXIC"
+    if "dow jones" in low:
+        return "^DJI"
+    if "ftse" in low and "all world" in low:
+        return "FHISE"
+    if any(k in low for k in ("msci", "ftse", "solactive", "stoxx", "indxx",
+                              "s&p", "reality shares", "nyse", "russell")):
+        return "FHISE"
+
+    # Gumus / kiymetli maden / emtia
+    if any(k in low for k in ("gumus", "silver", "xag")):
+        return "ATKAP"
+    if any(k in low for k in ("emtia", "commodity", "brent", "petrol", "crude",
+                              "altin", "gold", "gsci")):
+        return "ATKAP"
+
+    # Yabanci tahvil / sukuk
+    if any(k in low for k in ("treasury", "sukuk", "us govt", "bond index")):
+        return "EBUSD"
 
     # Repo
     if "repo" in low:
