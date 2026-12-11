@@ -239,10 +239,40 @@ def _map_kap_name_to_code(name: str) -> Optional[str]:
         return "EBUSD"
 
     # Kira sertifikalari
-    if "kira sertifika" in low:
+    if "kira sertifika" in low or "kamu sertifika" in low:
         if "özel" in low or "ozel" in low:
             return "KOZEL"
         return "KDEVL"
+
+    # KYD turevleri
+    if "ost" in low:
+        if "degisken" in low:
+            return "ODEGS"
+        if "sabit" in low:
+            return "OSABT"
+    if "o/n" in low:
+        return "REPBR"
+    if "bono" in low or "dibs" in low or ("kyd" in low and "gun" in low):
+        if "91" in low:
+            return "TD91G"
+        if "182" in low:
+            return "T182G"
+        if "365" in low:
+            return "T365G"
+        if "547" in low:
+            return "T547G"
+    if "sertfika" in low:  # yaygin yazim hatasi
+        return "KOZEL" if "ozel" in low else "KDEVL"
+
+    # Sirket/ozel portfoy endeksleri -> BIST 100 ikamesi
+    if "sirketleri" in low:
+        return "XU100.IS"
+
+    # Yabanci sektorel endeksler
+    if "agriculture" in low:
+        return "ATKAP"
+    if "clean energy" in low or "semiconductor" in low:
+        return "FHISE"
 
     # DIBS / kamu iç borçlanma
     if (
