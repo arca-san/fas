@@ -181,6 +181,8 @@ def _map_kap_name_to_code(name: str) -> Optional[str]:
         return "XU100.IS"
     if any(k in low for k in ("ak portfoy", "halkbank", "yapi kredi portfoy", "reuters koc")):
         return "XU100.IS"
+    if "ortaklik payi" in low:
+        return "XU100.IS"
     if "bloomberg" in low:
         if any(k in low for k in ("subindex", "commodity", "energy", "metals")):
             return "ATKAP"
