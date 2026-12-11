@@ -658,9 +658,28 @@ def doviz_listesi() -> List[Dict[str, Any]]:
 
 
 def tum_fonlar(fon_tipi: str = "YAT") -> List[Dict[str, Any]]:
-    """Tüm fonların kod/ünvan/kurucu listesi."""
-    return _post("/api/statistics/tefas/getFplFonList",
+    """Tüm fonların kod/ünvan/kurucu listesi.
+
+    getFplFonList yanıtı sürüme göre ``fonKodu/fonUnvan`` ya da eski
+    ``fonKod/unvan`` alanlarını döndürebiliyor; tüketiciler her iki şemayı da
+    okuduğu için her satırda iki varyant da doldurulur. Var olmayan bir kod
+    uydurulmaz, diğer alanlar aynen korunur.
+    """
+    rows = _post("/api/statistics/tefas/getFplFonList",
                  {"fonTipi": fon_tipi}).get("data") or []
+    fonlar: List[Dict[str, Any]] = []
+    for f in rows:
+        if not isinstance(f, dict):
+            continue
+        f = dict(f)
+        kod = f.get("fonKodu") or f.get("fonKod")
+        unvan = f.get("fonUnvan") or f.get("unvan")
+        if kod:
+            f["fonKodu"] = f["fonKod"] = kod
+        if unvan:
+            f["fonUnvan"] = f["unvan"] = unvan
+        fonlar.append(f)
+    return fonlar
 
 
 _tum_fonlar_cache: Optional[List[Dict[str, Any]]] = None
