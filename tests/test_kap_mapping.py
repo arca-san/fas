@@ -66,3 +66,10 @@ def test_bloomberg_and_foxberry():
     assert resolve_benchmark_name("Bloomberg Precious Metals Subindex")[0] == "ATKAP"
     assert resolve_benchmark_name("Bloomberg World Large&Mid Cap Price Return Index (WORLD Index)")[0] == "FHISE"
     assert resolve_benchmark_name("Foxberry Tematica Sustainable Future of Food NTR Index")[0] == "FHISE"
+
+
+def test_final_audit_leftovers():
+    assert resolve_benchmark_name("Ak Portföy Değer Odaklı 100 Getiri Endeksi")[0] == "XU100.IS"
+    assert resolve_benchmark_name("Halkbank Sürdürülebilirlik 30 Getiri Endeksi")[0] == "XU030.IS"
+    assert resolve_benchmark_name("Morningstar Global Artificial Intelligence Select Index (MSGAISNU Index)")[0] == "FHISE"
+    assert resolve_benchmark_name("MVIS® Global Rare Earth/Strategic Metals Total Return Index (MVREMXTR)")[0] == "FHISE"
