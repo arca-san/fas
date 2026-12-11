@@ -506,27 +506,35 @@ class KAPScraper:
             return None
 
         benchmarks = []
-        seen_codes = set()
+        by_code = {}
 
         for item in raw:
             name = item["ad"]
             code, source = resolve_benchmark_name(name)
-            if not code or code in seen_codes:
+            if not code:
                 continue
 
             weight = item["agirlik"]
             if weight <= 0:
-                weight = 1.0
+                # Acikca %0 verilen bilesen benchmark'a dahil degildir;
+                # tam agirliga yukseltmek karisimi bozar.
+                continue
 
-            seen_codes.add(code)
-            benchmarks.append(
-                {
-                    "kod": code,
-                    "agirlik": weight,
-                    "ad": name,
-                    "eslesme": source,
-                }
-            )
+            existing = by_code.get(code)
+            if existing is not None:
+                # Ayni koda cozulen satirlarin agirliklari toplanir; ilk
+                # satirin adi/kaynagi korunur. Boylece goreli oran bozulmaz.
+                existing["agirlik"] += weight
+                continue
+
+            entry = {
+                "kod": code,
+                "agirlik": weight,
+                "ad": name,
+                "eslesme": source,
+            }
+            by_code[code] = entry
+            benchmarks.append(entry)
 
         if not benchmarks:
             logger.warning("KAP benchmarklari kodlara eslestirilemedi (%s)", fund_code)
