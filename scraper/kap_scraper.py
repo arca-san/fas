@@ -170,7 +170,11 @@ def _map_kap_name_to_code(name: str) -> Optional[str]:
     if "ftse" in low and "all world" in low:
         return "FHISE"
     if any(k in low for k in ("msci", "ftse", "solactive", "stoxx", "indxx",
-                              "s&p", "reality shares", "nyse", "russell")):
+                              "s&p", "reality shares", "nyse", "russell", "foxberry")):
+        return "FHISE"
+    if "bloomberg" in low:
+        if any(k in low for k in ("subindex", "commodity", "energy", "metals")):
+            return "ATKAP"
         return "FHISE"
 
     # Gumus / kiymetli maden / emtia
