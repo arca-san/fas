@@ -103,6 +103,15 @@ class TestMaxDrawdown:
     def test_short_series(self):
         assert _max_drawdown(pd.Series([0.01])) == 0.0
 
+    def test_first_return_negative_counts_initial_capital(self):
+        # Ilk getiri negatifse baslangic sermayesi (1.0) zirve olarak
+        # alinmali: 1 -> 0.5 => %50 dusus.
+        assert abs(_max_drawdown(pd.Series([-0.50])) - 50.0) < 0.01
+        assert abs(_max_drawdown(pd.Series([-0.5, 0.1])) - 50.0) < 0.01
+
+    def test_empty_series(self):
+        assert _max_drawdown(pd.Series([], dtype=float)) == 0.0
+
 
 class TestValueAtRisk:
     def test_known_distribution(self):

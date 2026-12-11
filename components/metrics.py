@@ -70,10 +70,13 @@ def _downside_vol(daily_returns: pd.Series) -> float:
 
 def _max_drawdown(daily_returns: pd.Series) -> float:
     """Maksimum dusus (peak-to-trough) yuzdesini hesapla, pozitif deger."""
-    if len(daily_returns) < 2:
+    if len(daily_returns) == 0:
         return 0.0
     cum = (1 + daily_returns).cumprod()
-    running_max = cum.expanding().max()
+    # Baslangic sermayesi (1.0) her zaman bir zirve adayidir: cum[0] zaten
+    # 1 + r0 oldugu icin ilk getiri negatifse zirve listenin disinda kalir ve
+    # dusus 0 gorunurdu. Tek gozlem de gecerli bir tek-nokta dusustur.
+    running_max = cum.cummax().clip(lower=1.0)
     drawdown = (cum - running_max) / running_max
     max_dd = drawdown.min()
     return abs(max_dd) * 100
