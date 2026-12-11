@@ -809,12 +809,21 @@ def _build_detail_tab_content(
                     break
 
             bm_details = []
-            from config.benchmark_mapping import get_fallback_benchmarks
-            mapping = get_fallback_benchmarks(kategori)
-            for kod, agirlik in mapping.items():
-                bm_info = benchmark_koda_gore(kod)
-                ad = bm_info["ad"] if bm_info else kod
-                bm_details.append(f"{ad} (%{agirlik*100:.0f})")
+            ikame_details = []
+            from scraper.kap_scraper import KAPScraper
+            cached = KAPScraper().get_cached(fon_kodu) or []
+            if cached:
+                for bm in cached:
+                    bm_details.append(f"{bm['kod']} (%{bm['agirlik']*100:.0f})")
+                    if bm.get("ad") and bm.get("eslesme") in ("alias", "keyword"):
+                        ikame_details.append(f"{bm['ad']} → {bm['kod']}")
+            else:
+                from config.benchmark_mapping import get_fallback_benchmarks
+                mapping = get_fallback_benchmarks(kategori)
+                for kod, agirlik in mapping.items():
+                    bm_info = benchmark_koda_gore(kod)
+                    ad = bm_info["ad"] if bm_info else kod
+                    bm_details.append(f"{ad} (%{agirlik*100:.0f})")
 
             if source == "kap_cache":
                 color = "success"
@@ -834,7 +843,10 @@ def _build_detail_tab_content(
                     html.Small(" + ".join(bm_details)),
                     html.Br(),
                     html.Small(f"Kaynak: {source_msg}", className="text-muted"),
-                ], color=color, dismissable=True, className="mb-2 py-2",
+                ] + ([html.Small(
+                    "İkame endeks: " + " · ".join(ikame_details),
+                    className="text-muted d-block mt-1",
+                )] if ikame_details else []), color=color, dismissable=True, className="mb-2 py-2",
                    style={"fontSize": "0.9em"})
             )
 
