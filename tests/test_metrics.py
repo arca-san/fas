@@ -310,3 +310,25 @@ class TestEdgeCases:
             removed["FON"][METRIC_ANNUALIZED_RETURN]
         )
         assert math.isfinite(with_bad["FON"][METRIC_ANNUALIZED_RETURN])
+
+    def test_single_negative_return_no_nan(self, sample_rf_series, sample_market_prices):
+        """Tek negatif getiri: orneklem std'si tanimsiz, NaN sizmamali."""
+        dates = pd.date_range("2024-01-01", periods=50, freq="B")
+        prices = np.linspace(100, 150, 50)
+        prices[30] = prices[29] * 0.98  # tam olarak bir negatif getiri
+
+        returns = pd.Series(prices).pct_change().dropna()
+        assert (returns < 0).sum() == 1
+        assert math.isfinite(_downside_vol(returns))
+
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", RuntimeWarning)
+            result = calculate_fund_metrics(
+                {"ONE_NEG": pd.DataFrame({"tarih": dates, "fiyat": prices})},
+                sample_rf_series,
+                sample_market_prices,
+            )
+
+        assert "ONE_NEG" in result
+        for metric, value in result["ONE_NEG"].items():
+            assert math.isfinite(value), f"{metric} NaN/inf: {value}"

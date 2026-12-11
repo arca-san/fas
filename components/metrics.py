@@ -59,7 +59,13 @@ def _downside_vol(daily_returns: pd.Series) -> float:
     neg = daily_returns[daily_returns < 0]
     if len(neg) == 0:
         return 0.0
-    return neg.std(ddof=1) * np.sqrt(TRADING_DAYS)
+    std = neg.std(ddof=1)
+    if not np.isfinite(std):
+        # Tek negatif gozlemde orneklem std'si tanimsizdir (NaN); populasyon
+        # std'sine dus (tek deger icin 0.0). NaN metrik sozlugune ve dcc.Store
+        # JSON yukune sizip UI'da "nan" olarak gorunurdu.
+        std = neg.std(ddof=0)
+    return std * np.sqrt(TRADING_DAYS)
 
 
 def _max_drawdown(daily_returns: pd.Series) -> float:
