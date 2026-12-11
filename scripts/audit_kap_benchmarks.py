@@ -92,6 +92,8 @@ def main() -> int:
     parser.add_argument("--all", action="store_true", help="KAP'taki tum fonlar")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--delay", type=float, default=REQUEST_DELAY_SEC)
+    parser.add_argument("--report-only", action="store_true", help="Sadece cache'den rapor uret")
+    parser.add_argument("--passes", type=int, default=3, help="Rate limit icin gecis sayisi")
     args = parser.parse_args()
 
     codes = kap_fund_codes() if args.all else tefas_fund_codes()
@@ -101,28 +103,46 @@ def main() -> int:
     cache = load_cache()
     scraper = KAPScraper()
 
-    print(f"Denetlenecek fon sayisi: {len(codes)}", flush=True)
-    done = 0
-    for kod in codes:
-        if kod in cache and cache[kod].get("names") is not None:
-            continue
+    if not args.report_only:
+        print(f"Denetlenecek fon sayisi: {len(codes)}", flush=True)
+        for pass_no in range(1, args.passes + 1):
+            done = 0
+            failed = 0
+            for kod in codes:
+                if kod in cache and cache[kod].get("names") is not None:
+                    continue
 
-        raw = scraper.fetch_raw_benchmarks(kod)
-        if raw is None:
-            # Rate limit veya sayfa yok; tekrar denemek icin cache'e yazma
-            print(f"[{kod}] alinamadi (rate limit / sayfa yok), 90 sn bekleniyor...", flush=True)
-            time.sleep(RATE_LIMIT_SLEEP_SEC)
-            raw = scraper.fetch_raw_benchmarks(kod)
+                # KAP'ta sayfasi olmayan fonlari tekrar denemeyelim
+                if scraper._find_fund_slug(kod) is None:
+                    cache[kod] = {
+                        "names": [],
+                        "status": "no_page",
+                        "fetched_at": datetime.now().isoformat(),
+                    }
+                    save_cache(cache)
+                    continue
 
-        cache[kod] = {
-            "names": [[item["ad"], item["agirlik"]] for item in raw] if raw else None,
-            "fetched_at": datetime.now().isoformat(),
-        }
-        save_cache(cache)
-        done += 1
-        if done % 10 == 0:
-            print(f"... {done} fon denetlendi", flush=True)
-        time.sleep(args.delay)
+                raw = scraper.fetch_raw_benchmarks(kod, retries=1)
+                if raw is None:
+                    # Rate limit; bu gecisi atla, sonraki geciste yeniden denenir
+                    failed += 1
+                    print(f"[{kod}] alinamadi (rate limit), sonraki gecise birakildi", flush=True)
+                    time.sleep(args.delay)
+                    continue
+
+                cache[kod] = {
+                    "names": [[item["ad"], item["agirlik"]] for item in raw],
+                    "fetched_at": datetime.now().isoformat(),
+                }
+                save_cache(cache)
+                done += 1
+                if done % 10 == 0:
+                    print(f"... {done} fon denetlendi (gecis {pass_no})", flush=True)
+                time.sleep(args.delay)
+
+            print(f"Gecis {pass_no}: {done} basarili, {failed} basarisiz", flush=True)
+            if failed == 0:
+                break
 
     # Rapor
     name_counts = Counter()
