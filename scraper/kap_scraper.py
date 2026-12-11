@@ -175,6 +175,10 @@ def _map_kap_name_to_code(name: str) -> Optional[str]:
         return "FHISE"
     if "surdurulebilirlik 30" in low:
         return "XU030.IS"
+    if "healthcare" in low or "select sector" in low:
+        return "FHISE"
+    if "temiz enerji" in low:
+        return "XU100.IS"
     if any(k in low for k in ("ak portfoy", "halkbank", "yapi kredi portfoy", "reuters koc")):
         return "XU100.IS"
     if "bloomberg" in low:
