@@ -59,3 +59,10 @@ def test_audit_aliases():
     assert resolve_benchmark_name("BIST-KYD Özel Sektör Kira Sert. Endeksi")[0] == "KOZEL"
     assert resolve_benchmark_name("BİS 100 Getiri Endeksi")[0] == "XU100.IS"
     assert resolve_benchmark_name("Dynamic Food & Beverage Intellidex Getiri Endeksi (DZFTR)")[0] == "FHISE"
+
+
+def test_bloomberg_and_foxberry():
+    assert resolve_benchmark_name("Bloomberg Energy Subindex")[0] == "ATKAP"
+    assert resolve_benchmark_name("Bloomberg Precious Metals Subindex")[0] == "ATKAP"
+    assert resolve_benchmark_name("Bloomberg World Large&Mid Cap Price Return Index (WORLD Index)")[0] == "FHISE"
+    assert resolve_benchmark_name("Foxberry Tematica Sustainable Future of Food NTR Index")[0] == "FHISE"
