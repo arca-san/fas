@@ -368,8 +368,14 @@ class KAPScraper:
         self._fund_path_cache[code] = slug
         return slug
 
-    def fetch_raw_benchmarks(self, fund_code: str) -> Optional[list]:
+    def fetch_raw_benchmarks(self, fund_code: str, retries: int = 3) -> Optional[list]:
         """KAP sayfasindaki karsilastirma olcutu satirlarini ham olarak ceker.
+
+        Parameters
+        ----------
+        retries : int
+            429/timeout durumunda deneme sayisi. Toplu taramalarda 1 verilerek
+            istek kotasi tuketilmemesi saglanir.
 
         Returns
         -------
@@ -385,7 +391,8 @@ class KAPScraper:
         genel_url = f"https://www.kap.org.tr/tr/fon-bilgileri/genel/{slug}"
 
         response = None
-        for attempt in range(3):
+        retries = max(int(retries), 1)
+        for attempt in range(retries):
             try:
                 response = requests.get(
                     genel_url + "?_rsc=1",
@@ -397,14 +404,17 @@ class KAPScraper:
                     },
                 )
                 if response.status_code == 429:
-                    time.sleep(2 ** attempt + 1)
-                    continue
+                    if attempt + 1 < retries:
+                        time.sleep(2 ** attempt + 1)
+                        continue
+                    return None
                 response.raise_for_status()
                 break
             except Exception as exc:
                 logger.warning("KAP sayfasi alinamadi (%s): %s", fund_code, exc)
                 response = None
-                time.sleep(1)
+                if attempt + 1 < retries:
+                    time.sleep(1)
 
         if response is None or response.status_code != 200:
             logger.warning("KAP sayfasi alinamadi (%s)", fund_code)
