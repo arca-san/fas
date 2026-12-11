@@ -33,12 +33,19 @@ TRADING_DAYS = 252
 
 
 def _annual_return(daily_returns: pd.Series) -> float:
-    """Gunluk getirilerden yillandirilmis getiri hesapla (bilesik)."""
+    """Gunluk getirilerden yillandirilmis getiri hesapla (bilesik).
+
+    (1 + r) carpimi pozitif degilse (getiri -%100 veya alti) us alma
+    NaN uretir; tabani kucuk bir epsilon ile sinirla.
+    """
     n = len(daily_returns)
     if n == 0:
         return 0.0
-    total = (1 + daily_returns).prod() ** (TRADING_DAYS / n) - 1
-    return total
+    growth = float((1 + daily_returns).prod())
+    if not np.isfinite(growth):
+        return 0.0
+    growth = max(growth, np.finfo(float).eps)
+    return growth ** (TRADING_DAYS / n) - 1
 
 
 def _annualized_vol(daily_returns: pd.Series) -> float:
@@ -134,6 +141,16 @@ def calculate_fund_metrics(
             continue
 
         df_sorted = df.sort_values("tarih").reset_index(drop=True)
+
+        # Gecersiz fiyatlari (NaN, sonsuz, sifir, negatif) ele: bunlar
+        # -%100 alti getiri uretip yillandirilmis getiriyi NaN yapar.
+        fiyat_numeric = pd.to_numeric(df_sorted["fiyat"], errors="coerce")
+        df_sorted = df_sorted[
+            np.isfinite(fiyat_numeric) & (fiyat_numeric > 0)
+        ].reset_index(drop=True)
+        if len(df_sorted) < 3:
+            continue
+
         prices = df_sorted["fiyat"]
         tarihler = pd.to_datetime(df_sorted["tarih"])
         daily_returns = prices.pct_change().dropna()

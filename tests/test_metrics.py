@@ -1,5 +1,9 @@
+import math
+import warnings
+
 import numpy as np
 import pandas as pd
+import pytest
 
 from components.metrics import (
     calculate_fund_metrics,
@@ -267,5 +271,42 @@ class TestEdgeCases:
         dates = pd.date_range("2024-01-01", periods=50, freq="B")
         prices = [100] * 25 + [-1] * 25
         fund_dict = {"NEG": pd.DataFrame({"tarih": dates, "fiyat": prices})}
-        result = calculate_fund_metrics(fund_dict, sample_rf_series, sample_market_prices)
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", RuntimeWarning)
+            result = calculate_fund_metrics(fund_dict, sample_rf_series, sample_market_prices)
         assert "NEG" in result
+        m = result["NEG"]
+        for metric in (
+            METRIC_ANNUALIZED_RETURN,
+            METRIC_SHARPE,
+            METRIC_SORTINO,
+            METRIC_VOLATILITY,
+            METRIC_VAR,
+            METRIC_CVAR,
+        ):
+            assert metric in m
+            assert math.isfinite(m[metric]), f"{metric} NaN/inf: {m[metric]}"
+
+    def test_interior_negative_price_dropped(self, sample_rf_series, sample_market_prices):
+        dates = pd.date_range("2024-01-01", periods=50, freq="B")
+        np.random.seed(7)
+        prices = 100 * np.exp(np.random.normal(0.001, 0.01, 50).cumsum())
+
+        prices_with_bad = prices.copy()
+        prices_with_bad[20] = -5.0
+        with_bad = calculate_fund_metrics(
+            {"FON": pd.DataFrame({"tarih": dates, "fiyat": prices_with_bad})},
+            sample_rf_series,
+            sample_market_prices,
+        )
+        removed = calculate_fund_metrics(
+            {"FON": pd.DataFrame({"tarih": dates.delete(20), "fiyat": np.delete(prices, 20)})},
+            sample_rf_series,
+            sample_market_prices,
+        )
+
+        assert "FON" in with_bad and "FON" in removed
+        assert with_bad["FON"][METRIC_ANNUALIZED_RETURN] == pytest.approx(
+            removed["FON"][METRIC_ANNUALIZED_RETURN]
+        )
+        assert math.isfinite(with_bad["FON"][METRIC_ANNUALIZED_RETURN])
