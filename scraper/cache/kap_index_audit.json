@@ -1,0 +1,8990 @@
+{
+ "AAL": {
+  "names": [
+   [
+    "BIST-KYD Kamu İç Borçlanma Araçları Endeksleri Kısa Vade",
+    0.4
+   ],
+   [
+    "BIST-KYD O/N Repo Endeksleri Brüt",
+    0.6
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:40:48.469103"
+ },
+ "AAS": {
+  "names": null,
+  "fetched_at": "2026-12-11T10:19:21.059595"
+ },
+ "AAV": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:42:20.656451"
+ },
+ "AC1": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:42:21.451435"
+ },
+ "ACC": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.95
+   ],
+   [
+    "S&P 500 Total Return Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:42:22.292502"
+ },
+ "ACD": {
+  "names": [
+   [
+    "BİST100 GETİRİ ENDEKSİ",
+    0.55
+   ],
+   [
+    "KYD DİBS 547 Gün",
+    0.2
+   ],
+   [
+    "KYD ÖSBA Değişken",
+    0.15
+   ],
+   [
+    "BİST-KYD TL O/N Net Repo Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:44:10.558137"
+ },
+ "ACU": {
+  "names": null,
+  "fetched_at": "2026-12-11T01:13:03.530924"
+ },
+ "ADE": {
+  "names": [
+   [
+    "BIST100 Getiri Endeksi",
+    0.55
+   ],
+   [
+    "BIST-KYD 1 Aylık TL Mevduat Endeksi",
+    0.15
+   ],
+   [
+    "BIST-KYD DIBS Kısa Endeksi",
+    0.1
+   ],
+   [
+    "KYD Altın Endeksi",
+    0.1
+   ],
+   [
+    "KYD Kamu USD Eurobond Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:45:44.331216"
+ },
+ "ADP": {
+  "names": [
+   [
+    "BIST Banka Getiri Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:45:45.871650"
+ },
+ "AED": {
+  "names": [
+   [
+    "BIST-100 Getiri Endeksi",
+    0.55
+   ],
+   [
+    "BIST-KYD Kamu Eurobond USD (TL) Endeksi",
+    0.15
+   ],
+   [
+    "BIST-KYD O/N Repo Endeksleri Bürüt",
+    0.15
+   ],
+   [
+    "BIST-KYD Altın Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:45:47.478620"
+ },
+ "AES": {
+  "names": [
+   [
+    "SPGCCLP INDEX (S&P GSCI CRUDE OIL OFFICIAL CLOSE INDEX ER)",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:45:48.985646"
+ },
+ "AEV": {
+  "names": [
+   [
+    "BIST Sınai Getiri Endeksi",
+    0.8
+   ],
+   [
+    "BIST-KYD Repo Brüt Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:45:50.501986"
+ },
+ "AFA": {
+  "names": [
+   [
+    "MSCI USA Net Total Return USD Index (NDDUUS Index)",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:45:51.996380"
+ },
+ "AFO": {
+  "names": [
+   [
+    "KYD Altın Ağırlıklı Ortalama Fiyat Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:45:53.506622"
+ },
+ "AFS": {
+  "names": [
+   [
+    "MSCI World Health Care Net Total Return USD Index (NDWUHC Index)",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:45:55.193943"
+ },
+ "AFT": {
+  "names": [
+   [
+    "MSCI USA Tech 125 Index (MXUSTECN Index)",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:45:57.012586"
+ },
+ "AFV": {
+  "names": [
+   [
+    "MSCI Europe Net Total Return EUR Index (M7EU Index)",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:45:58.513150"
+ },
+ "AGC": {
+  "names": [
+   [
+    "Bloomberg Series-E US Govt 1-3 Yr Bond Index (Bloomberg <BEUSG1>)",
+    0.65
+   ],
+   [
+    "\\nBIST-KYD DIBS Kısa Endeksi",
+    0.1
+   ],
+   [
+    "BIST KYD Repo Brüt Endeksi",
+    0.25
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:46:00.038985"
+ },
+ "AHV": {
+  "names": null,
+  "fetched_at": "2026-12-11T01:22:05.337639"
+ },
+ "AIS": {
+  "names": null,
+  "fetched_at": "2026-12-11T01:31:07.146252"
+ },
+ "AK2": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm Endeksi \\n",
+    0.7
+   ],
+   [
+    "BIST-KYD DİBS Uzun Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:49:05.640652"
+ },
+ "AK3": {
+  "names": [
+   [
+    "BIST 100 Endeksi",
+    0.9
+   ],
+   [
+    "ST-KYD O/N Repo Brüt Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:49:07.155841"
+ },
+ "AKE": {
+  "names": [
+   [
+    "BIST- KYD KAMU EUROBOND ENDEKSİ (USD-TL) ENDEKSİ",
+    0.65
+   ],
+   [
+    "BIST- KYD 1 AYLIK MEVDUAT USD ENDEKSİ",
+    0.05
+   ],
+   [
+    "BIST-KYD ÖSBA Eurobond USD (TL) Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:49:08.674026"
+ },
+ "AKU": {
+  "names": [
+   [
+    "BİST-30 ENDEKSİ",
+    0.9
+   ],
+   [
+    "KYD O/N REPO BRÜT ENDEKSİ",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:49:10.211365"
+ },
+ "ALC": {
+  "names": [
+   [
+    "BİST Temmettü 25 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD O/N Repo Brüt Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:49:12.168600"
+ },
+ "AN1": {
+  "names": null,
+  "fetched_at": "2026-12-11T01:40:09.993168"
+ },
+ "ANZ": {
+  "names": null,
+  "fetched_at": "2026-12-11T01:49:11.746810"
+ },
+ "AOJ": {
+  "names": [
+   [
+    "BIST-30 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo Brüt Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:52:17.973658"
+ },
+ "AOY": {
+  "names": [
+   [
+    "MSCI Global Alternative Energy Net Return Index (Bloomberg Ticker: NGEAE)",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:52:19.522319"
+ },
+ "APJ": {
+  "names": [
+   [
+    "%95 BIST-100 Getiri Endeksi",
+    0.95
+   ],
+   [
+    "%5 BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:52:21.042613"
+ },
+ "APT": {
+  "names": [
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.15
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD DİBS Orta Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD DİBS Kısa Endeksi",
+    0.25
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:52:22.539082"
+ },
+ "ARE": {
+  "names": [
+   [
+    "S&P Global 100 NTR (Net Total Return) Index (SP100NW)",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:52:24.032263"
+ },
+ "ARL": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Gösterge Mevduat Endeksi (Eşik Değer)",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:52:25.563108"
+ },
+ "ARM": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Gösterge Mevduat Endeksi  (Eşik Değer)",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:52:27.086766"
+ },
+ "AS1": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat USD Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:52:28.774567"
+ },
+ "ASJ": {
+  "names": [
+   [
+    "BIST-100 (Getiri) Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:52:30.263934"
+ },
+ "ATJ": {
+  "names": null,
+  "fetched_at": "2026-12-11T03:43:12.447448"
+ },
+ "AU1": {
+  "names": [
+   [
+    "BİST-KYD Altın Ağırlıklı Ortalama Fiyat Endeksi",
+    0.95
+   ],
+   [
+    "BİST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:54:03.888701"
+ },
+ "AUV": {
+  "names": [
+   [
+    "BIST-KYD Kamu Eurobond 5-15 Yıl USD Endeksi",
+    0.6
+   ],
+   [
+    "BIST-KYD Kamu Eurobond 15+ Yıl USD Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat USD Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:54:05.558232"
+ },
+ "AYA": {
+  "names": [
+   [
+    "BIST Temettü 25 Getiri Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:54:07.080392"
+ },
+ "AYR": {
+  "names": [
+   [
+    "BIST KYD ÖZEL SEKTÖR BORCLANMA ARACLARI ENDEKSİ (SABIT)",
+    0.7
+   ],
+   [
+    "BIST KYD ÖZEL SEKTOR BORCLANMA ARACLARI ENDEKSİ (DEĞİŞKEN)",
+    0.1
+   ],
+   [
+    "KYD O/N REPO BRUT ENDEKSİ",
+    0.1
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:54:08.577249"
+ },
+ "BAG": {
+  "names": null,
+  "fetched_at": "2026-12-11T05:31:45.192741"
+ },
+ "BAI": {
+  "names": null,
+  "fetched_at": "2026-12-11T09:38:59.149304"
+ },
+ "BBF": {
+  "names": [
+   [
+    "BIST-KYD DİBS 182 Gün Endeksi",
+    0.4
+   ],
+   [
+    "BIST- KYD ÖSBA Sabit Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:57:14.144666"
+ },
+ "BBP": {
+  "names": [
+   [
+    "BIST-KYD DIBS Tüm Endeksi",
+    0.6
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:57:15.759107"
+ },
+ "BBS": {
+  "names": null,
+  "fetched_at": "2026-12-11T09:52:52.978222"
+ },
+ "BCK": {
+  "names": [
+   [
+    "The Reality Shares Nasdaq Blockchain Economy Net Total Return Index (Bloomberg Kodu: RSBLCNN)",
+    0.45
+   ],
+   [
+    "STOXX Global Fintech Net Return USD Index (Bloomberg Kodu: STXFTV)",
+    0.2
+   ],
+   [
+    "TL Bazlı BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:58:49.414096"
+ },
+ "BCO": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı Endeksi TL",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T10:58:50.987744"
+ },
+ "BDA": {
+  "names": null,
+  "fetched_at": "2026-12-11T10:01:55.339698"
+ },
+ "BDS": {
+  "names": [
+   [
+    "BIST 100-30 Getiri Endeksi",
+    0.8
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat (TL) Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:00:25.067801"
+ },
+ "BDY": {
+  "names": [
+   [
+    "BIST Tüm -100 Getiri Endeksi (XTUMY)",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:00:26.695399"
+ },
+ "BFE": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:00:28.321301"
+ },
+ "BFS": {
+  "names": [
+   [
+    "Bloomberg Emtia Endeksi",
+    0.65
+   ],
+   [
+    "BIST KYD Altın Fiyat Endeksi",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:00:29.924054"
+ },
+ "BFT": {
+  "names": [
+   [
+    "BİST MALİ GETİRİ ENDEKSİ",
+    0.8
+   ],
+   [
+    "BİST-KYD REPO (BRÜT)",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:00:32.018958"
+ },
+ "BGP": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.35
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.55
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:00:33.607175"
+ },
+ "BGR": {
+  "names": [
+   [
+    "BIST GYO Getiri Endeksi",
+    0.95
+   ],
+   [
+    "BIST KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:00:35.226486"
+ },
+ "BHA": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt)",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:00:36.826286"
+ },
+ "BHE": {
+  "names": [
+   [
+    "%50 BIST 100 GETİRİ + %50 BIST 30 GETİRİ",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:00:38.460929"
+ },
+ "BHI": {
+  "names": null,
+  "fetched_at": "2026-12-11T10:10:57.541257"
+ },
+ "BHL": {
+  "names": null,
+  "fetched_at": "2026-12-11T00:25:32.366279"
+ },
+ "BID": {
+  "names": null,
+  "fetched_at": "2026-12-11T00:34:34.950879"
+ },
+ "BIG": {
+  "names": [
+   [
+    "BIST 500 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST -KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:05:16.779170"
+ },
+ "BIO": {
+  "names": null,
+  "fetched_at": "2026-12-11T00:43:38.854745"
+ },
+ "BIP": {
+  "names": null,
+  "fetched_at": "2026-12-11T00:52:42.654966"
+ },
+ "BIS": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:09:53.619597"
+ },
+ "BIY": {
+  "names": [
+   [
+    "BIST Tüm-100 Getiri Endeksi (XTUMY-G) Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:09:55.152684"
+ },
+ "BJD": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:11:27.267113"
+ },
+ "BKY": {
+  "names": [
+   [
+    "BIST  KYD 1 Aylık Kar Payı USD Endeksi'dir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:11:28.869795"
+ },
+ "BLD": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:13:00.954947"
+ },
+ "BLT": {
+  "names": [
+   [
+    "BIST KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:13:02.544326"
+ },
+ "BNC": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:14:34.737539"
+ },
+ "BNH": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:16:07.370236"
+ },
+ "BOL": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:16:08.891092"
+ },
+ "BON": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm Endeksi",
+    0.7
+   ],
+   [
+    "BIST-KYD DİBS Uzun Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:16:10.420555"
+ },
+ "BPV": {
+  "names": [
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.5
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:16:11.925986"
+ },
+ "BRC": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:17:43.992781"
+ },
+ "BRF": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:19:17.302562"
+ },
+ "BRR": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:20:49.341435"
+ },
+ "BS1": {
+  "names": [
+   [
+    "BIST-KYD 1 AYLIK MEVDUAT TL ENDEKSİ",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:20:50.903823"
+ },
+ "BSD": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:22:22.915060"
+ },
+ "BSM": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:23:55.019393"
+ },
+ "BTE": {
+  "names": [
+   [
+    "%45 Solactive Video Games & Esports Endeksi + %20 NASDAQ-100 Technology Sector Total Return (NTTR) Endeksi + %20 BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi (XTKJS) + %15 BIST-KYD Repo (Brüt) Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:23:56.594948"
+ },
+ "BTK": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:25:28.758348"
+ },
+ "BUB": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:27:00.832889"
+ },
+ "BUV": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:27:02.339006"
+ },
+ "BUY": {
+  "names": [
+   [
+    "BIST SINAİ GETİRİ ENDEKSİ",
+    0.6
+   ],
+   [
+    "BİST SÜRDÜRÜLEBİLİRLİK GETİRİ ENDEKSİ",
+    0.35
+   ],
+   [
+    "BIST-KYD REPO (BÜRÜT) ENDEKSİ",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:27:03.902727"
+ },
+ "BV1": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:27:05.482083"
+ },
+ "BVD": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:28:37.575386"
+ },
+ "BVF": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:30:09.540784"
+ },
+ "BVK": {
+  "names": [
+   [
+    "BIST Katılım Tüm Getiri Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:30:11.078829"
+ },
+ "BVM": {
+  "names": [
+   [
+    "BIST-100 Getiri Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:30:12.627668"
+ },
+ "BVV": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:31:44.663325"
+ },
+ "BVZ": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:33:16.629613"
+ },
+ "CFO": {
+  "names": [
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.4
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:33:18.160604"
+ },
+ "CIN": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:34:50.395651"
+ },
+ "CKF": {
+  "names": [
+   [
+    "BIST Katılım 30 Getiri Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı USD Endeksi",
+    0.5
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:34:51.948760"
+ },
+ "CKL": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:36:24.498535"
+ },
+ "CKS": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:37:56.785522"
+ },
+ "CPT": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:39:28.874159"
+ },
+ "CPU": {
+  "names": [
+   [
+    "NASDAQ - 100 Technology Sector Total Return (NTTR) Endeksi",
+    0.6
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi (XTKJS)",
+    0.3
+   ],
+   [
+    "BIST - KYD 1 Aylık Kar Payı TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:39:30.400729"
+ },
+ "CVK": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:41:02.426138"
+ },
+ "CVL": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı Endeksi (TL)",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:41:03.986759"
+ },
+ "DA1": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:42:36.026966"
+ },
+ "DAH": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.75
+   ],
+   [
+    "BIST 30 Getiri Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD DİBS Tüm Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:42:37.561758"
+ },
+ "DAP": {
+  "names": [
+   [
+    "BİST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ],
+   [
+    "BİST-KYD Repo (Brüt) Endeksi",
+    0.7
+   ],
+   [
+    "BİST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:42:39.113692"
+ },
+ "DAS": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:44:11.238435"
+ },
+ "DBA": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:44:12.992671"
+ },
+ "DBB": {
+  "names": [
+   [
+    "50 BIST-KYD DİBS Tüm Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:44:14.625483"
+ },
+ "DBH": {
+  "names": [
+   [
+    "X BIST-KYD Eurobond USD (TL)",
+    0.8
+   ],
+   [
+    "X BIST-KYD 1 Aylık Gösterge Mevduat USD",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:44:16.223866"
+ },
+ "DBK": {
+  "names": [
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.6
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.15
+   ],
+   [
+    "BIST-KYD 1 Aylık Gösterge Mevduat TL Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:44:17.810887"
+ },
+ "DBP": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:45:49.937941"
+ },
+ "DBZ": {
+  "names": [
+   [
+    "BIST-KYD DİBS 547 Gün Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.36
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.45
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.09
+   ],
+   [
+    "BIST-KYD 1 Aylık Gösterge Mevduat TL Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:45:51.488333"
+ },
+ "DCB": {
+  "names": [
+   [
+    "%100 BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:45:53.030866"
+ },
+ "DDA": {
+  "names": [
+   [
+    "BIST Banka Getiri Endeksi",
+    0.85
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:45:54.664110"
+ },
+ "DDF": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:47:27.034495"
+ },
+ "DEF": {
+  "names": [
+   [
+    "BIST-KYD Repo(Brüt)Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:47:28.574707"
+ },
+ "DEH": {
+  "names": [
+   [
+    "BIST-100 (Getiri) Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:47:30.174206"
+ },
+ "DFC": {
+  "names": [
+   [
+    "Indxx Global Agriculture net Total Return USD Index (Getiri Endeksi USD)",
+    0.45
+   ],
+   [
+    "S&P Food & Beverage Select Industry Index Net Total Return Index (Getiri Endeksi USD)",
+    0.2
+   ],
+   [
+    "BIST Gıda Getiri Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:47:31.767143"
+ },
+ "DFD": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:49:03.961861"
+ },
+ "DGF": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:50:36.066604"
+ },
+ "DGH": {
+  "names": [
+   [
+    "BIST-KYD REPO NET Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:50:37.553605"
+ },
+ "DHJ": {
+  "names": [
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:50:39.119240"
+ },
+ "DHM": {
+  "names": [
+   [
+    "MSCI World ESG Leaders Toplam Getiri Endeksi",
+    0.5
+   ],
+   [
+    "50 BIST Sürdürülebilirlik Getiri Endeksi",
+    0.5
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:50:40.703815"
+ },
+ "DHT": {
+  "names": [
+   [
+    "Nasdaq US Benchmark Aerospace and Defense Net Total Return Index (NQUSB502010N)",
+    0.65
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi (XTKJS_CFCNTLTL)",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:50:42.319797"
+ },
+ "DHV": {
+  "names": [
+   [
+    "BIST Metal ANA (XMANA) Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST 100 (XU100) Getiri Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:50:43.964500"
+ },
+ "DID": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:52:16.115545"
+ },
+ "DIP": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:53:48.155380"
+ },
+ "DKC": {
+  "names": [
+   [
+    "BIST 100 Endeksi",
+    0.5
+   ],
+   [
+    "Bloomberg Global Treasury Endeksi",
+    0.1
+   ],
+   [
+    "S&P 500 Endeksi",
+    0.15
+   ],
+   [
+    "FTSE All World Endeksi",
+    0.15
+   ],
+   [
+    "Bloomberg Commodity Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:53:50.065578"
+ },
+ "DKH": {
+  "names": [
+   [
+    "%90 BIST Katılım 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "10 BIST-KYD 1  Aylık Kar Payı TL",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:53:52.541588"
+ },
+ "DKL": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:55:26.374470"
+ },
+ "DKR": {
+  "names": [
+   [
+    "BIST 30 Getiri Endeksi",
+    0.51
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.49
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:55:27.943660"
+ },
+ "DL2": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:57:00.121269"
+ },
+ "DLD": {
+  "names": [
+   [
+    "BIST Sürdürülebilirlik Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:57:01.725532"
+ },
+ "DLY": {
+  "names": [
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD 1 Aylık Gösterge Mevduat TL Endeksi",
+    0.3
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:57:03.305622"
+ },
+ "DLZ": {
+  "names": null,
+  "fetched_at": "2026-12-10T11:58:35.471511"
+ },
+ "DMG": {
+  "names": [
+   [
+    "XAG kodlu uluslararası ABD doları cinsinden spot gümüş ons fiyasının TCMB alış kuru ile çarpılması yolu ile bulunan değer",
+    0.95
+   ],
+   [
+    "bıst KYD Repo(Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:58:37.056244"
+ },
+ "DNF": {
+  "names": [
+   [
+    "BIST-KYD 1 AYLIK MEVDUAT TL ENDEKSİ",
+    0.7
+   ],
+   [
+    "BIST-KYD 1 AYLIK MEVDUAT USD ENDEKSİ",
+    0.3
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:58:38.606256"
+ },
+ "DNH": {
+  "names": [
+   [
+    "BIST Gayrimenkul Yatırım Ortaklığı Getiri Endeksi",
+    0.3
+   ],
+   [
+    "BIST Taş Toprak Getiri Endeksi",
+    0.3
+   ],
+   [
+    "BIST İnşaat Getiri Endeksi",
+    0.15
+   ],
+   [
+    "BIST Metal Ana Getiri Endeksi",
+    0.15
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:58:40.160871"
+ },
+ "DNK": {
+  "names": [
+   [
+    "%100 BIST-KYD 1 Aylık TL Kâr Payı TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:58:41.693046"
+ },
+ "DNM": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat USD (TL) Endeksi * 1.2",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T11:58:43.220481"
+ },
+ "DNP": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:00:15.595663"
+ },
+ "DOL": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:01:47.717657"
+ },
+ "DOV": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:03:19.711329"
+ },
+ "DPB": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:04:51.738951"
+ },
+ "DPI": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:06:23.783304"
+ },
+ "DPK": {
+  "names": [
+   [
+    "BİST -KYD Kamu Kira Sertifikaları Endeksi",
+    0.8
+   ],
+   [
+    "BİST -KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:06:25.399863"
+ },
+ "DPT": {
+  "names": [
+   [
+    "BİST Temettü 25 Getiri Endeksi",
+    0.95
+   ],
+   [
+    "BİST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:06:26.972871"
+ },
+ "DRA": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:07:59.051127"
+ },
+ "DRT": {
+  "names": [
+   [
+    "Nasdaq CTA Artificial Intelligence & Robotics Index NQROBO Net Total Return Endeksi",
+    0.65
+   ],
+   [
+    "BIST Bilişim Getiri Endeksi (XBLSM_G)",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:08:00.644309"
+ },
+ "DSD": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:09:32.693679"
+ },
+ "DSP": {
+  "names": [
+   [
+    "KYD 1 Aylık Gösterge Mevduat Endeksi TL",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:09:34.333235"
+ },
+ "DTH": {
+  "names": [
+   [
+    "BIST Sürdürülebilirlik Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST 100-30 Getiri Endeksi",
+    0.15
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.45
+   ],
+   [
+    "BIST Elektrik Getiri Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:09:35.889237"
+ },
+ "DTL": {
+  "names": [
+   [
+    "BIST Tüm-100 Getiri Endeksi (XTUMY)",
+    0.9
+   ],
+   [
+    "BİST KYD Repo (Brüt)",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:09:37.430791"
+ },
+ "DTM": {
+  "names": [
+   [
+    "Dow Jones U.S. Dividend 100 Total Return Index (DJUSDIVT)",
+    0.25
+   ],
+   [
+    "BIST Temettü 25 Getiri Endeksi",
+    0.55
+   ],
+   [
+    "BIST-KYD Repo (Brüt)",
+    0.1
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat USD Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:09:38.977277"
+ },
+ "DTZ": {
+  "names": [
+   [
+    "MSCI USA IMI Robotics & AI Select Net USD Index (MXUSRAIN Index)",
+    0.65
+   ],
+   [
+    "BIST Bilişim Getiri Endeksi (XBLSM_G)",
+    0.15
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:09:40.516329"
+ },
+ "DUD": {
+  "names": [
+   [
+    "BIST-KYD Kamu Eurobond 15+ Yıl USD (TL)",
+    0.3
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat USD (TL)",
+    0.1
+   ],
+   [
+    "BIST-KYD Kamu Eurobond 5-15 Yıl USD (TL)",
+    0.6
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:09:42.100361"
+ },
+ "DUV": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm Endeksi",
+    0.55
+   ],
+   [
+    "BIST-KYD DİBS Uzun Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:09:43.648844"
+ },
+ "DVS": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:11:15.720918"
+ },
+ "DVT": {
+  "names": [
+   [
+    "The Nasdaq Yewno Metaverse Total Return Index (Getiri Endeksi)",
+    0.55
+   ],
+   [
+    "Nasdaq CTA Internet Total Return Index (Getiri Endeksi)",
+    0.1
+   ],
+   [
+    "BIST İletişim Getiri Endeksi",
+    0.1
+   ],
+   [
+    "BIST Teknoloji Getiri Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:11:17.725526"
+ },
+ "DXP": {
+  "names": [
+   [
+    "BIST Sınai Getiri Endeksi",
+    0.6
+   ],
+   [
+    "BIST Sürdürülebilirlik Getiri Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:11:19.288905"
+ },
+ "DYN": {
+  "names": [
+   [
+    "Solactive Autonomous & Electric Vehicles Index (Getiri Endeksi)",
+    0.35
+   ],
+   [
+    "Solactive Electric Vehicles and Future Mobility Index (Getiri Endeksi)",
+    0.25
+   ],
+   [
+    "Solactive Global Lithium Index (Getiri Endeksi)",
+    0.05
+   ],
+   [
+    "BIST 100 Getiri Endeksi",
+    0.15
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:11:21.207548"
+ },
+ "DZE": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:11:22.789698"
+ },
+ "DZM": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:12:54.785633"
+ },
+ "EBD": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:14:26.844189"
+ },
+ "EBI": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:15:59.052078"
+ },
+ "EBS": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:17:31.103478"
+ },
+ "EC2": {
+  "names": [
+   [
+    "BIST 100 Endeksi",
+    0.95
+   ],
+   [
+    "BIST KYD O/N Brüt Repo Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:17:32.682214"
+ },
+ "ECA": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.6
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.4
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:17:34.407530"
+ },
+ "EDN": {
+  "names": [
+   [
+    "BIST100 Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.75
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:17:35.988313"
+ },
+ "EDP": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:17:37.531193"
+ },
+ "EDT": {
+  "names": [
+   [
+    "KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:17:39.083173"
+ },
+ "EDU": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:19:11.104270"
+ },
+ "EGR": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.55
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.45
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:19:12.698481"
+ },
+ "EIB": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Gösterge Mevduat TL",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:19:14.274662"
+ },
+ "EID": {
+  "names": [
+   [
+    "BIST 100",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt)",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:19:15.831667"
+ },
+ "EIL": {
+  "names": [
+   [
+    "1",
+    0.9
+   ],
+   [
+    "2",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:19:17.372358"
+ },
+ "EKF": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertifikaları",
+    0.9
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları",
+    0.05
+   ],
+   [
+    "BIST-KYD 1 Aylık Gösterge Kar Payı TL",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:19:18.929557"
+ },
+ "EKH": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kâr Payı (TL) Endeksi",
+    0.1
+   ],
+   [
+    "BIST Katılım 100 Getiri Endeksi",
+    0.9
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:19:20.530454"
+ },
+ "ELZ": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:20:52.506716"
+ },
+ "EML": {
+  "names": [
+   [
+    "FTSE EPRA/NAREIT Global REIT Net Total Return Index (Bloomberg: RNXG Index)",
+    0.65
+   ],
+   [
+    "BIST Gayrimenkul Yatırım Ortaklığı Getiri Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:20:54.106867"
+ },
+ "ENJ": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:20:55.655678"
+ },
+ "EP1": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:22:27.655457"
+ },
+ "EPA": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.9
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:22:29.286664"
+ },
+ "EPC": {
+  "names": [
+   [
+    "BIST Katılım 30 Getiri Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı USD Endeksi",
+    0.5
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:22:31.022610"
+ },
+ "EPI": {
+  "names": [
+   [
+    "BIST İnşaat Sektörü Endeksi",
+    0.3
+   ],
+   [
+    "BIST Taş Toprak Sektörü Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.2
+   ],
+   [
+    "SREITGUN S&P Global REIT US Dolar Index Net Total Return",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:22:32.560471"
+ },
+ "EPJ": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama  Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kâr Payı (TL) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:22:34.099679"
+ },
+ "EPK": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.45
+   ],
+   [
+    "Bloomberg Gümüş Fiyatı (TL)",
+    0.45
+   ],
+   [
+    "BIST KYD 1 Aylık Kar Payı TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:22:35.637260"
+ },
+ "EPP": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:24:07.666022"
+ },
+ "EPT": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.6
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:24:09.368424"
+ },
+ "ESG": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:25:41.432409"
+ },
+ "ESP": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:27:13.638431"
+ },
+ "ETN": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi+%1,50?dir",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:27:15.239535"
+ },
+ "EUN": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:28:47.365501"
+ },
+ "EUZ": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:30:19.625435"
+ },
+ "EVL": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:30:21.321789"
+ },
+ "EVM": {
+  "names": [
+   [
+    "S&P Global Mining & Energy Index",
+    0.65
+   ],
+   [
+    "\\n BIST Elektrik Getiri Endeksi",
+    0.1
+   ],
+   [
+    "BIST Madencilik Getiri Endeksi",
+    0.05
+   ],
+   [
+    "BIST Kimya Petrol Getiri Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:30:22.881048"
+ },
+ "EYT": {
+  "names": [
+   [
+    "BIST - KYD Bir Aylık Mevduat (TL) Endeksi",
+    0.75
+   ],
+   [
+    "BIST - KYD Bir Aylık Mevduat (USD) Endeksi",
+    0.25
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:30:24.514457"
+ },
+ "FAK": {
+  "names": [
+   [
+    "BIST- KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.95
+   ],
+   [
+    "BIST- KYD Bir Aylık Kar Payı (TL) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:30:26.073616"
+ },
+ "FAL": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:30:27.657177"
+ },
+ "FBC": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:30:30.319953"
+ },
+ "FBI": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:32:02.935485"
+ },
+ "FBV": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:33:35.824944"
+ },
+ "FBZ": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:35:07.857718"
+ },
+ "FCK": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kâr Payı TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:35:09.457203"
+ },
+ "FD1": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık TL Mevduat Endeksi*1,1",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:35:11.009599"
+ },
+ "FDG": {
+  "names": [
+   [
+    "Fonun eşik değeri BIST-KYD 1 Aylık Mevduat TL Endeksi * 1,1 olarak belirlenmiştir",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:35:12.545156"
+ },
+ "FDV": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:36:44.817020"
+ },
+ "FFH": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı Endeksi ( TL )",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:36:46.634593"
+ },
+ "FFP": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:36:48.208271"
+ },
+ "FI3": {
+  "names": [
+   [
+    "BIST-KYD DİBS TÜM",
+    0.75
+   ],
+   [
+    "BIST-KYD Repo Brüt",
+    0.1
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:36:49.756945"
+ },
+ "FIB": {
+  "names": [
+   [
+    "BIST - KYD Altın Endeksi Ağ. Ort.\\n",
+    0.9
+   ],
+   [
+    "BIST 30 Endeksi",
+    0.05
+   ],
+   [
+    "BIST - KYD O/N Brüt Repo Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:36:51.289768"
+ },
+ "FID": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:38:23.288567"
+ },
+ "FIL": {
+  "names": [
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD DİBS Değişken Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD OSBA Sabit Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.6
+   ],
+   [
+    "BİST-KYD 1 Aylık  TL Mevduat Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:38:24.838121"
+ },
+ "FIT": {
+  "names": [
+   [
+    "BIST- KYD DIBS Uzun Endeksi",
+    0.3
+   ],
+   [
+    "BIST- KYD\\nDIBS Tüm Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD OSBA Sabit Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt)\\nEndeksi",
+    0.05
+   ],
+   [
+    "BIST- KYD 1 Aylık TL Mevduat Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:38:26.396161"
+ },
+ "FJB": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:39:58.533921"
+ },
+ "FJZ": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:41:30.683415"
+ },
+ "FKE": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:43:03.048009"
+ },
+ "FLS": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:44:35.296060"
+ },
+ "FLY": {
+  "names": [
+   [
+    "Nasdaq US Benchmark Aerospace and Defense Net Total Return Index (NQUSB502010N)",
+    0.65
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi (XTKJS_CFCNTLTL)",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:44:36.878355"
+ },
+ "FMG": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:46:09.123546"
+ },
+ "FMV": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:47:41.329076"
+ },
+ "FNO": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:47:42.928810"
+ },
+ "FP4": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi * 1,20",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:47:44.471052"
+ },
+ "FPE": {
+  "names": [
+   [
+    "BİST-KYD Kamu Eurobond (USD-TL)",
+    0.8
+   ],
+   [
+    "BIST- KYD O/N Brüt Repo Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD 1 Aylık ABD Doları Mevduat Endeksi",
+    0.05
+   ],
+   [
+    "BİST-KYD ÖSBA Eurobond USD (TL) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:47:45.998705"
+ },
+ "FPG": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:49:17.952345"
+ },
+ "FPH": {
+  "names": [
+   [
+    "Bist 30 Endeksi",
+    0.95
+   ],
+   [
+    "BIST -KYD O/N Brüt Repo Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:49:19.508560"
+ },
+ "FPI": {
+  "names": [
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.65
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:49:21.038018"
+ },
+ "FPK": {
+  "names": [
+   [
+    "BIST -KYD O/N Brüt Repo Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit  Endeksi",
+    0.35
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken  Endeksi",
+    0.1
+   ],
+   [
+    "BİST-KYD DİBS 91 Gün",
+    0.35
+   ],
+   [
+    "BİST-KYD 1 Aylık TL Mevduat Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sert. Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:49:22.593721"
+ },
+ "FPR": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:50:54.566356"
+ },
+ "FPZ": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:52:26.909455"
+ },
+ "FRA": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:53:59.374547"
+ },
+ "FRC": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.8
+   ],
+   [
+    "BIST-KYD Repo Brüt Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:54:01.038602"
+ },
+ "FS5": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık TL Mevduat Endeksi +150 baz puan",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:54:02.563782"
+ },
+ "FS6": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık TL Mevduat Endeksi +150 baz puan",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:54:04.110984"
+ },
+ "FSF": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:55:36.266721"
+ },
+ "FSG": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:57:08.460219"
+ },
+ "FSH": {
+  "names": null,
+  "fetched_at": "2026-12-10T12:58:40.670114"
+ },
+ "FSK": {
+  "names": [
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.7
+   ]
+  ],
+  "fetched_at": "2026-12-10T12:58:42.287386"
+ },
+ "FSP": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:00:14.648437"
+ },
+ "FSR": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:01:46.931655"
+ },
+ "FTL": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı (TL) Endeksi",
+    0.9
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:01:48.595415"
+ },
+ "FUA": {
+  "names": [
+   [
+    "BIST SINAİ GETİRİ ENDEKSİ",
+    0.6
+   ],
+   [
+    "BİST SÜRDÜRÜLEBİLİRLİK GETİRİ ENDEKSİ",
+    0.35
+   ],
+   [
+    "BIST-KYD REPO (BÜRÜT) ENDEKSİ",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:01:50.171373"
+ },
+ "FUB": {
+  "names": [
+   [
+    "BIST-KYD Eurobond USD (TL)",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo Brüt Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:01:51.641242"
+ },
+ "FYD": {
+  "names": [
+   [
+    "BIST 100 GETİRİ",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt)",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:01:53.175987"
+ },
+ "FYI": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:03:25.149944"
+ },
+ "FYO": {
+  "names": [
+   [
+    "BIST-KYD ÖSBA SABİT",
+    0.85
+   ],
+   [
+    "BIST-KYD REPO (BRÜT)",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:03:26.762750"
+ },
+ "FZJ": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:04:58.805764"
+ },
+ "FZP": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:06:31.015238"
+ },
+ "GA1": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm Endeksi",
+    0.55
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:06:32.614368"
+ },
+ "GAE": {
+  "names": [
+   [
+    "BIST 30 endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo Brüt endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:06:34.135474"
+ },
+ "GAF": {
+  "names": [
+   [
+    "BIST 100 Endeksi",
+    0.95
+   ],
+   [
+    "KYD O/N Repo Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:06:35.646125"
+ },
+ "GAG": {
+  "names": [
+   [
+    "BİST-KYD 1 Aylık Mevduat USD Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:06:37.247820"
+ },
+ "GAH": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:08:09.614178"
+ },
+ "GAS": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:09:41.714904"
+ },
+ "GBC": {
+  "names": [
+   [
+    "NASDAQ-100 Notional Net Total Return Index (XNDXNNR)",
+    1.0
+   ],
+   [
+    "",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:09:43.531326"
+ },
+ "GBG": {
+  "names": [
+   [
+    "MSCI ACWI ALL WORLD INDEX",
+    0.95
+   ],
+   [
+    "BIST-KYD REPO (BRÜT) ENDEKSİ",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:09:45.054205"
+ },
+ "GBH": {
+  "names": [
+   [
+    "BIST100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:09:46.578259"
+ },
+ "GBJ": {
+  "names": [
+   [
+    "BIST Banka Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ],
+   [
+    "Fon serbest fon niteliğinde olduğu için, Sermaye Piyasası Kurulu'nun VII-128.5 sayılı \\\"Bireysel Portföylerin ve Kolektif Yatırım Kuruluşlarının Performans Sunumuna, Performansa Dayalı Ücretlendirilmesine ve Kolektif Yatırım Kuruluşlarını Notlandırma ve Sıralama Faaliyetlerine İlişkin Esaslar Hakkında Tebliğ\\\" uyarınca, bu Tebliğ'de belirlenen eşik değer alt sınırına ilişkin esaslar uygulanmaz.",
+    0.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:09:48.376757"
+ },
+ "GBL": {
+  "names": [
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:09:49.972435"
+ },
+ "GBN": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:11:21.997403"
+ },
+ "GBV": {
+  "names": [
+   [
+    "Nasdaq Blockchain Economy Net Total Return USD Endeksi",
+    0.65
+   ],
+   [
+    "BIST Teknoloji Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:11:23.607618"
+ },
+ "GBZ": {
+  "names": [
+   [
+    "Bloomberg Kıymetli Madenler Harici Emtialar Toplam Getiri Endeksi (\\nBloomberg Commodity ex-Precious Metals Total Return Index - BCOMXPMT)",
+    0.65
+   ],
+   [
+    "BIST KYD Altın Fiyat Endeksi (Kapanış)",
+    0.25
+   ],
+   [
+    "BIST KYD O/N Repo (Brüt)",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:11:25.136421"
+ },
+ "GGK": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.95
+   ],
+   [
+    "KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:11:26.709243"
+ },
+ "GHS": {
+  "names": [
+   [
+    "BIST 100 endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo Brüt endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:11:28.227282"
+ },
+ "GID": {
+  "names": [
+   [
+    "BIST Gayrimenkul Yatırım Ortaklığı Getiri Endeksi (XGMYO)",
+    0.35
+   ],
+   [
+    "BIST Taş Toprak Getiri Endeksi",
+    0.35
+   ],
+   [
+    "BIST İnşaat Getiri Endeksi",
+    0.1
+   ],
+   [
+    "BIST Metal Ana Getiri Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:11:29.779661"
+ },
+ "GIE": {
+  "names": [
+   [
+    "Garanti BBVA İklim Getiri Endeksi (GBNIE)",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:11:31.342284"
+ },
+ "GIH": {
+  "names": [
+   [
+    "BIST Gıda İçecek Getiri Endeksi",
+    0.8
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:11:32.868704"
+ },
+ "GJB": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:13:04.841758"
+ },
+ "GKF": {
+  "names": [
+   [
+    "BIST Katılım 100 Getiri Endeksi",
+    0.51
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.49
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:13:06.656195"
+ },
+ "GKG": {
+  "names": [
+   [
+    "BIST Temettü Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:13:08.254975"
+ },
+ "GKH": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:14:40.350258"
+ },
+ "GKV": {
+  "names": [
+   [
+    "BIST Katılım 100 Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:14:41.953804"
+ },
+ "GL1": {
+  "names": [
+   [
+    "BIST 100 Pay Getiri Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:14:43.507941"
+ },
+ "GLC": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:16:15.683903"
+ },
+ "GLG": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:17:47.878328"
+ },
+ "GLS": {
+  "names": [
+   [
+    "BIST KYD Kamu Kira Sertifikaları",
+    0.5
+   ],
+   [
+    "Dow Jones Sukuk Endeksi x TCMB USD/TRY Alış Kuru",
+    0.5
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:17:49.544233"
+ },
+ "GMA": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:19:21.535174"
+ },
+ "GMC": {
+  "names": [
+   [
+    "XAG kodlu gümüş fiyatının TL değeri (TL)",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:19:23.138737"
+ },
+ "GMD": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat USD Endeksi?nin TCMB tarafından açıklanan döviz alış kuru dikkate alınarak hesaplanan TL bazında getirisidir",
+    0.65
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:19:24.687102"
+ },
+ "GMI": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:20:57.038286"
+ },
+ "GMN": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:22:29.545003"
+ },
+ "GMR": {
+  "names": [
+   [
+    "BIST 100-30 Endeksi",
+    0.5
+   ],
+   [
+    "BIST TUM-100 Endeksi",
+    0.5
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:22:31.144635"
+ },
+ "GNH": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:22:32.676052"
+ },
+ "GNS": {
+  "names": [
+   [
+    "BIST Elektrik Getiri Endeksi (XELKT)",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:22:34.447058"
+ },
+ "GO1": {
+  "names": [
+   [
+    "-\\tFon'un eşik değeri BIST-KYD 1 Aylık Mevduat TL Endeksi'dir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:22:35.989698"
+ },
+ "GO4": {
+  "names": [
+   [
+    "- Fon?un eşik değeri BIST-KYD 1 Aylık Mevduat TL Endeksi?dir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:22:37.500152"
+ },
+ "GO6": {
+  "names": [
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.65
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:22:39.030685"
+ },
+ "GO9": {
+  "names": [
+   [
+    "BIST 100 Getiri  Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD O/N Brüt Repo Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:22:40.556904"
+ },
+ "GOH": {
+  "names": [
+   [
+    "BIST Tüm -100 Getiri Endeksi (XTUMY)",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:22:42.105687"
+ },
+ "GOL": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:22:43.656827"
+ },
+ "GPA": {
+  "names": [
+   [
+    "BIST-KYD Eurobond USD (TL) endeksi",
+    0.85
+   ],
+   [
+    "BIST-KYD Eurobond EUR (TL) endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD Repo Brüt endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:22:45.196181"
+ },
+ "GPB": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:24:17.144284"
+ },
+ "GPC": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:25:49.248518"
+ },
+ "GPF": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:27:21.407042"
+ },
+ "GPG": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:28:53.570882"
+ },
+ "GPI": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:30:25.882231"
+ },
+ "GPL": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:31:58.070704"
+ },
+ "GPN": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:33:30.180434"
+ },
+ "GPT": {
+  "names": [
+   [
+    "Nasdaq CTA Artificial Intelligence & Robotics Index NQROBO Net Total Return Endeksi",
+    0.6
+   ],
+   [
+    "BIST Bilişim Getiri Endeksi (XBLSM_G)",
+    0.3
+   ],
+   [
+    "BIST KYD 1 Aylık Mevduat TL Endeksi? olarak belirlenmiştir.",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:33:31.779451"
+ },
+ "GPU": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:35:04.091790"
+ },
+ "GPZ": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.35
+   ],
+   [
+    "BIST-KYD Repo Brüt  Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:35:05.734859"
+ },
+ "GRL": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:36:37.742342"
+ },
+ "GRO": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:38:09.921788"
+ },
+ "GRT": {
+  "names": [
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi (XTKJS)",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:38:11.547534"
+ },
+ "GSP": {
+  "names": [
+   [
+    "BIST Temettü Pay Getiri Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:38:13.097583"
+ },
+ "GTA": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo Brüt endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:38:14.629728"
+ },
+ "GTF": {
+  "names": [
+   [
+    "KYD Kamu İç Borçlanma Araçları Endeksi 365 Gün",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:38:16.261511"
+ },
+ "GTH": {
+  "names": [
+   [
+    "BIST Sınai Getiri Endeksi (XUSIN)",
+    0.6
+   ],
+   [
+    "BIST Sürdürülebilirlik Getiri Endeksi",
+    0.35
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:38:17.822367"
+ },
+ "GTM": {
+  "names": [
+   [
+    "BIST Temettü Getiri Endeksi (XTMTU)",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:38:19.453685"
+ },
+ "GTY": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:39:51.442192"
+ },
+ "GTZ": {
+  "names": [
+   [
+    "Bloomberg Gümüş fiyatı (TL) (Bloomberg'de ilan edilen 'XAG' kodlu uluslararası ABD Doları cinsinden spot gümüş ons fiyatının TCMB alış kuru ile çarpılması yoluyla hesaplanan değer)",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:39:53.036439"
+ },
+ "GUB": {
+  "names": [
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.7
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.15
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:39:54.593873"
+ },
+ "GUF": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:41:26.623333"
+ },
+ "GUH": {
+  "names": [
+   [
+    "Nasdaq 100 Teknoloji Sektörü Getiri Endeksi (Nasdaq-100 Technology Sector Total Return Index)",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:41:28.221362"
+ },
+ "GUK": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:43:00.152760"
+ },
+ "GUM": {
+  "names": [
+   [
+    "XAG kodlu gümüş fiyatının TL değeri (Bloomberg?de ilan edilen ?XAG? kodlu uluslararası ABD Doları cinsinden spot gümüş ons fiyatının TCMB alış kuru ile çarpılması yoluyla hesaplanan değer",
+    0.65
+   ],
+   [
+    "Borsa İstanbul Kıymetli Madenler Piyasası Gümüş Ağırlıklı Ortalama Fiyatı (TL)+",
+    0.2
+   ],
+   [
+    "S&P GSCI Silver Official Close Index ER Endeksi (TCMB alış kuru ile çarpılması yoluyla hesaplanan değer)+",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi?dir",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:43:01.755810"
+ },
+ "GUV": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm Endeksi",
+    0.6
+   ],
+   [
+    "BIST-KYD DİBS Uzun Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:43:03.296457"
+ },
+ "GVA": {
+  "names": [
+   [
+    "Solactive Autonomous & Electric Vehicles Index (Getiri Endeksi)",
+    0.65
+   ],
+   [
+    "BIST Sürdürülebilirlik Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:43:04.818261"
+ },
+ "GVI": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:44:36.872236"
+ },
+ "GYK": {
+  "names": [
+   [
+    "BİST-KYD 365 Günlük Kamu İç Borçlanma Araçları Endeksi",
+    0.1
+   ],
+   [
+    "BİST-KYD Özel Sektör Borçlanma Araçları Endeksi Sabit",
+    0.25
+   ],
+   [
+    "BİST-KYD Özel Sektör Borçlanma Araçları Endeksi Değişken",
+    0.45
+   ],
+   [
+    "BİST-KYD O/N Brüt Repo Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:44:38.458127"
+ },
+ "GZE": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:46:11.495153"
+ },
+ "GZG": {
+  "names": [
+   [
+    "S&P Global 1200 Health Care Net Total Return USD Endeksi",
+    0.35
+   ],
+   [
+    "NYSE Factset Global Genomics and Immuno Biopharma Net Total Return (USD) Endeksi",
+    0.3
+   ],
+   [
+    "BIST 100 Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:46:13.800686"
+ },
+ "GZH": {
+  "names": [
+   [
+    "Nasdaq OMX Clean Edge Smart Grid Infrastructure Getiri Endeksi",
+    0.35
+   ],
+   [
+    "S&P Global Clean Energy Transition Getiri Endeksi",
+    0.3
+   ],
+   [
+    "BIST Elekrik Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:46:15.875552"
+ },
+ "GZJ": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:47:47.961763"
+ },
+ "GZL": {
+  "names": [
+   [
+    "Indxx Global Agriculture Net Total Return USD Endeksi (IGAINT)",
+    0.4
+   ],
+   [
+    "Dynamic Food & Beverage Intellidex Getiri Endeksi (DZFTR)",
+    0.25
+   ],
+   [
+    "BIST Gıda Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:47:49.528979"
+ },
+ "GZM": {
+  "names": [
+   [
+    "BIST-KYD Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:47:51.045435"
+ },
+ "GZN": {
+  "names": [
+   [
+    "BIST/KYD MEVDUAT TL",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:47:52.583720"
+ },
+ "GZP": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:49:24.642332"
+ },
+ "GZR": {
+  "names": [
+   [
+    "BIST Sürdürülebilirlik Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo Brüt Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:49:26.118625"
+ },
+ "GZV": {
+  "names": [
+   [
+    "S&P 500 ESG Toplam Getiri Endeksi  (S&P 500 ESG Total Return Index)",
+    0.65
+   ],
+   [
+    "BIST Sürdürülebilirlik Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:49:27.692241"
+ },
+ "GZY": {
+  "names": [
+   [
+    "Stoxx Global 3000 Travel & Leisure Net Return USD Endeksi",
+    0.65
+   ],
+   [
+    "BIST Ulaştırma Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:49:29.204694"
+ },
+ "GZZ": {
+  "names": [
+   [
+    "Indxx Global Fintech Thematic Index Net Total Return USD Endeksi",
+    0.65
+   ],
+   [
+    "BIST Mali Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST- KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:49:30.726181"
+ },
+ "HAI": {
+  "names": [
+   [
+    "BIST KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:49:32.250101"
+ },
+ "HAR": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:51:04.293761"
+ },
+ "HBF": {
+  "names": [
+   [
+    "BIST- KYD ALTIN FİYAT AĞIRLIKLI ORTALAMA ENDEKSİ",
+    0.95
+   ],
+   [
+    "BIST-KYD REPO BRÜT ENDEKSİ",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:51:05.767530"
+ },
+ "HBN": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat Endeksi-TL + %1",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:51:07.333360"
+ },
+ "HBU": {
+  "names": [
+   [
+    "BIST 30 Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:51:08.845402"
+ },
+ "HDD": {
+  "names": [
+   [
+    "BIST 100 ENDEKSİ",
+    0.5
+   ],
+   [
+    "BIST KYD REPO(BRÜT) ENDEKSİ",
+    0.4
+   ],
+   [
+    "BIST-KYD OSBA SABİT ENDEKSİ",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:51:10.311192"
+ },
+ "HFO": {
+  "names": [
+   [
+    "BIST Katılım 50 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı (TL) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:51:11.777644"
+ },
+ "HFR": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:51:13.283163"
+ },
+ "HIH": {
+  "names": [
+   [
+    "BIST Holding ve Yatırım Getiri Endeksi (XHOLD)",
+    0.6
+   ],
+   [
+    "BIST100 Getiri Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:51:14.779652"
+ },
+ "HIZ": {
+  "names": [
+   [
+    "BİST 100 Getiri Endeksi",
+    0.3
+   ],
+   [
+    "S&P 500 Total Return Index",
+    0.5
+   ],
+   [
+    "BİST-KYD 1 Aylık Mevduat (TL) Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:51:16.281889"
+ },
+ "HKG": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:52:48.339331"
+ },
+ "HKR": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:54:20.298173"
+ },
+ "HMG": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:55:52.217575"
+ },
+ "HMS": {
+  "names": [
+   [
+    "BIST Sürdürülebilirlik Getiri Endeksi",
+    0.95
+   ],
+   [
+    "BIST KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:55:53.692914"
+ },
+ "HOA": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:57:25.630825"
+ },
+ "HOY": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat USD Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:57:27.114824"
+ },
+ "HPD": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat USD  Endeksi",
+    0.5
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:57:28.561515"
+ },
+ "HPO": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat Endeksi-TL",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:57:30.005965"
+ },
+ "HPT": {
+  "names": [
+   [
+    "KYD DİBS 91 GÜN",
+    0.4
+   ],
+   [
+    "BIST-KYD ÖSBA SABİT",
+    0.4
+   ],
+   [
+    "BIST-KYD REPO (BRÜT) Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:57:31.447708"
+ },
+ "HRZ": {
+  "names": [
+   [
+    "BIST Halka Arz Getiri Endeksi (XHARZ_CFCNTLTL)",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:57:32.989071"
+ },
+ "HSA": {
+  "names": [
+   [
+    "BIST 100 GETİRİ",
+    0.5
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.5
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:57:34.453693"
+ },
+ "HSL": {
+  "names": [
+   [
+    "BIST-KYD REPO (BRÜT) Endeksi",
+    0.8
+   ],
+   [
+    "BIST-KYD DIBS 91 Gün",
+    0.1
+   ],
+   [
+    "BIST KYD ÖSBA Sabit",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:57:35.944367"
+ },
+ "HST": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm",
+    0.75
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit",
+    0.05
+   ],
+   [
+    "BIST-KYD Repo Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:57:37.652620"
+ },
+ "HTF": {
+  "names": null,
+  "fetched_at": "2026-12-10T13:59:09.748703"
+ },
+ "HTK": {
+  "names": [
+   [
+    "S&P Aerospace & Defense Select Industry Total Return Index",
+    0.65
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.15
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T13:59:11.314618"
+ },
+ "HTS": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:00:43.354569"
+ },
+ "HVI": {
+  "names": [
+   [
+    "BIST Holding ve Yatırım Getiri Endeksi (XHOLD)",
+    0.6
+   ],
+   [
+    "BIST500 Getiri Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:00:44.894897"
+ },
+ "HVS": {
+  "names": [
+   [
+    "BİST 30 endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:00:46.430493"
+ },
+ "HVT": {
+  "names": [
+   [
+    "BIST-KYD DIBS 91 Gün Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD REPO (Brüt) Endeksi",
+    0.3
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:00:47.937607"
+ },
+ "HVU": {
+  "names": [
+   [
+    "BIST-KYD 1Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:00:49.459840"
+ },
+ "HVZ": {
+  "names": [
+   [
+    "BIST-100 Getiri Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo(Brüt)Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:00:50.997389"
+ },
+ "HYP": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:02:23.167506"
+ },
+ "HYU": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:03:55.223942"
+ },
+ "IAE": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.7
+   ],
+   [
+    "BIST-KYD DIBS Kısa Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:03:56.730678"
+ },
+ "IAM": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:05:28.913088"
+ },
+ "IAR": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:07:01.930315"
+ },
+ "IAT": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:08:34.152309"
+ },
+ "IAY": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:08:35.688619"
+ },
+ "IBB": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:10:07.691017"
+ },
+ "ICC": {
+  "names": [
+   [
+    "BİST-KYD Repo (Brüt) Endeksi",
+    0.5
+   ],
+   [
+    "BIST 100 Getiri Endeksi",
+    0.4
+   ],
+   [
+    "BİST-KYD ÖSBA Sabit Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:10:09.334324"
+ },
+ "ICD": {
+  "names": [
+   [
+    "BİST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:10:11.159235"
+ },
+ "ICF": {
+  "names": [
+   [
+    "BİS 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BİST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:10:12.673321"
+ },
+ "ICH": {
+  "names": [
+   [
+    "BIST KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:10:14.176347"
+ },
+ "ICM": {
+  "names": [
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.8
+   ],
+   [
+    "BISTKYD DİBS 91 Gün Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:10:15.680083"
+ },
+ "ICO": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:10:17.210375"
+ },
+ "ICS": {
+  "names": [
+   [
+    "Eşik değeri : BIST-KYD 1 Aylik Mevduat USD Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:10:18.745053"
+ },
+ "ICV": {
+  "names": [
+   [
+    "Fonun karşılaştırma ölçütü/eşik değeri %100 BIST-KYD 1 Aylık Mevduat TL Endeksi'dir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:10:20.272877"
+ },
+ "ICZ": {
+  "names": [
+   [
+    "BIST TEKNOLOJI AGIRLIK SINIRLAMALI GETIRI ENDEKSI",
+    0.9
+   ],
+   [
+    "BIST-KYD REPO (BRÜT) ENDEKSİ",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:10:21.851741"
+ },
+ "IDD": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:11:53.764144"
+ },
+ "IDF": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:13:25.810168"
+ },
+ "IDH": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:14:57.929546"
+ },
+ "IDI": {
+  "names": [
+   [
+    "BIST Gayrimenkul Yatırım Ortaklığı Getiri Endeksi",
+    0.3
+   ],
+   [
+    "BIST Metal Ana Getiri Endeksi",
+    0.1
+   ],
+   [
+    "BIST İnşaat Getiri Endeksi",
+    0.1
+   ],
+   [
+    "BIST Taş Toprak  Getiri Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:14:59.561340"
+ },
+ "IDL": {
+  "names": [
+   [
+    "BİST-KYD DİBS 91 Gün Endeksi",
+    0.25
+   ],
+   [
+    "BİST-KYD Repo (Brüt) Endeksi",
+    0.6
+   ],
+   [
+    "BİST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.05
+   ],
+   [
+    "BİST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:15:01.097428"
+ },
+ "IDO": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:16:33.148151"
+ },
+ "IDY": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:16:35.143030"
+ },
+ "IED": {
+  "names": [
+   [
+    "Fon?un karşılaştırma ölçütü % 55 BIST30 Getiri Endeksi + %40 S&P Global 100 NTR (Net Total Return) Endeksi+ %5 BIST-KYD Repo (Brüt) Endeksi olarak belirlenmiştir.  Karşılaştırma ölçütü içerisindeki yabancı para cinsinden hesaplanan endeks, günlük olarak TCMB USD Döviz Satış Kuru ile TL?ye çevrilmektedir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:16:37.087638"
+ },
+ "IEN": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:18:09.558198"
+ },
+ "IEV": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:19:41.674814"
+ },
+ "IFN": {
+  "names": [
+   [
+    "%95 BIST Sürdürülebilirlik Getiri Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:19:43.232844"
+ },
+ "IFV": {
+  "names": [
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:19:44.698111"
+ },
+ "IGZ": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:21:16.697273"
+ },
+ "IH1": {
+  "names": [
+   [
+    "BIST-100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD O/N Brüt Repo Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:21:18.284936"
+ },
+ "IHA": {
+  "names": [
+   [
+    "BIST-100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo Brüt Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:21:19.758941"
+ },
+ "IHC": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:22:51.670285"
+ },
+ "IHK": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:24:23.663158"
+ },
+ "IHP": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:25:55.956972"
+ },
+ "IHT": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:27:28.043037"
+ },
+ "IHV": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:29:00.081492"
+ },
+ "IHZ": {
+  "names": [
+   [
+    "BIST-100 Getiri Endeksi",
+    0.8
+   ],
+   [
+    "BIST KYD Repo (Brüt)Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:29:01.611213"
+ },
+ "IIH": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-10T14:29:03.124105"
+ },
+ "IIN": {
+  "names": null,
+  "fetched_at": "2026-12-10T14:30:35.202033"
+ },
+ "IPJ": {
+  "names": [
+   [
+    "Fon?un karşılaştırma ölçütü %25 Solactive Electric Vehicles and Future Mobility Index NTR (Getiri Endeksi) + %25 Solactive Autonomous&Electric Vehicles Index (Getiri Endeksi) + %15 Solactive Global Lithium Index (Getiri Endeksi) + %25 BIST-KYD ÖSBA Değişken Endeksi + %10 BIST 100 Getiri Endeksi olarak belirlenmiştir. Karşılaştırma ölçütü içerisindeki yabancı para cinsinden hesaplanan endeksler günlük olarak TCMB USD alış kuruyla TL?ye çevrilmektedir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:35:42.694359"
+ },
+ "IPV": {
+  "names": [
+   [
+    "BIST-KYD ÖSBA Eurobond (USD)",
+    0.9
+   ],
+   [
+    "BIST-KYD Kamu Eurobond (USD)",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:35:48.182296"
+ },
+ "IRY": {
+  "names": [
+   [
+    "BIST-KYD REPO (BRÜT) ENDEKSİ",
+    0.5
+   ],
+   [
+    "BIST-KYD 1 AYLIK MEVDUAT TL ENDEKSİ",
+    0.2
+   ],
+   [
+    "BIST-KYD DIBS 91 GÜNLÜK ENDEKSİ",
+    0.1
+   ],
+   [
+    "BIST-KYD OSBA SABİT ENDEKSİ",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:36:21.088953"
+ },
+ "IST": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Gösterge Mevduat Endeksleri TL",
+    0.05
+   ],
+   [
+    "BIST-KYD Özel Sektör Borçlanma Araçları Endeksi (Sabit)",
+    0.15
+   ],
+   [
+    "BIST-KYD Özel Sektör Borçlanma Araçları Endeksi (Değişken)",
+    0.6
+   ],
+   [
+    "BIST-KYD 91 Gün Endeksi",
+    0.1
+   ],
+   [
+    "BIST- KYD O/N Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:36:26.577889"
+ },
+ "ITC": {
+  "names": [
+   [
+    "BIST Temettü Getiri Endeksi (XTMTU)",
+    0.95
+   ],
+   [
+    "BIST KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:36:32.030072"
+ },
+ "IV8": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.5
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:36:59.621374"
+ },
+ "IVF": {
+  "names": [
+   [
+    "BIST Katılım 50 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:37:05.479730"
+ },
+ "IVY": {
+  "names": [
+   [
+    "Nasdaq Blockchain Economy Net Total Return Endeksi (RSBLCNN)",
+    0.35
+   ],
+   [
+    "NYSE FactSet Global Blockchain Technologies Index (Net Totel Return)(NYFSBCCN)",
+    0.3
+   ],
+   [
+    "BIST Teknoloji Getiri Endeksi",
+    0.2
+   ],
+   [
+    "BIST KYD Özel Sektör Borçlanma Araçları (ÖSBA) Sabit Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:37:10.958830"
+ },
+ "IYB": {
+  "names": [
+   [
+    "KYD TL BONO ENDEKSLERİ (547 )GÜN",
+    0.36
+   ],
+   [
+    "KYD ÖST ENDEKSİ (DEĞİŞKEN)",
+    0.22
+   ],
+   [
+    "KYD O/N REPO ENDEKSLERİ- BRÜT",
+    0.2
+   ],
+   [
+    "BIST 30 ENDEKSİ",
+    0.12
+   ],
+   [
+    "KYD ÖST ENDEKSİ (SABİT)",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:37:16.619688"
+ },
+ "JET": {
+  "names": [
+   [
+    "Nasdaq US Benchmark Aerospace and Defense Total Return Index (NQUSB502010) Net Total Return Endeksi",
+    0.65
+   ],
+   [
+    "35 BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi (XTKJS_G)",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:37:39.268427"
+ },
+ "JUP": {
+  "names": [
+   [
+    "BIST-KYD ÖSBA Eurobond USD",
+    0.9
+   ],
+   [
+    "BIST-KYD Kamu Eurobond USD Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:37:44.745538"
+ },
+ "KCL": {
+  "names": [
+   [
+    "BIST-KYD 1 AYLIK KAR PAYI TL ENDEKSİ",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:37:55.910101"
+ },
+ "KCR": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:38:01.350678"
+ },
+ "KDT": {
+  "names": [
+   [
+    "Fonun Eşik Değeri; %100 BIST-KYD 1 Aylık Kar Payı USD Endeksi'dir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:38:30.113962"
+ },
+ "KGM": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.1
+   ],
+   [
+    "XAG kodlu\\ngümüş fiyatının TL değeri (TL) (Bloomberg?de ilan\\nedilen ?XAG? kodlu uluslararası ABD Doları\\ncinsinden spot gümüş ons fiyatının TCMB alış kuru\\nile çarpılması yoluyla hesaplanan değer)",
+    0.9
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:38:36.074367"
+ },
+ "KHB": {
+  "names": [
+   [
+    "BIST TUM-100 GETİRİ ENDEKSİ (XTUMY)",
+    0.9
+   ],
+   [
+    "BIST KYD REPO (BRÜT) ENDEKSİ",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:38:47.259614"
+ },
+ "KHT": {
+  "names": [
+   [
+    "BIST-100 Getiri Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:38:55.675301"
+ },
+ "KIA": {
+  "names": [
+   [
+    "BIST-KYD 1 AYLIK MEVDUAT TL",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:39:01.169911"
+ },
+ "KIB": {
+  "names": [
+   [
+    "NASDAQ CTA Artificial Intelligence & Robotics Index NQROBO Net Total Return Endeksi",
+    0.65
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.2
+   ],
+   [
+    "BIST KYD Repo (Brüt) Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:39:06.688035"
+ },
+ "KIE": {
+  "names": [
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.6
+   ],
+   [
+    "BIST-KYD 1 Aylık Gösterge Mevduat TL Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ],
+   [
+    "BIST KYD ÖSBA Sabit Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:39:12.403766"
+ },
+ "KIH": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi Getirisi * 1,05'tir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:39:18.058864"
+ },
+ "KIS": {
+  "names": [
+   [
+    "BIST-KYD Kamu Eurobond USD Endeksi",
+    0.8
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı USD Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:39:29.012372"
+ },
+ "KKC": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı EUR Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:39:34.486180"
+ },
+ "KKL": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:39:45.460544"
+ },
+ "KLK": {
+  "names": [
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.4
+   ],
+   [
+    "S&P 500 Energy Shariah Index",
+    0.4
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı USD Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:39:56.383873"
+ },
+ "KLS": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı USD Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:40:01.989758"
+ },
+ "MJG": {
+  "names": [
+   [
+    "Bloomberg Gümüş fiyatı (TL) (Bloomberg'te ilan edilen XAG kodlu uluslararası ABD Doları cinsinden spot gümüş ons fiyatının TCMB alış kuru ile çarpılması sonucu hesaplanan değer)",
+    0.95
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:45:40.267377"
+ },
+ "MKA": {
+  "names": [
+   [
+    "BIST Katılım Tüm Getiri Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:45:56.784922"
+ },
+ "MKG": {
+  "names": [
+   [
+    "BIST - KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.9
+   ],
+   [
+    "BIST - KYD Bir Aylık Kar Payı (TL) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:46:02.228970"
+ },
+ "MMH": {
+  "names": [
+   [
+    "BIST 30 Getiri Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:46:13.145744"
+ },
+ "MPF": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı Endeksi (TL)",
+    0.2
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD Kamu Kira Sertfikaları Endeksi",
+    0.4
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:46:29.561749"
+ },
+ "MPK": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı Endeksi (TL)",
+    0.15
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD Kamu Sertifikaları Endeksi",
+    0.45
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:46:40.565915"
+ },
+ "MPL": {
+  "names": [
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.15
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:46:46.035164"
+ },
+ "MPS": {
+  "names": [
+   [
+    "BIST Katılım 50 Getiri Endeksi (KAT50)",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı Endeksi (TL)",
+    0.05
+   ],
+   [
+    "BIST-KYD Kamu Sertifikaları Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:47:02.591569"
+ },
+ "MRI": {
+  "names": [
+   [
+    "Fon un eşik değeri %60 ?FTSE Emerging Index + %40 BIST 100 Endeksi?dir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:47:08.091706"
+ },
+ "MTH": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:47:41.314823"
+ },
+ "MTK": {
+  "names": [
+   [
+    "BIST Katılım Tüm Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST KYD 1 Aylık Kar Payı (TL) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:47:46.808967"
+ },
+ "MTS": {
+  "names": [
+   [
+    "BCOMAGTR Index (Bloomberg Agriculture Subindex  Total Return Endeksi)",
+    0.4
+   ],
+   [
+    "W1SGITRD Index (Dow Jones Sustainability World Total Return Endeksi)",
+    0.25
+   ],
+   [
+    "BIST Sürdürülebilirlik Getiri Endeksi",
+    0.2
+   ],
+   [
+    "BIST Gıda, İçecek Getiri  Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:47:52.322132"
+ },
+ "MTV": {
+  "names": [
+   [
+    "MSCI USA IMI Metaverse Select Index Net USD (MXUSIMTN Index)",
+    0.5
+   ],
+   [
+    "MSCI ACWI IMI Next Generation Internet Innovation Net USD (MXACIGNT Index)",
+    0.15
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:47:57.733198"
+ },
+ "MTX": {
+  "names": [
+   [
+    "MSCI USA Net Total Return Local Index",
+    0.65
+   ],
+   [
+    "BIST TUM Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:48:03.321611"
+ },
+ "NAK": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:48:14.276302"
+ },
+ "NCS": {
+  "names": [
+   [
+    "%100 BIST-KYD 1 Aylık Mevduat USD Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:48:36.259508"
+ },
+ "NHY": {
+  "names": [
+   [
+    "BİST-100 GETİRİ ENDEKSİ",
+    0.9
+   ],
+   [
+    "BİST-KYD REPO (Brüt) ENDEKSİ",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:48:52.778673"
+ },
+ "NJF": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Bir Aylık Kar Payı (TL) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:48:58.284423"
+ },
+ "NJR": {
+  "names": [
+   [
+    "BIST-KYD DİBS 182 Gün Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:49:03.735589"
+ },
+ "NJY": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kâr Payı TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:49:09.211830"
+ },
+ "NKC": {
+  "names": [
+   [
+    "BİST-100 GETİRİ ENDEKSİ",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:49:20.153603"
+ },
+ "NKM": {
+  "names": [
+   [
+    "BIST KATILIM TÜM GETİRİ ENDEKSİ",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:49:25.637601"
+ },
+ "NKP": {
+  "names": [
+   [
+    "Dow Jones Global Select Dividend Index (DJGSD) Endeksi",
+    0.65
+   ],
+   [
+    "BIST Temettü 25 Getiri (XTM25_G) Endeksi",
+    0.25
+   ],
+   [
+    "KYD O/N Repo Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:49:31.235312"
+ },
+ "NKR": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.4
+   ],
+   [
+    "BIST Kıymetli Madenler Piyasası Gümüş Ağırlıklı Ortalama Fiyatı",
+    0.4
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:49:36.713238"
+ },
+ "NKT": {
+  "names": [
+   [
+    "BIST Katılım Tüm Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:49:42.165753"
+ },
+ "NLE": {
+  "names": [
+   [
+    "BIST Gayrimenkul Y.O. Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:49:47.630206"
+ },
+ "NLK": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi'",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:49:53.551450"
+ },
+ "NMU": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:50:04.678184"
+ },
+ "NOI": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:50:10.143082"
+ },
+ "OTM": {
+  "names": [
+   [
+    "BIST Metal Eşya Makine Getiri Endeksi (XMESY_G)",
+    0.4
+   ],
+   [
+    "Dow Jones US Automobiles & Parts Total Return Index GICS Level 3 USD (DJUSAP) (Getiri  Endeksi)",
+    0.5
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:55:41.813228"
+ },
+ "OVD": {
+  "names": [
+   [
+    "QNB Portföy Altın Katılım BYF Endeksi",
+    0.15
+   ],
+   [
+    "QNB Portföy Gümüş Katılım BYF Endeksi",
+    0.05
+   ],
+   [
+    "Bloomberg Kıymetli Madenler Harici Emtialar Toplam Getiri Endeksi (Bloomberg Commodity ex-Precious Metals Total Return Index - BCOMXPMT)",
+    0.65
+   ],
+   [
+    "BIST-KYD Brüt Repo Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:55:52.757058"
+ },
+ "PAF": {
+  "names": [
+   [
+    "KYD Altın Ağırlıklı Ortalama Fiyat Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:55:58.221709"
+ },
+ "PBK": {
+  "names": [
+   [
+    "BIST-KYD Kamu Eurobond USD Endeksi",
+    0.8
+   ],
+   [
+    "1 Aylık Kar Payı Endeksi USD",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:56:09.169700"
+ },
+ "PDD": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı Endeksi TL",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:56:20.058067"
+ },
+ "PEA": {
+  "names": [
+   [
+    "BIST - KYD ALTIN FİYAT AĞIRLIKLI ORTALAMA ENDEKSİ",
+    0.95
+   ],
+   [
+    "BIST - KYD REPO (BRÜT) ENDEKSİ",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:56:30.965453"
+ },
+ "PFO": {
+  "names": [
+   [
+    "%100 BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:56:36.444864"
+ },
+ "PGS": {
+  "names": [
+   [
+    "BIST Geri Alım Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo  (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:56:47.392890"
+ },
+ "PHI": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "\\nBIST-KYD Repo (Brüt) Endeksi?dir",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:56:58.277358"
+ },
+ "PHK": {
+  "names": [
+   [
+    "BIST Katılım Tüm Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı (TL)",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:57:03.723610"
+ },
+ "PID": {
+  "names": [
+   [
+    "BIST 100 Getiri",
+    0.5
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.5
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:57:09.181827"
+ },
+ "PIL": {
+  "names": [
+   [
+    "Solactive Battery Value-Chain Endeksi (Getiri Endeksi)",
+    0.4
+   ],
+   [
+    "MSCI World Energy Sector Net Total Return Index",
+    0.25
+   ],
+   [
+    "BIST Elektrik Getiri Endeksi",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:57:14.664708"
+ },
+ "PIR": {
+  "names": [
+   [
+    "BIST KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi?dir.",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:57:25.628606"
+ },
+ "PIS": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi\\t",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:57:31.123795"
+ },
+ "PK1": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:57:47.841160"
+ },
+ "PKF": {
+  "names": [
+   [
+    "BİST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.9
+   ],
+   [
+    "BİST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:57:53.290618"
+ },
+ "PKP": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:57:58.736436"
+ },
+ "PKR": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.7
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.3
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:58:04.296564"
+ },
+ "PKV": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:58:15.228097"
+ },
+ "PPE": {
+  "names": [
+   [
+    "BIST- KYD Kamu Eurobond 0-5 Yıl USD Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:58:37.150383"
+ },
+ "PPG": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:58:42.611795"
+ },
+ "PPH": {
+  "names": [
+   [
+    "BIST Tüm -100 Getiri Endeksi (XTUMY)",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:58:48.070583"
+ },
+ "PPI": {
+  "names": [
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.55
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.25
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:58:53.575137"
+ },
+ "PPN": {
+  "names": [
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.25
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:59:15.410735"
+ },
+ "PPP": {
+  "names": [
+   [
+    "BIST-KYD DİBS 91 GÜN ENDEKSİ",
+    0.1
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.7
+   ],
+   [
+    "BIST -KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:59:20.880076"
+ },
+ "PPS": {
+  "names": [
+   [
+    "BIST KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:59:26.320131"
+ },
+ "PPZ": {
+  "names": [
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:59:37.520755"
+ },
+ "PRD": {
+  "names": [
+   [
+    "\\nBIST-KYD Repo (Brüt) Endeksi",
+    0.7
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:59:42.968163"
+ },
+ "PRH": {
+  "names": [
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:59:48.430784"
+ },
+ "PRR": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.05
+   ],
+   [
+    "%90 BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.9
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:59:53.870199"
+ },
+ "PRU": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T10:59:59.454060"
+ },
+ "PSH": {
+  "names": [
+   [
+    "BIST Ticaret Getiri Endeksi (XTCRT)",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:00:10.474418"
+ },
+ "SAS": {
+  "names": [
+   [
+    "Ak Portföy Sabancı Topluluğu Şirketleri Getiri Endeksi (AKSTS)",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:05:47.825976"
+ },
+ "SBH": {
+  "names": [
+   [
+    "BIST 100 GETİRİ ENDEKSİ",
+    0.9
+   ],
+   [
+    "BIST - KYD REPO (BRÜT) ENDEKSİ",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:05:53.310418"
+ },
+ "SD1": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.51
+   ],
+   [
+    "BIST KYD Repo (Brüt) Endeksi",
+    0.49
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:05:59.017725"
+ },
+ "SGK": {
+  "names": [
+   [
+    "S&P Global 1200 Health Care (USD) Getiri Endeksi",
+    0.45
+   ],
+   [
+    "BIST 100 Getiri Endeksi",
+    0.35
+   ],
+   [
+    "Nasdaq Biotechnology Total Return Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:06:09.952128"
+ },
+ "SGT": {
+  "names": [
+   [
+    "Nasdaq CTA Cybersecurity Net Total Return Index",
+    0.65
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlandırmalı Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:06:17.349837"
+ },
+ "SHC": {
+  "names": [
+   [
+    "BİST 100 GETİRİ ENDEKSİ",
+    0.8
+   ],
+   [
+    "BİST-KYD 1 AYLIK MEVDUAT TL ENDEKSİ",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:06:22.876142"
+ },
+ "SHE": {
+  "names": [
+   [
+    "BIST KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:06:28.342576"
+ },
+ "SKO": {
+  "names": [
+   [
+    "BİST TEMMETTÜ 25 GETİRİ ENDEKSİ",
+    0.85
+   ],
+   [
+    "BİST-KYD REPO BRÜT ENDEKSİ",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:06:34.140674"
+ },
+ "SLG": {
+  "names": [
+   [
+    "BIST100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt)",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:06:45.104254"
+ },
+ "SPP": {
+  "names": [
+   [
+    "BIST-KYD REPO (BRÜT) ENDEKSİ",
+    0.55
+   ],
+   [
+    "BIST-KYD DİBS 91 GÜN ENDEKSİ",
+    0.2
+   ],
+   [
+    "BIST-KYD ÖSBA SABİT ENDEKSİ",
+    0.15
+   ],
+   [
+    "BIST-KYD 1 AYLIK GÖSTERGE MEVDUAT TL",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:07:01.539550"
+ },
+ "SRL": {
+  "names": [
+   [
+    "BIST Sürdürülebilirlik Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD DIBS Kısa Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:07:17.941758"
+ },
+ "SSK": {
+  "names": [
+   [
+    "Fonun karşılaştırma ölçütü, %65 S&P Global 1200 Health Care (USD) Getiri Endeksi + %20 BIST 100 Getiri Endeksi + %15 BIST-KYD Repo (Brüt) Endeksi olarak belirlenmiştir.  Karşılaştırma ölçütü, Performans Tebliği hükümleri çerçevesinde fonun türü dikkate alınarak bu izahnamede yer alan yatırım stratejisi ile yatırım yapılan varlık ve işlemlerine uygun endekslerin ağırlıklandırılması yoluyla belirlenmiştir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:07:24.442284"
+ },
+ "SSS": {
+  "names": [
+   [
+    "Yapı Kredi Portföy Savunma Sanayii Şirketleri Endeksi",
+    0.9
+   ],
+   [
+    "BİST - KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:07:30.002739"
+ },
+ "ST1": {
+  "names": [
+   [
+    "BİST 100 GETİRİ ENDEKSİ",
+    0.95
+   ],
+   [
+    "BİST-KYD REPO (BRÜT)",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:07:35.595361"
+ },
+ "SUA": {
+  "names": [
+   [
+    "BIST - KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:07:41.811949"
+ },
+ "SUB": {
+  "names": [
+   [
+    "BIST KYD TL 1 Aylık Mevduat Endeksi",
+    0.55
+   ],
+   [
+    "BIST 100 Endeksi",
+    0.45
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:07:47.632406"
+ },
+ "SUC": {
+  "names": [
+   [
+    "BIST - KYD 1 Aylık Mevduat TL Endeksi\\t",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:07:53.138216"
+ },
+ "SUR": {
+  "names": [
+   [
+    "BIST Sürdürülebilirlik Getiri Endeksi",
+    0.95
+   ],
+   [
+    "BISTKYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:07:59.526578"
+ },
+ "SVB": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.7
+   ],
+   [
+    "BIST-KYD DIBS 91",
+    0.3
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:08:05.971956"
+ },
+ "TAR": {
+  "names": [
+   [
+    "\\\"%35 MSCI ACWI Agriculture & Food Chain Net Total Return USD Index (M1WD0AGF Index) +  %30 MSCI ACWI IMI FOOD REVOLUTION (MXACIFOD Index) +  %30 BIST Gıda İçecek Getiri Endeksi +  %5 BIST-KYD Repo (Brüt) Endeksi \\\"",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:08:11.539699"
+ },
+ "TBT": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD DİBS Uzun Endeksi",
+    0.7
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:08:22.540906"
+ },
+ "TBV": {
+  "names": [
+   [
+    "BIST-KYD ÖSBA Değişken",
+    0.25
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit",
+    0.65
+   ],
+   [
+    "BIST-KYD Repo (Brüt)",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:08:28.032631"
+ },
+ "TCA": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:08:33.608582"
+ },
+ "TCB": {
+  "names": [
+   [
+    "BIST KYD Repo (Brüt) Endeksi",
+    0.9
+   ],
+   [
+    "BIST TLREF Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:08:39.106534"
+ },
+ "TCC": {
+  "names": [
+   [
+    "BIST KYD 1 Aylık USD (TL) Mevduat Endeksi*1.2\\n",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:08:44.581137"
+ },
+ "TCD": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat (TL)  Endeksi * 1.1",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:08:50.081903"
+ },
+ "TCF": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık TL Mevduat Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:08:55.577464"
+ },
+ "TE3": {
+  "names": [
+   [
+    "BIST KYD 1 AYLIK MEVDUAT TL ENDEKSİ",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:09:06.596436"
+ },
+ "TE4": {
+  "names": [
+   [
+    "BIST-KYD 1 AYLIK MEVDUAT TL ENDEKSİ",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:09:12.092516"
+ },
+ "TEJ": {
+  "names": [
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo Endeksi (Brüt)\\n",
+    0.15
+   ],
+   [
+    "NASDAQ 100 Teknoloji Sektörü Toplam Getiri Endeksi",
+    0.65
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:09:17.572515"
+ },
+ "TFF": {
+  "names": [
+   [
+    "NASDAQ-100 Technology Sector Total Return IndexSM",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:09:23.147773"
+ },
+ "TFU": {
+  "names": [
+   [
+    "Fonun karşılaştırma ölçütü %90 BIST-KYD TÜFE Endeksi + %10 BIST-KYD Repo (Brüt) Endeksi olarak belirlenmiştir",
+    0.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:09:28.767479"
+ },
+ "TGR": {
+  "names": [
+   [
+    "MSCI ACWI Hotels Restaurants & Leisure Net Total Return USD Index (NDUCHOTE Index)",
+    0.65
+   ],
+   [
+    "BİST Ulaştırma Getiri Endeksi + %10 BIST Gayrimenkul Yatırım Ortaklığı Endeksi",
+    0.15
+   ],
+   [
+    "BIST Turizm Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:09:45.539015"
+ },
+ "THD": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:09:51.035245"
+ },
+ "THT": {
+  "names": [
+   [
+    "Fon'un eşik Değeri BIST-100 (GETİRİ) Endeksi'dir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:09:56.498814"
+ },
+ "TI2": {
+  "names": [
+   [
+    "Fonun karşılaştırma ölçütü %95 BIST 100 Getiri Endeksi + %5 BIST-KYD Repo (Brüt) Endeksi olarak belirlenmiştir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:10:01.997775"
+ },
+ "TI6": {
+  "names": [
+   [
+    "Fon?un karşılaştırma ölçütü %70 BIST-KYD DİBS Tüm Endeksi + %20 BIST-KYD ÖSBA Sabit Endeksi + %10 BIST-KYD Repo (Brüt) Endeksi olarak belirlenmiştir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:10:18.392027"
+ },
+ "YAE": {
+  "names": [
+   [
+    "BIST-KYD Repo (Brüt)",
+    0.5
+   ],
+   [
+    "BIST-KYD DIBS 91 Gün Endeksi",
+    0.5
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:15:56.892522"
+ },
+ "YAK": {
+  "names": [
+   [
+    "BIST-KYD DİBS Orta Endeksi",
+    0.4
+   ],
+   [
+    "BIST 100 Getiri Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD Repo(Brüt) Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Kamu Eurobond USD (TL) Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:16:02.368258"
+ },
+ "YAS": {
+  "names": [
+   [
+    "Reuters Koç Şirketleri İştirak Getiri Endeksi\\n",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo(Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:16:13.299662"
+ },
+ "YAY": {
+  "names": [
+   [
+    "Nasdaq -100 Technology Sector Total Return Index)Nasdaq 100 Teknoloji Sektörü Endeksi)",
+    0.55
+   ],
+   [
+    "BIST-KYD Repo(Brüt) Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD AYLIK MEVDUAT USD",
+    0.05
+   ],
+   [
+    "Nasdaq-100 Total Return Index(Nasdaq 100 Getiri Endeksi)",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:16:18.758026"
+ },
+ "YBE": {
+  "names": [
+   [
+    "BIST-KYD KAMU EUROBOND USD (TL) ENDEKSİ",
+    0.7
+   ],
+   [
+    "BIST-KYD REPO (BRÜT) ENDEKSİ",
+    0.1
+   ],
+   [
+    "BIST-KYD ÖSBA EUROBOND USD (TL)",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:16:24.258897"
+ },
+ "YBS": {
+  "names": [
+   [
+    "BIST-KYD ÖSBA SABİT ENDEKSİ",
+    0.85
+   ],
+   [
+    "BIST KYD REPO (BRÜT) ENDEKSİ",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:16:40.744654"
+ },
+ "YCP": {
+  "names": [
+   [
+    "BIST Banka Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:16:51.809489"
+ },
+ "YDI": {
+  "names": [
+   [
+    "BIST-100 Getiri Endeksi",
+    0.6
+   ],
+   [
+    "BIST- Tüm Getiri Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD Repo(Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:17:03.579463"
+ },
+ "YDP": {
+  "names": [
+   [
+    "BIST 100 Getiri",
+    0.65
+   ],
+   [
+    "KYD 1 Aylık Mevduat",
+    0.05
+   ],
+   [
+    "Kyd O/N Brüt",
+    0.2
+   ],
+   [
+    "Kyd ÖSBA Sabit Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:17:09.065860"
+ },
+ "YEF": {
+  "names": [
+   [
+    "BIST-30 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo(Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:17:14.535231"
+ },
+ "YFV": {
+  "names": [
+   [
+    "BIST-KYD KAMU SERTİFİKALARI ENDEKSİ",
+    0.5
+   ],
+   [
+    "BIST-KYD ÖZEL SEKTÖR KİRA SERTİFİKALARI ENDEKSİ",
+    0.5
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:17:20.014762"
+ },
+ "YHB": {
+  "names": [
+   [
+    "BIST TUM-100 Getiri Endeksi (XTUMY)",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:17:31.022415"
+ },
+ "YHI": {
+  "names": [
+   [
+    "BİST Taş Toprak Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:17:36.591435"
+ },
+ "YHK": {
+  "names": [
+   [
+    "BIST Katılım 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST KYD 1 Aylık Kar Payı (TL) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:17:42.063895"
+ },
+ "YHS": {
+  "names": [
+   [
+    "BIST-100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo(Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:17:53.225762"
+ },
+ "YHT": {
+  "names": [
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.6
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:17:58.830883"
+ },
+ "YHZ": {
+  "names": [
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:18:04.309984"
+ },
+ "YIT": {
+  "names": [
+   [
+    "NYSE Semiconductor Net Total Return Index (ICESEMIN)",
+    0.65
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlandırmalı Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:18:15.296174"
+ },
+ "YJH": {
+  "names": [
+   [
+    "CIBC Atlas Clean Energy Getiri Endeksi",
+    0.6
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.15
+   ],
+   [
+    "BIST Sürdürülebilirlik Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:18:20.767265"
+ },
+ "YJK": {
+  "names": [
+   [
+    "ICE Semiconductor Index TR (Getiri Endeksi)",
+    0.35
+   ],
+   [
+    "Indxx Global Robotics & Artificial Intelligence Thematic Net Total Return Index (Getiri Endeksi)",
+    0.15
+   ],
+   [
+    "Nasdaq CTA Artificial Intelligence & Robotics Total Return Index (Getiri Endeksi)",
+    0.15
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.2
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:18:26.239674"
+ },
+ "YKT": {
+  "names": [
+   [
+    "BIST-KYD ALTIN FİYAT AĞIRLIKLI ORTALAMA ENDEKSİ",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:18:42.801783"
+ },
+ "YLC": {
+  "names": [
+   [
+    "%65 Nasdaq Global Ex-Australia Agriculture Index NQXAUAGR  Net Total Return Endeksi",
+    0.65
+   ],
+   [
+    "%35 BIST Gıda ve İçecek Getiri Endeksi (XGIDA_G)",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:18:48.265524"
+ },
+ "YLE": {
+  "names": [
+   [
+    "BIST Sürdürülebilirlik Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:18:53.758100"
+ },
+ "YLO": {
+  "names": [
+   [
+    "Tthe Solactive Autonomous & Electric Vehicles Index (Getiri Endeksi)",
+    0.6
+   ],
+   [
+    "BIST KYD ÖSBA Sabit Endeksi",
+    0.1
+   ],
+   [
+    "BIST 100 Getiri Endeksi",
+    0.15
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:18:59.242694"
+ },
+ "YLY": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD REPO (BRÜT) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:19:11.486448"
+ },
+ "YMD": {
+  "names": [
+   [
+    "Fonun eşik değeri %100 BIST-KYD 1 Aylık Mevduat USD Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:19:17.026108"
+ },
+ "YOT": {
+  "names": [
+   [
+    "BIST-KYD DİBS TÜM ENDEKSİ",
+    0.65
+   ],
+   [
+    "BIST-KYD REPO(BRÜT) ENDEKSİ",
+    0.15
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:19:33.570314"
+ },
+ "YP4": {
+  "names": [
+   [
+    "Fonun eşik değeri %100 BIST-KYD 1 Aylık Mevduat USD Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:19:44.716799"
+ },
+ "YPR": {
+  "names": [
+   [
+    "BIST Yıldız Getiri Endeksi",
+    0.8
+   ],
+   [
+    "BIST-KYD Repo (Brüt)  Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:20:06.650506"
+ },
+ "IJV": {
+  "names": [
+   [
+    "BIST-KYD Özel Sektör Borçlanma Araçları  Endeksi (Sabit)",
+    0.2
+   ],
+   [
+    "BIST-KYD 91 gün Kamu Sektörü Borçlanma Araçları Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD O/N Repo (Brüt)",
+    0.7
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:38:43.826294"
+ },
+ "IMB": {
+  "names": [
+   [
+    "BIST500 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:39:23.588899"
+ },
+ "LKF": {
+  "names": [
+   [
+    "Fonun karşılaştırma ölçütü %95 BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi + %5 BIST-KYD 1 Aylık Kar Payı TL Endeksi olarak belirlenmiştir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:45:55.501830"
+ },
+ "LLA": {
+  "names": [
+   [
+    "BIST-100 Getiri Endeksi",
+    0.8
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:46:01.019599"
+ },
+ "LTL": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:46:11.974374"
+ },
+ "MAC": {
+  "names": [
+   [
+    "MSCI Türkiye Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:46:17.472370"
+ },
+ "MAD": {
+  "names": [
+   [
+    "BIST 100 ENDEKSİ",
+    0.7
+   ],
+   [
+    "BIST KYD O/N BRÜT REPO ENDEKSİ",
+    0.25
+   ],
+   [
+    "BIST KYD DIPS 365 GÜN",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:46:22.929358"
+ },
+ "MBL": {
+  "names": [
+   [
+    "KYD 365 KAMU İÇ BORÇLANMA ARAÇLARI ENDEKSİ",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:46:33.862133"
+ },
+ "MBR": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:46:39.341127"
+ },
+ "MDF": {
+  "names": [
+   [
+    "Bloomberg Emtia Endeksi (Bloomberg Commodity Index)",
+    0.65
+   ],
+   [
+    "BİST-KYD O/N Repo (Brüt)",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:47:01.687962"
+ },
+ "MET": {
+  "names": [
+   [
+    "Solactive Global Metaverse Net Total Return Endeksi",
+    0.65
+   ],
+   [
+    "BIST Teknoloji Getiri Endeksi",
+    0.15
+   ],
+   [
+    "BIST İletişim Getiri Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:47:07.142952"
+ },
+ "MHF": {
+  "names": [
+   [
+    "BIST Halka Arz Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:47:23.550614"
+ },
+ "MJB": {
+  "names": [
+   [
+    "Bloomberg World Large&Mid Cap Price Return Index (WORLD Index)",
+    0.65
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST - KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:47:29.009026"
+ },
+ "NRG": {
+  "names": [
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:49:41.468503"
+ },
+ "NSD": {
+  "names": [
+   [
+    "%100 BIST-KYD 1 Aylık Mevduat USD Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:49:52.702633"
+ },
+ "NST": {
+  "names": [
+   [
+    "Fon?un karşılaştırma ölçütü %90 BIST Gayrimenkul Y.O. Getiri Endeksi + %10 BIST- KYD Repo (Brüt) Endeksi Endeksi olarak belirlenmiştir.",
+    0.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:50:14.835631"
+ },
+ "PTE": {
+  "names": [
+   [
+    "Fon'un karşılaştırma ölçütü BIST-KYD 1 Aylık Mevduat TL Endeksi olarak belirlenmiştir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:56:40.902729"
+ },
+ "PTN": {
+  "names": [
+   [
+    "BIST KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:56:51.940838"
+ },
+ "PTO": {
+  "names": [
+   [
+    "BIST Temettü Getiri Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:56:57.404085"
+ },
+ "PTP": {
+  "names": [
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.15
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:57:02.852340"
+ },
+ "PUH": {
+  "names": [
+   [
+    "Fonun eşik değeri %100 BIST 100 Getiri Endeksidir. Fon, serbest fon olduğu için, eşik değer alt sınırına ilişkin esaslar uygulanmaz.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:57:19.363255"
+ },
+ "PVK": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık TL Kar Payı Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:57:24.938830"
+ },
+ "RBA": {
+  "names": [
+   [
+    "BIST- KYD Altın Fiyat Ağırlıklı Ortalama",
+    0.9
+   ],
+   [
+    "BIST- KYD Bir Aylık Kar Payı Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:57:35.852408"
+ },
+ "RBB": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm Endeksi",
+    0.7
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD Repo Net Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:57:41.239382"
+ },
+ "RBF": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm Endeksi\\n",
+    0.45
+   ],
+   [
+    "BİST-KYD ÖSBA Sabit Endeksi\\n",
+    0.25
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi\\n",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo(Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:57:46.678342"
+ },
+ "RBH": {
+  "names": [
+   [
+    "BIST Katılım Getiri 30 Endeksi",
+    0.9
+   ],
+   [
+    "BIST - KYD Kamu Kira Sertifikaları Endeksi?dir.",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:57:52.121390"
+ },
+ "RBI": {
+  "names": [
+   [
+    "Fon?un eşik değeri BIST-KYD 1 Aylık Mevduat USD Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:57:57.631126"
+ },
+ "RBK": {
+  "names": [
+   [
+    "BIST-KYD Kamu Eurobond (Dolar) Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD ÖSBA Eurobond Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.25
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:58:03.163413"
+ },
+ "RBN": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo Brüt Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:58:14.042101"
+ },
+ "RBP": {
+  "names": [
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.65
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:58:19.495734"
+ },
+ "RBR": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık TL Kâr Payı TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:58:24.945896"
+ },
+ "RBT": {
+  "names": [
+   [
+    "BIST-KYD Kira Sertifikaları Kamu Endeksi",
+    0.7
+   ],
+   [
+    "BIST- KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.3
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:58:30.431036"
+ },
+ "RBV": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:58:35.884480"
+ },
+ "RCV": {
+  "names": [
+   [
+    "BIST Katılım 100 Getiri Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD  Özel Sektör Kira Sertifikaları Endeksi",
+    0.5
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:58:41.368453"
+ },
+ "RFM": {
+  "names": [
+   [
+    "Bloomberg Energy Subindex",
+    0.3
+   ],
+   [
+    "Bloomberg Industrial Metals Subindex",
+    0.3
+   ],
+   [
+    "Bloomberg Precious Metals Subindex",
+    0.3
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:59:03.210384"
+ },
+ "RGD": {
+  "names": [
+   [
+    "BIST100 Getiri Endeksi",
+    0.65
+   ],
+   [
+    "MSCI World Net Total Return USD Endeksi",
+    0.15
+   ],
+   [
+    "BIST KYD 1 Aylık Mevduat TL Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:59:08.651249"
+ },
+ "RHI": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:59:19.531239"
+ },
+ "RHS": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:59:24.994671"
+ },
+ "RIH": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.8
+   ],
+   [
+    "BIST-KYD Repo Brüt Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:59:36.313544"
+ },
+ "RIK": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat USD Endeksi",
+    0.65
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:59:41.749667"
+ },
+ "RJG": {
+  "names": [
+   [
+    "BIST- KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.95
+   ],
+   [
+    "BIST- KYD Bir Aylık Kar Payı (TL) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T11:59:47.191477"
+ },
+ "RKS": {
+  "names": [
+   [
+    "BİST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.45
+   ],
+   [
+    "BIST- KYD 1 Aylık Kar Payı Endeksi TL",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:00:03.576710"
+ },
+ "RKV": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık TL Kâr Payı TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:00:09.180310"
+ },
+ "TVE": {
+  "names": [
+   [
+    "BIST Gıda İçecek",
+    0.65
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.15
+   ],
+   [
+    "Foxberry Tematica Sustainable Future of Food NTR (Net Total Return) Index",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:05:58.736964"
+ },
+ "TVN": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat USD Endeksi",
+    0.65
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:06:04.525640"
+ },
+ "TYH": {
+  "names": [
+   [
+    "BİST 100 GETİRİ Endeksi\\n\\n",
+    0.95
+   ],
+   [
+    "KYD O/N Repo Brüt Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:06:10.053288"
+ },
+ "TZD": {
+  "names": [
+   [
+    "BİST Ulusal 100 Endeksi",
+    0.9
+   ],
+   [
+    "KYD O/N Repo Endeksi Brüt",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:06:15.568367"
+ },
+ "TZT": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD 1 Aylık TL Mevduat Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:06:21.075083"
+ },
+ "UP1": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:06:37.762596"
+ },
+ "UPH": {
+  "names": [
+   [
+    "BIST 100 Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:06:54.302424"
+ },
+ "UPP": {
+  "names": [
+   [
+    "BIST - KYD 1 Aylık Mevduat TL Endeksi",
+    0.2
+   ],
+   [
+    "BIST -  KYD  Repo (Brüt) Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:06:59.800866"
+ },
+ "URA": {
+  "names": [
+   [
+    "Solactive Global Uranium & Nuclear Components Total Return Index (SOLURANT)",
+    0.65
+   ],
+   [
+    "BIST Elektrik Getiri Endeksi (XELKT_CFNNTLTL)",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:07:05.290161"
+ },
+ "USY": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat USD Endeksi + %5,00",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:07:10.799472"
+ },
+ "VAY": {
+  "names": [
+   [
+    "Ak Portföy Değer Odaklı 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:07:16.317188"
+ },
+ "VCY": {
+  "names": [
+   [
+    "MSCI ACWI IMI Autonomous Technology & Industrial Innovation Net USD (MXACIAUT Index)",
+    0.2
+   ],
+   [
+    "MSCI ACWI IMI Future Mobility Net USD(MXACIMOB Index)",
+    0.45
+   ],
+   [
+    "BIST Sürdürülebilirlik Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:07:21.818038"
+ },
+ "VFK": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.35
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.45
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:07:27.325847"
+ },
+ "VFO": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı Endeksi (TL)",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:07:32.904572"
+ },
+ "VHK": {
+  "names": [
+   [
+    "BIST KATILIM 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:07:38.593219"
+ },
+ "VHS": {
+  "names": [
+   [
+    "BIST Katılım Tüm Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı (TL) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:07:44.132423"
+ },
+ "VKK": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:07:49.818265"
+ },
+ "VKV": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:07:55.362563"
+ },
+ "VLT": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:08:00.954660"
+ },
+ "VPA": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi \\t\\t\\t\\t\\t\\t\\t\\t\\t\\t",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:08:17.707834"
+ },
+ "VPH": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:08:34.279278"
+ },
+ "KZU": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:36:02.151388"
+ },
+ "NTI": {
+  "names": [
+   [
+    "Nasdaq 100 Technology Sector Total Return Index (NTTR) Endeksi",
+    0.65
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri (XTKJS_G) Endeksi",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:39:28.229603"
+ },
+ "NUB": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat EUR Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:39:33.753123"
+ },
+ "NUH": {
+  "names": [
+   [
+    "BİST-100 GETİRİ ENDEKSİ",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:39:39.277934"
+ },
+ "NVB": {
+  "names": [
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:39:44.810268"
+ },
+ "OBI": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm Endeksi",
+    0.6
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD O/N Repo Endeksi ? Brüt",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:40:23.390414"
+ },
+ "OBP": {
+  "names": [
+   [
+    "Fon'un Eşik Değeri BIST-KYD DIBS Orta vade Endeksi'nin performans dönemindeki getirisidir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:40:28.887101"
+ },
+ "RPD": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi * 1.1",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:47:03.501019"
+ },
+ "RPG": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Endeksi Ağırlıklı Ort.",
+    0.95
+   ],
+   [
+    "KYD O/N Repo Endeksi-Brüt",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:47:08.986968"
+ },
+ "RPI": {
+  "names": [
+   [
+    "BIST Katılım 100 Getiri Endeksi Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:47:14.558742"
+ },
+ "RPP": {
+  "names": [
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.6
+   ],
+   [
+    "BIST-KYD ÖSBA Değişken Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:47:36.483758"
+ },
+ "RTD": {
+  "names": [
+   [
+    "The Nasdaq 100 Technology Sector Total Return (NTTR)  Endeksi",
+    0.6
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi (XTKJS_CFCNTLTL)",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:48:20.865291"
+ },
+ "RTG": {
+  "names": [
+   [
+    "Nasdaq CTA Artificial Intelligence & Robotics Index NQROBO nett Total Return Endeksi",
+    0.65
+   ],
+   [
+    "BIST Bilişim Getiri Endeksi (XBLSM_G)",
+    0.35
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:48:26.360363"
+ },
+ "RTH": {
+  "names": [
+   [
+    "BIST100 Getiri Endeksi",
+    0.8
+   ],
+   [
+    "BIST-KYD Repo Brüt Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:48:31.860764"
+ },
+ "RTP": {
+  "names": [
+   [
+    "BIST TLREF",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:48:37.448599"
+ },
+ "TIL": {
+  "names": [
+   [
+    "Fon?un karşılaştırma ölçütü %90 BIST Katılım 50 Getiri Endeksi + %10 BIST-KYD 1 Aylık Kar Payı (TL) Endeksi olarak belirlenmiştir.",
+    0.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:50:10.835794"
+ },
+ "TJF": {
+  "names": [
+   [
+    "MSCI World ESG Leaders Total Return Index",
+    0.5
+   ],
+   [
+    "BIST Sürdürülebilirlik Getiri Endeksi",
+    0.5
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:50:16.364070"
+ },
+ "TJI": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:50:21.866824"
+ },
+ "TJT": {
+  "names": [
+   [
+    "Fon?un eşik değeri Avro (EUR) cinsinden ihraç edilen B Grubu paylar için  %100 BIST- KYD Kamu Eurobond EUR Endeksi olarak belirlenmiştir.  Türk Lirası (TL) cinsinden ihraç edilen A grubu paylar için eşik değer getirisi ise B grubu paylar için hesaplanan getirinin dönem içindeki EUR/TL getirisi kullanılarak Türk Lirası getiriye dönüştürülmesi ile bulunmaktadır. EUR/TL getirisi hesaplamasında hesaplama dönemi başı ve hesaplama dönemi sonu tarihlerinde TCMB tarafından saat 15:30'da açıklanan gösterge niteliğindeki EUR döviz alış kurları kullanılmaktadır. Fon serbest fon niteliğinde olduğu için, Performans Tebliği uyarınca, bu Tebliğ'de belirlenen eşik değer alt sınırına ilişkin esaslar uygulanmaz.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:50:27.424517"
+ },
+ "TKF": {
+  "names": [
+   [
+    "BIST 100 ENDEKSİ",
+    0.9
+   ],
+   [
+    "BIST KYD O/N Repo Brüt Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:50:32.923341"
+ },
+ "YVB": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm Endeksi",
+    0.6
+   ],
+   [
+    "BIST-KYD DİBS Uzun Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:56:17.063751"
+ },
+ "YZC": {
+  "names": [
+   [
+    "The Reality Shares Nasdaq Blockchain Economy Net Total Return Index",
+    0.3
+   ],
+   [
+    "STOXX Global Fintech Net Return USD Index",
+    0.3
+   ],
+   [
+    "TL Bazlı BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:56:28.077516"
+ },
+ "YZE": {
+  "names": [
+   [
+    "Nasdaq CTA Artificial Intelligence Index (NQINTEL)",
+    0.65
+   ],
+   [
+    "BIST-Teknoloji Ağırlık Sınırlamalı Getiri Endeksi (XUTEKAS_G)",
+    0.15
+   ],
+   [
+    "BIST Bilişim Getiri Endeksi (XBLSM_G)",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi (REPBR)",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:56:33.552629"
+ },
+ "YZG": {
+  "names": [
+   [
+    "Reuters Gümüş Fiyatı TL (Reuters'da ilan edilen XAG kodlu uluslararası ABD Doları cinsinden spot gümüş ons fiyatının TCMB alış kuru ile çarpılması sonucu bulunan değer)",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo Brüt Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:56:39.035813"
+ },
+ "YZH": {
+  "names": [
+   [
+    "BIST BANKA GETİRİ ENDEKSİ",
+    0.95
+   ],
+   [
+    "BIST-KYD REPO (BRÜT) ENDEKSİ",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:56:44.635952"
+ },
+ "YZT": {
+  "names": [
+   [
+    "Morningstar Global Artificial Intelligence Select Index (MSGAISNU Index)",
+    0.65
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri",
+    0.3
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:56:55.703575"
+ },
+ "ZBD": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi + %1,5",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:57:01.174951"
+ },
+ "ZBJ": {
+  "names": [
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.7
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:57:12.119922"
+ },
+ "ZCK": {
+  "names": [
+   [
+    "BIST Katılım 100 Getiri Endeksi",
+    0.55
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.45
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:57:28.785576"
+ },
+ "ZCN": {
+  "names": [
+   [
+    "Bloomberg Commodity Index Total Return",
+    0.6
+   ],
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat USD Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:57:34.256421"
+ },
+ "ZDD": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi + %1,00",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:57:39.804176"
+ },
+ "ZDZ": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.75
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.25
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:57:45.273861"
+ },
+ "ZFB": {
+  "names": [
+   [
+    "MSCI ACWI IMI Blockchain Economy Index (MXACIBLC Index)",
+    0.3
+   ],
+   [
+    "MSCI ACWI IMI Fintech Innovation Index (Net USD) (MXACIFNT Index)",
+    0.35
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:57:50.763983"
+ },
+ "ZHH": {
+  "names": [
+   [
+    "Halkbank Sürdürülebilirlik 30 Getiri Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:57:56.302459"
+ },
+ "ZIH": {
+  "names": [
+   [
+    "Nasdaq US Benchmark Aerospace and Defense NTR Index (NQUSB502010N)",
+    0.65
+   ],
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi (XTKJS_G",
+    0.3
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:58:01.841389"
+ },
+ "ZJB": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:58:07.345319"
+ },
+ "ZJI": {
+  "names": [
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:58:12.864129"
+ },
+ "ZJL": {
+  "names": [
+   [
+    "BIST TUM-100 Getiri Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:58:18.336683"
+ },
+ "ZJV": {
+  "names": [
+   [
+    "BIST 100-30 Getiri Endeksi",
+    0.8
+   ],
+   [
+    "BIST Ulusal Tüm Getiri Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:58:24.037694"
+ },
+ "ZLH": {
+  "names": [
+   [
+    "BIST 100-30 Getiri Endeksi (XYUZO)",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:58:29.523140"
+ },
+ "ZMY": {
+  "names": [
+   [
+    "Nasdaq CB Insights Metaverse US Total Return Index",
+    0.4
+   ],
+   [
+    "Nasdaq Blockchain Economy Total Return Index",
+    0.25
+   ],
+   [
+    "BIST Teknoloji Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:58:40.463306"
+ },
+ "ZND": {
+  "names": [
+   [
+    "MVIS® Global Rare Earth/Strategic Metals Total Return Index (MVREMXTR)",
+    0.5
+   ],
+   [
+    "MSCI World Industrials Total Return Net Index (M1WO0IN Index)",
+    0.05
+   ],
+   [
+    "Solactive Battery Value-Chain Index (SOLBATT Index)",
+    0.05
+   ],
+   [
+    "NYSE Semiconductor Index (NTR) (ICESEMIN Index)",
+    0.05
+   ],
+   [
+    "BIST ELEKTRIK (XELKT) Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:58:45.960388"
+ },
+ "ZPC": {
+  "names": [
+   [
+    "KYD Kamu İç Borçlanma Araçları Endeksi-365 Gün",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:59:13.603174"
+ },
+ "ZPE": {
+  "names": [
+   [
+    "BIST Katılım 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:59:19.135109"
+ },
+ "ZPF": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertifikaları USD (TL) Endeksi \\n",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı USD Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı EUR Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:59:24.655931"
+ },
+ "ZPG": {
+  "names": [
+   [
+    "KYD Kira Sertifikaları Endeksi-Kamu",
+    0.9
+   ],
+   [
+    "KYD Kira Sertifikaları Endeksi-Özel Sektör",
+    0.05
+   ],
+   [
+    "KYD 1 Aylık Kar Payı Endeksi-TL",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:59:30.312848"
+ },
+ "ZSF": {
+  "names": [
+   [
+    "%100 S&P/OIC COMCEC 50 Shariah Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:59:47.456391"
+ },
+ "ZSG": {
+  "names": [
+   [
+    "S&P 500 ESG Net Total Return Index (SPXESUN)",
+    0.6
+   ],
+   [
+    "BIST Sürdürebilirlik Getiri Endeksi",
+    0.3
+   ],
+   [
+    "BIST-\\nKYD Repo Brüt Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:59:52.926446"
+ },
+ "ZTG": {
+  "names": [
+   [
+    "BCOMAGTR Index (Bloomberg Agriculture Subindex Total Return Endeksi)",
+    0.5
+   ],
+   [
+    "BIST Gıda Getiri Endeksi",
+    0.4
+   ],
+   [
+    "KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T12:59:58.429062"
+ },
+ "ZTV": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:00:09.464250"
+ },
+ "ZVO": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi + %1,5",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:00:15.142250"
+ },
+ "KTI": {
+  "names": [
+   [
+    "BIST Katılım 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST KYD 1 Aylık Kâr Payı TL Endeksi",
+    0.05
+   ],
+   [
+    "BIST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:26:16.244420"
+ },
+ "KTJ": {
+  "names": [
+   [
+    "BIST Teknoloji Ağırlık Sınırlamalı Getiri Endeksi",
+    0.8
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı USD Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:26:22.776565"
+ },
+ "KTM": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD 1 Aylık TL Kâr Payı Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Özel Kira Sertifikaları Endeksi",
+    0.2
+   ],
+   [
+    "BIST Katılım 50 Getiri Endeksi",
+    0.3
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:26:29.409457"
+ },
+ "KTN": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertfikaları Endeksi",
+    0.7
+   ],
+   [
+    "BIST-KYD 1 Aylık Kâr Payı Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Özel Kira Sertfikaları Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:26:35.975990"
+ },
+ "KTR": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.5
+   ],
+   [
+    "BIST-KYD 1 Aylık TL Kâr Payı Endeksi",
+    0.25
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.25
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:26:42.530085"
+ },
+ "KTS": {
+  "names": [
+   [
+    "BIST Katılım Tüm Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı (TL)",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:26:49.074129"
+ },
+ "KTV": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertifikaları Endeksi",
+    0.6
+   ],
+   [
+    "BIST-KYD Özel Sektör Kira Sertifikaları Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD 1 Aylık TL Kâr Payı Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:27:02.427758"
+ },
+ "KUB": {
+  "names": [
+   [
+    "KYD 1 AYLIK USD MEVDUAT ENDEKSİ",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:27:22.068376"
+ },
+ "KUT": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.45
+   ],
+   [
+    "BIST-KYD Bir Aylık Kar Payı TL Endeksi",
+    0.1
+   ],
+   [
+    "BIST Kıymetli MAdenler Piyasası Gümüş Ağırlıklı Ortalama Fiyatı",
+    0.45
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:27:35.279584"
+ },
+ "KVT": {
+  "names": [
+   [
+    "BIST Elektrik Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:27:48.508583"
+ },
+ "KYA": {
+  "names": [
+   [
+    "BİST 30 ENDEKS",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:27:55.042993"
+ },
+ "KYS": {
+  "names": [
+   [
+    "BIST-KYD KAMU EUROBOND USD ENDEKSİ",
+    0.4
+   ],
+   [
+    "BIST-KYD ÖSBA EUROBOND USD ENDEKSİ",
+    0.4
+   ],
+   [
+    "BIST-KYD 1 AYLIK USD MEVDUAT ENDEKSİ",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:28:01.565295"
+ },
+ "KZL": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:28:08.105512"
+ },
+ "OSD": {
+  "names": [
+   [
+    "%30 BIST-KYD ÖSBA(Sabit) Endeksi+ %60 BIST-KYD ÖSBA Endeksi (Değişken)+ %10 BIST- KYD O/N Repo(Brüt) Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:36:25.722400"
+ },
+ "OSL": {
+  "names": [
+   [
+    "%35 BIST-KYD DİBS 91 Gün Endeksi + %50 BIST-KYD ÖSBA Değişken Endeksi + %15 BIST-KYD Repo (Brüt) Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:36:38.805651"
+ },
+ "OTJ": {
+  "names": [
+   [
+    "Bloomberg Altın Fiyatı (TL)",
+    0.35
+   ],
+   [
+    "Bloomberg Gümüş Fiyatı (TL)",
+    0.35
+   ],
+   [
+    "Bloomberg Platin Fiyatı (TL)",
+    0.1
+   ],
+   [
+    "Bloomberg Paladyum Fiyatı (TL)",
+    0.1
+   ],
+   [
+    "BIST TLREF Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:36:45.405768"
+ },
+ "OTK": {
+  "names": [
+   [
+    "Fonun eşik değeri VII-128.5 sayılı ?Bireysel Portföylerin ve Kolektif Yatırım Kuruluşlarının Performans Sunumuna, Performansa Dayalı Ücretlendirilmesine ve Kolektif Yatırım Kuruluşlarını Notlandırma ve Sıralama Faaliyetlerine ilişkin Esaslar Hakkında Tebliğ?(Performans Tebliği) çerçevesinde, KYD 1 Aylık Kar Payı Endeksi-TL olarak belirlenmiştir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:36:52.003626"
+ },
+ "YSH": {
+  "names": [
+   [
+    "S&P 500 Net Total Return Index (Bloomberg: SPTR500N Index)",
+    0.65
+   ],
+   [
+    "BIST 30 Getiri Endeksi",
+    0.25
+   ],
+   [
+    "BIST KYD O/N BRÜT Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:49:17.267977"
+ },
+ "YSL": {
+  "names": [
+   [
+    "Fonun eşik değeri BIST-KYD 1 Aylık Kar Payı (USD) Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:49:23.860080"
+ },
+ "YSO": {
+  "names": [
+   [
+    "Healthcare Select Sector Total Return Index",
+    0.6
+   ],
+   [
+    "BIST 100 Getiri Endeksi",
+    0.3
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:49:30.558530"
+ },
+ "YSU": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm Endeksi",
+    0.7
+   ],
+   [
+    "BIST 100 Getiri Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:49:37.137147"
+ },
+ "YTV": {
+  "names": [
+   [
+    "Indxx Global Agriculture Net Total Return USD Endeksi (IGAINT)",
+    0.65
+   ],
+   [
+    "BIST Gıda Getiri Endeksi",
+    0.2
+   ],
+   [
+    "BIST- KYD Repo (Brüt) Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:49:50.232694"
+ },
+ "YTY": {
+  "names": [
+   [
+    "Fonun eşik değeri %100 BIST-KYD 1 Aylık Mevduat EUR Endeksi'dir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:49:56.857046"
+ },
+ "YUB": {
+  "names": [
+   [
+    "BIST 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST KYD Repo Brüt Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T13:50:03.628779"
+ },
+ "KMF": {
+  "names": [
+   [
+    "BIST KYD Altın  Fiyat Ağırlıklı Ortalama Endeksi",
+    0.9
+   ],
+   [
+    "BIST KYD 1  Aylık Kar Payı TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:11:36.551708"
+ },
+ "KMN": {
+  "names": [
+   [
+    "BIST KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.45
+   ],
+   [
+    "Kıymetli Madenler Piyasası Gümüş Ağırlıklı Ortalama Fiyatı",
+    0.45
+   ],
+   [
+    "BIST KYD 1 Aylık Kar Payı TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:11:43.035499"
+ },
+ "ODG": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL *1,05",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:19:14.091333"
+ },
+ "ODS": {
+  "names": [
+   [
+    "Fonun eşik değeri BIST-KYD 1 Aylık Mevduat USD Endeksi olarak belirlenmiştir.\\nTürk Lirası (TL) cinsinden ihraç edilen A grubu paylar için eşik değer getirisi, BIST-KYD 1 Aylık Mevduat USD Endeksinin hesaplama dönemindeki, dönem başı ve dönem sonu değerini ilgili günlerde TCMB tarafından açıklanan döviz alış kuru dikkate alınarak TL?ye çevrilmesi sonucu hesaplanan TL getirisidir.\\nAmerikan Doları (USD) cinsinden ihraç edilen B grubu paylar için eşik değer getirisi, BIST-KYD 1 Aylık Mevduat USD Endeksinin hesaplama dönemindeki getirisidir. \\nUSD/TRY getirisi hesaplamasında hesaplama dönemi başı ve hesaplama dönemi sonu tarihlerinde TCMB tarafından saat 15:30?da açıklanan gösterge niteliğindeki USD döviz alış kurları kullanılmaktadır. \\nFon serbest fon niteliğinde olduğu için, Performans Tebliği uyarınca, bu Tebliğ?de belirlenen eşik değer alt sınırına ilişkin esaslar uygulanmaz.\\n",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:19:27.068032"
+ },
+ "ODV": {
+  "names": [
+   [
+    "BİST-KYD 1 AYLIK GOSTERGE MEVDUAT ENDEKSİ(TL)",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:19:33.554299"
+ },
+ "OFS": {
+  "names": [
+   [
+    "Fonun eşik değeri %100 KYD 1 Aylık Gösterge Mevduat Endeksi (TL)?dir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:19:46.500547"
+ },
+ "OGD": {
+  "names": [
+   [
+    "BIST- KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.9
+   ],
+   [
+    "BIST- KYD Bir Aylık Kar Payı (TL) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:19:52.977792"
+ },
+ "OHB": {
+  "names": [
+   [
+    "BİST- 100 Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo (Brüt)",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:19:59.427985"
+ },
+ "OHK": {
+  "names": [
+   [
+    "BIST Katılım 100 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:20:06.165457"
+ },
+ "OJK": {
+  "names": [
+   [
+    "BIST-KYD Altın Fiyat Ağırlıklı Ortalama Endeksi",
+    0.95
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:20:32.021057"
+ },
+ "OJT": {
+  "names": [
+   [
+    "BIST Teknoloji Getiri Endeksi",
+    0.2
+   ],
+   [
+    "BIST-KYD Repo Endeksi (Brüt)",
+    0.15
+   ],
+   [
+    "NASDAQ 100 Teknoloji Sektörü Toplam Getiri Endeksi",
+    0.65
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:20:38.486116"
+ },
+ "OKD": {
+  "names": [
+   [
+    "Fon'un Eşik Değeri BIST-KYD DIBS Orta vade Endeksi'nin performans dönemindeki getirisidir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:20:44.924831"
+ },
+ "OKP": {
+  "names": [
+   [
+    "BIST-KYD DİBS 91 Gün Endeksi",
+    0.45
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit Endeksi",
+    0.45
+   ],
+   [
+    "BIST-KYD Repo (Brüt) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:20:51.378904"
+ },
+ "OKT": {
+  "names": [
+   [
+    "KYD Kamu İç Borçlanma Araçları Endeksi Orta Vade",
+    0.4
+   ],
+   [
+    "KYD Özel Sektör Borçlanma Araçları Endeksi Değişken",
+    0.4
+   ],
+   [
+    "KYD O/N Repo Endeksi (Brüt)",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:20:57.854671"
+ },
+ "OLD": {
+  "names": [
+   [
+    "QNB Bank Temiz Enerji Getiri Endeksi",
+    0.2
+   ],
+   [
+    "NASDAQ Clean Edge Green Energy Total Return Endeksi",
+    0.2
+   ],
+   [
+    "NASDAQ OMX US Water Total Return Endeksi",
+    0.4
+   ],
+   [
+    "BIST-KYD Repo Endeksi (Brüt)",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:21:10.701846"
+ },
+ "OLE": {
+  "names": [
+   [
+    "Eşik Değer (BIST-KYD 1 Aylık Mevduat TL Endeksi )",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:21:17.175728"
+ },
+ "OMG": {
+  "names": [
+   [
+    "BİST  100 Getiri Endeksi",
+    0.6
+   ],
+   [
+    "BIST TÜM Getiri Endeksi",
+    0.2
+   ],
+   [
+    "BIST KYD Repo (Brüt) Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:21:24.090236"
+ },
+ "OMT": {
+  "names": [
+   [
+    "Fonun karşılaştırma ölçütü %100 BIST-KYD 1 Aylık Kar Payı TL Endeksi olarak belirlenmiştir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:21:30.559773"
+ },
+ "TLE": {
+  "names": [
+   [
+    "Bloomberg Barclays EM USD Aggregate Total Return Index Value Unhedged",
+    0.9
+   ],
+   [
+    "BIST-KYD Repo Endeksi-Brüt",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:29:15.047330"
+ },
+ "TLH": {
+  "names": [
+   [
+    "BIST 100 Endeksi",
+    0.9
+   ],
+   [
+    "KYD O/N Repo Endeksi-Brüt",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:29:21.548564"
+ },
+ "TLK": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:29:28.012798"
+ },
+ "TLZ": {
+  "names": [
+   [
+    "BIST Katlım Tüm Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı TL Eneksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:29:34.480573"
+ },
+ "TMZ": {
+  "names": [
+   [
+    "Fonun karşılaştırma ölçütü; %40 BCOMAGTR Index (Bloomberg Agriculture Subindex Total Return Endeksi) + %25 W1SGITRD Index (Dow Jones Sustainability World Total Return Index Endeksi) + %20 BIST Sürdürülebilirlik Getiri Endeksi + %10 BIST Gıda, İçecek Getiri Endeksi + %5 BIST-KYD 1 Aylık Mevduat TL Endeksi?dir",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:30:00.505147"
+ },
+ "TOT": {
+  "names": [
+   [
+    "BIST-KYD Özel Sektör Borçlanma Araçları Sabit Endeksi",
+    0.7
+   ],
+   [
+    "BIST-KYD Özel Sektör Borçlanma Araçları Değişken Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD Repo Brüt Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:30:13.759801"
+ },
+ "TPC": {
+  "names": [
+   [
+    "Bloomberg Altın Fiyatı (TL) (Bloomberg?de ilan edilen ?XAU? kodlu uluslararası ABD Doları cinsinden spot altın ons fiyatının TCMB alış kuru ile çarpılması yoluyla hesaplanan değer)",
+    0.3
+   ],
+   [
+    "(Bloomberg?de ilan edilen ?XAG? kodlu uluslararası ABD Doları cinsinden spot gümüş ons fiyatının TCMB alış kuru ile çarpılması yoluyla hesaplanan değer)",
+    0.3
+   ],
+   [
+    "Bloomberg?de ilan edilen ?XPT? kodlu uluslararası ABD Doları cinsinden spot platin ons fiyatının TCMB alış kuru ile çarpılması yoluyla hesaplanan değer)",
+    0.15
+   ],
+   [
+    "(Bloomberg?de ilan edilen ?XPD? kodlu uluslararası ABD Doları cinsinden spot paladyum ons fiyatının TCMB alış kuru ile çarpılması yoluyla hesaplanan değer)",
+    0.15
+   ],
+   [
+    "BIST-KYD Repo (Brüt)  Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:30:20.233373"
+ },
+ "TPF": {
+  "names": [
+   [
+    "BIST-KYD DİBS Tüm T1 Endeksi,",
+    0.4
+   ],
+   [
+    "BIST-KYD ÖSBA Sabit T1 Endeksi,",
+    0.4
+   ],
+   [
+    "BIST-KYD Repo(Brüt) Endeksi",
+    0.1
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:30:26.737361"
+ },
+ "TPJ": {
+  "names": [
+   [
+    "Fon'?un eşik değeri Amerikan Doları (USD) cinsinden ihraç edilen B Grubu paylar için \\n%100 BIST- KYD Kamu Eurobond 0-5 Yıl USD Endeksi olarak belirlenmiştir. Türk Lirası (TL) \\ncinsinden ihraç edilen A grubu paylar için eşik değer getirisi ise B grubu paylar için hesaplanan getirinin \\ndönem içindeki USD/TL getirisi kullanılarak Türk Lirası getiriye dönüştürülmesi ile bulunmaktadır. \\nUSD/TL getirisi hesaplamasında hesaplama dönemi başı ve hesaplama dönemi sonu tarihlerinde TCMB \\ntarafından saat 15:30'da açıklanan gösterge niteliğindeki USD döviz alış kurları kullanılmaktadır. Fon \\nserbest fon niteliğinde olduğu için, Performans Tebliği uyarınca, bu Tebliğ'de belirlenen eşik değer alt \\nsınırına ilişkin esaslar uygulanmaz.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:30:33.171880"
+ },
+ "TPL": {
+  "names": [
+   [
+    "BIST KYD Kamu Eurobond 0-5 Yıl USD (TL) Endeksi",
+    0.8
+   ],
+   [
+    "BIST-KYD 1 Aylık Mevduat USD Endeksi",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:30:39.660555"
+ },
+ "TPP": {
+  "names": [
+   [
+    "Fonun eşik değeri %100 BIST KYD 1 Aylık Gösterge Mevduat TL Endeksi?dir Fon portföyü türev araçlar dahil her türlü para ve sermaye piyasası araçlarına yatırım yapabilecek olup, yatırım stratejisinin değişiklik arz edebilmesi, çoklu varlık gruplarına yatırım yapılması ve mutlak getiri hedeflenmesi nedeniyle, portföyde yer alan varlıklardan bağımsız olarak mevduat getirisi Eşik Değer olarak belirlenmiştir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:30:46.140865"
+ },
+ "TPV": {
+  "names": [
+   [
+    "BIST-KYD Gecelik Repo Brüt Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:30:52.608718"
+ },
+ "TPZ": {
+  "names": [
+   [
+    "BIST-KYD Kamu Kira Sertifikaları USD (TL) \\nT1 Endeksi \\n",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı USD Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:30:59.070944"
+ },
+ "TRO": {
+  "names": [
+   [
+    "BIST - KYD ALTIN FİYAT AĞIRLIKLI ORTALAMA ENDEKSİ",
+    0.95
+   ],
+   [
+    "BIST - KYD REPO (BRÜT) ENDEKSİ",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:31:05.553179"
+ },
+ "TTA": {
+  "names": [
+   [
+    "KYD Altın Fiyat Endeksi Ağırlıklı Ort.",
+    0.95
+   ],
+   [
+    "KYD O/N Repo Endeksi-Brüt",
+    0.05
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:31:12.461334"
+ },
+ "TTL": {
+  "names": [
+   [
+    "%50 BIST100 Getiri Endeksi+/50 S&P Net Total Return İndex Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:31:25.457430"
+ },
+ "TTV": {
+  "names": [
+   [
+    "BIST KYD 1 Aylık Mevduat TL Endeksi Getirisi*1.05",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:31:31.964637"
+ },
+ "TUA": {
+  "names": [
+   [
+    "KYD Altın Fiyat (Ağırlıklı Ortalama) Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T14:31:38.506252"
+ },
+ "KOT": {
+  "names": [
+   [
+    "Koç Holding A.Ş. Ortaklık Payı Getirisi",
+    0.9
+   ],
+   [
+    "BIST-KYD REPO (BRÜT) ENDEKSİ",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:06:44.108320"
+ },
+ "KP3": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat EURO Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:06:52.649100"
+ },
+ "KPA": {
+  "names": [
+   [
+    "BIST Katılım Temettü Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı (TL) Endeks",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:07:01.208892"
+ },
+ "KPC": {
+  "names": [
+   [
+    "BIST Katılım 50 Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kâr Payı (TL) Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:07:09.738107"
+ },
+ "KPH": {
+  "names": [
+   [
+    "%95 BIST Temettü 25 Getiri Endeksi + %5 BIST-KYD Repo (Brüt) Endeksi olarak belirlenmiştir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:07:35.374874"
+ },
+ "KPI": {
+  "names": [
+   [
+    "Fonun karşılaştırma ölçütü %100 BIST-KYD 1 Aylık Kar Payı TL Endeksi olarak belirlenmiştir.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:07:44.159065"
+ },
+ "KPP": {
+  "names": [
+   [
+    "BIST-KYD REPO (BRÜT) ENDEKSİ",
+    0.8
+   ],
+   [
+    "BIST-KYD 1 AYLIK MEVDUAT TL ENDEKSİ",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:07:52.700910"
+ },
+ "KPU": {
+  "names": [
+   [
+    "BIST Katılım Tüm Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı (TL)",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:08:01.237332"
+ },
+ "KRC": {
+  "names": [
+   [
+    "BIST-KYD DIBS ORTA ENDEKSİ",
+    0.4
+   ],
+   [
+    "BIST-YD OSBA ENDEKSİ (DEĞİŞKEN",
+    0.4
+   ],
+   [
+    "BIST KYD O/N BRUT ENDEKSİ",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:08:09.792796"
+ },
+ "KRF": {
+  "names": [
+   [
+    "FONUN EŞİK DEĞERİ BIST-KYD 1 AYLIK TL MEVDUAT ENDEKSİ",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:08:18.287296"
+ },
+ "KRR": {
+  "names": [
+   [
+    "Fon?un karşılaştırma ölçütü %30 BIST-KYD DİBS Kısa Endeksi, %55 BIST 30 Getiri Endeksi ve %15 BIST-KYD Repo (Brüt) Endeksi?dir.",
+    0.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:08:27.052659"
+ },
+ "KRS": {
+  "names": [
+   [
+    "EŞİK DEĞER KYD 1 AYLIK MEVDUAT USD ENDEKSİ",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:08:35.583366"
+ },
+ "KRT": {
+  "names": [
+   [
+    "BIST-KYD KAMU EUROBOND ENDEKSİ",
+    0.4
+   ],
+   [
+    "BIST-KYD ÖSBA EUROBOND ENDEKSİ",
+    0.4
+   ],
+   [
+    "BIST-KYD 1 AYLIK USD MEVDUAT",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:08:44.085524"
+ },
+ "KSK": {
+  "names": [
+   [
+    "BIST-KYD 1 AYLIK KAR PAYI TL ENDEKSİ",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:08:52.586823"
+ },
+ "KST": {
+  "names": [
+   [
+    "BIST Katılım Tüm Getiri Endeksi",
+    0.9
+   ],
+   [
+    "BIST -KYD 1 Aylık Kar Payı TL Endeksi",
+    0.1
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:09:09.552511"
+ },
+ "ONN": {
+  "names": [
+   [
+    "BIST KYD 1 Aylık Mevduat Endeksi TL",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:17:22.913407"
+ },
+ "OPF": {
+  "names": [
+   [
+    "BIST-KYD 1 Aylık Mevduat TL  Endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:17:57.436169"
+ },
+ "OPH": {
+  "names": [
+   [
+    "BİST 100 (Getiri) endeksi.",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:18:05.971192"
+ },
+ "OPI": {
+  "names": [
+   [
+    "BİST 100 (Getiri) endeksi",
+    1.0
+   ]
+  ],
+  "fetched_at": "2026-12-11T15:18:14.494249"
+ },
+ "KNJ": {
+  "names": [
+   [
+    "BIST Elektrik Getiri Endeksi",
+    0.8
+   ],
+   [
+    "BIST-KYD 1 Aylık Kar Payı USD",
+    0.2
+   ]
+  ],
+  "fetched_at": "2026-12-11T16:00:48.122469"
+ },
+ "KOD": {
+  "names": [
+   [
+    "RUSSEL 2000 Net Return Index (Bloomberg: RUTNR Index)",
+    0.65
+   ],
+   [
+    "BIST TUM - 100 Getiri Endeksi (XTUMY)",
+    0.2
+   ],
+   [
+    "BIST KYD O/N BRÜT Endeksi",
+    0.15
+   ]
+  ],
+  "fetched_at": "2026-12-11T16:00:56.594585"
+ }
+}
