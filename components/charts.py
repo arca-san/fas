@@ -106,6 +106,22 @@ def apply_chart_theme(fig: go.Figure, theme: str = "light") -> go.Figure:
     return fig
 
 
+def _rebase_percent_returns(values):
+    """Yuzde getiri serisini ilk gecerli degere gore yeniden tabanla.
+
+    ((1 + v/100) / (1 + v0/100) - 1) * 100 ile carpimsal getiri semantigi korunur;
+    v0 == 0 iken seri degismez.
+    """
+    seri = pd.Series(values, dtype="float64")
+    gecerli = seri.dropna()
+    if gecerli.empty:
+        return seri
+    taban = 1.0 + float(gecerli.iloc[0]) / 100.0
+    if taban == 0.0:
+        return seri
+    return ((1.0 + seri / 100.0) / taban - 1.0) * 100.0
+
+
 def create_price_chart(
     fund_dict: dict,
     benchmark_dict: dict = None,
@@ -193,7 +209,9 @@ def create_price_chart(
                 continue
 
             tarihler = list(ortak_tarihler)
-            bm_values = bm_filled.reindex(pd.DatetimeIndex(tarihler)).ffill().values
+            bm_values = _rebase_percent_returns(
+                bm_filled.reindex(pd.DatetimeIndex(tarihler)).ffill().values
+            ).values
 
             fig.add_trace(
                 go.Scatter(
@@ -217,7 +235,9 @@ def create_price_chart(
         if not mix_series.empty:
             mix_filled = mix_series.ffill()
             tarihler = list(ortak_tarihler)
-            mix_values = mix_filled.reindex(pd.DatetimeIndex(tarihler)).ffill().values
+            mix_values = _rebase_percent_returns(
+                mix_filled.reindex(pd.DatetimeIndex(tarihler)).ffill().values
+            ).values
 
             fig.add_trace(
                 go.Scatter(
