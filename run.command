@@ -18,8 +18,8 @@ echo "Bagimliliklar kontrol ediliyor..."
 "$VENV_DIR/bin/pip" install -q --upgrade -r requirements.txt
 
 echo "Surum kontrol ediliyor..."
-"$VENV_DIR/bin/python" scripts/check_update.py
-UPDATE_STATUS=$?
+UPDATE_STATUS=0
+"$VENV_DIR/bin/python" scripts/check_update.py || UPDATE_STATUS=$?
 if [ $UPDATE_STATUS -ne 0 ]; then
     echo ""
     echo "Guncelleme mevcut. Yukaridaki komutu calistirip yeniden baslatin."
