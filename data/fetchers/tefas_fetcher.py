@@ -14,7 +14,7 @@ import pandas as pd
 
 from config.settings import CACHE_DIR, CACHE_TTL_HOURS
 from config.logger import get_logger
-from data.fetchers.base import AbstractFetcher
+from data.fetchers.base import AbstractFetcher, dedupe_dates
 from data.fetchers import _tefas_api
 
 logger = get_logger(__name__)
@@ -74,7 +74,8 @@ class TefasFetcher(AbstractFetcher):
         cache_path = self._cache_path(cache_key)
 
         if self._is_cache_valid(cache_path):
-            df = self._read_cache(cache_path)
+            # Eski cache dosyalari tekrarlanan tarih tasiyabilir.
+            df = dedupe_dates(self._read_cache(cache_path))
         else:
             logger.info("TEFAS 5y veri cekiliyor: %s", symbol)
             raw = _tefas_api.fon_5y_fiyat(symbol)
@@ -141,6 +142,9 @@ class TefasFetcher(AbstractFetcher):
         df["tarih"] = pd.to_datetime(df["tarih"], errors="coerce")
         df = df.dropna(subset=["tarih"])
         df = df.sort_values("tarih")
+        # Ayni gun icin birden fazla kayit gelebilir; tekrarli tarih
+        # downstream reindex'leri ValueError ile patlatir.
+        df = dedupe_dates(df)
 
         # Standart sütun isimleri
         df = df.rename(columns={

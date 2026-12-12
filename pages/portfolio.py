@@ -16,6 +16,7 @@ import plotly.graph_objects as go
 
 from data.fetchers import _tefas_api
 from data.fetchers.tefas_fetcher import TefasFetcher
+from data.fetchers.base import dedupe_dates
 from components.metrics import (
     calculate_fund_metrics,
     calculate_mix_metrics,
@@ -560,9 +561,9 @@ def _load_benchmark_series(
         df = get_benchmark_data(bm_kod, bas, bit)
         if df.empty:
             return None
-        df = df.sort_values("tarih").reset_index(drop=True)
+        df = dedupe_dates(df.sort_values("tarih").reset_index(drop=True))
         kyd_map = df.set_index("tarih")["fiyat"]
-        hizali = kyd_map.reindex(ref_tarihler).ffill()
+        hizali = kyd_map.reindex(dedupe_dates(ref_tarihler, col=None)).ffill()
         if hizali.dropna().empty:
             return None
         ilk_fiyat = float(hizali.dropna().iloc[0])
@@ -897,7 +898,7 @@ def _compute_fund_benchmark_series(
         for bm_info in benchmarks:
             auto_bm_codes.add(bm_info["kod"])
 
-        tarihler = fund_dict[fon_kodu]["tarih"]
+        tarihler = dedupe_dates(fund_dict[fon_kodu], col="tarih")["tarih"]
         mix_cum = pd.Series(0.0, index=tarihler, dtype=float)
 
         for bm_info in benchmarks:
@@ -911,7 +912,7 @@ def _compute_fund_benchmark_series(
 
             if bm_kod in benchmark_dict:
                 bm_series = benchmark_dict[bm_kod]
-                bm_aligned = bm_series.reindex(tarihler).ffill()
+                bm_aligned = dedupe_dates(bm_series, col=None).reindex(tarihler).ffill()
                 mix_cum += bm_aligned * agirlik
 
         mix_name = f"{fon_kodu} Karma Kıyas"
@@ -1072,12 +1073,12 @@ def run_portfolio_analysis(n_clicks, fon_kodlari, benchmark_values, period_value
             mix_weights = mix_data["benchmarks"]
             user_mix_name = mix_data.get("name", "Karma Kıyas")
             first_df = list(fund_dict.values())[0]
-            tarihler = first_df["tarih"]
+            tarihler = dedupe_dates(first_df, col="tarih")["tarih"]
             mix_cum = pd.Series(0.0, index=tarihler, dtype=float)
             for bm_kod, weight in mix_weights.items():
                 if bm_kod in benchmark_dict:
                     bm_series = benchmark_dict[bm_kod]
-                    bm_aligned = bm_series.reindex(tarihler).ffill()
+                    bm_aligned = dedupe_dates(bm_series, col=None).reindex(tarihler).ffill()
                     mix_cum += bm_aligned * weight
             user_mix_series = mix_cum.rename(user_mix_name)
 
@@ -1103,20 +1104,22 @@ def run_portfolio_analysis(n_clicks, fon_kodlari, benchmark_values, period_value
             if not period_fund_dict:
                 continue
 
-            idx = pd.to_datetime(list(period_fund_dict.values())[0]["tarih"])
-            rf_subset = rf_daily_returns.reindex(idx).fillna(0) if not rf_daily_returns.empty else pd.Series(0, index=idx)
+            idx = pd.to_datetime(
+                dedupe_dates(list(period_fund_dict.values())[0], col="tarih")["tarih"]
+            )
+            rf_subset = dedupe_dates(rf_daily_returns, col=None).reindex(idx).fillna(0) if not rf_daily_returns.empty else pd.Series(0, index=idx)
 
             metrics = calculate_fund_metrics(period_fund_dict, rf_subset, market_prices)
 
             mix_metrics = None
             if user_mix_series is not None:
-                mix_subset_values = user_mix_series.reindex(idx).ffill()
+                mix_subset_values = dedupe_dates(user_mix_series, col=None).reindex(idx).ffill()
                 mix_metrics = calculate_mix_metrics(mix_subset_values, rf_subset, market_prices, user_mix_name)
 
             # Her fonun benchmark mix'i icin metrik hesapla
             benchmark_mix_metrics = {}
             for fon_kodu, bm_series in fon_benchmark_series.items():
-                bm_subset = bm_series.reindex(idx).ffill()
+                bm_subset = dedupe_dates(bm_series, col=None).reindex(idx).ffill()
                 bm_mix_name = bm_series.name if hasattr(bm_series, 'name') else f"{fon_kodu} BM"
                 bm_m = calculate_mix_metrics(bm_subset, rf_subset, market_prices, bm_mix_name)
                 if bm_m:
@@ -1127,7 +1130,7 @@ def run_portfolio_analysis(n_clicks, fon_kodlari, benchmark_values, period_value
             for bm_kod, bm_series in benchmark_dict.items():
                 if bm_kod == "TLREF":
                     continue
-                bm_subset = bm_series.reindex(idx).ffill()
+                bm_subset = dedupe_dates(bm_series, col=None).reindex(idx).ffill()
                 if bm_subset.dropna().empty:
                     continue
                 endeks_bilgi = benchmark_koda_gore(bm_kod)

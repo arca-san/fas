@@ -16,6 +16,7 @@ import pandas as pd
 
 from data.fetchers import _tefas_api
 from data.fetchers.tefas_fetcher import TefasFetcher
+from data.fetchers.base import dedupe_dates
 from components.charts import create_price_chart, create_risk_return_scatter
 from components.metrics import calculate_fund_metrics, select_fund_benchmark, calculate_mix_metrics, get_fund_benchmarks, benchmark_correlation
 from components.format import format_metric
@@ -564,7 +565,8 @@ def run_analysis(
                         if "tarih" not in first_df.columns or first_df["tarih"].empty:
                             status_parts.append(f"{endeks_adi} boş")
                         else:
-                            kyd_df = kyd_df.sort_values("tarih").reset_index(drop=True)
+                            kyd_df = dedupe_dates(kyd_df.sort_values("tarih").reset_index(drop=True))
+                            first_df = dedupe_dates(first_df, col="tarih")
 
                             kyd_map = kyd_df.set_index("tarih")["fiyat"]
                             hizali = kyd_map.reindex(first_df["tarih"]).ffill()
@@ -611,7 +613,7 @@ def run_analysis(
             if benchmarks:
                 for bm_info in benchmarks:
                     auto_bm_codes_set.add(bm_info["kod"])
-                tarihler = fund_dict[fon_kodu]["tarih"]
+                tarihler = dedupe_dates(fund_dict[fon_kodu], col="tarih")["tarih"]
                 mix_cum = pd.Series(0.0, index=tarihler, dtype=float)
                 
                 for bm_info in benchmarks:
@@ -622,7 +624,7 @@ def run_analysis(
                         try:
                             kyd_df = get_benchmark_data(bm_kod, bas, bit)
                             if not kyd_df.empty:
-                                kyd_df = kyd_df.sort_values("tarih").reset_index(drop=True)
+                                kyd_df = dedupe_dates(kyd_df.sort_values("tarih").reset_index(drop=True))
                                 kyd_map = kyd_df.set_index("tarih")["fiyat"]
                                 hizali = kyd_map.reindex(tarihler).ffill()
                                 
@@ -640,7 +642,7 @@ def run_analysis(
                     
                     if bm_kod in benchmark_dict:
                         bm_series = benchmark_dict[bm_kod]
-                        bm_aligned = bm_series.reindex(tarihler).ffill()
+                        bm_aligned = dedupe_dates(bm_series, col=None).reindex(tarihler).ffill()
                         mix_cum += bm_aligned * agirlik
                 
                 mix_name = f"{fon_kodu} Karma Kıyas"
@@ -654,14 +656,14 @@ def run_analysis(
             user_mix_name = mix_data.get("name", "Karma Kıyas")
             
             first_df = list(fund_dict.values())[0]
-            tarihler = first_df["tarih"]
+            tarihler = dedupe_dates(first_df, col="tarih")["tarih"]
             
             mix_cum = pd.Series(0.0, index=tarihler, dtype=float)
             
             for bm_kod, weight in mix_weights.items():
                 if bm_kod in benchmark_dict:
                     bm_series = benchmark_dict[bm_kod]
-                    bm_aligned = bm_series.reindex(tarihler).ffill()
+                    bm_aligned = dedupe_dates(bm_series, col=None).reindex(tarihler).ffill()
                     mix_cum += bm_aligned * weight
             
             user_mix_series = mix_cum.rename(user_mix_name)

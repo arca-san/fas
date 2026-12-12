@@ -9,7 +9,7 @@ import requests
 from config.settings import CACHE_DIR, CACHE_TTL_HOURS
 from config.logger import get_logger
 from config.benchmarks import BIST_KYD_ENDEXLER, benchmark_koda_gore
-from data.fetchers.base import AbstractFetcher
+from data.fetchers.base import AbstractFetcher, dedupe_dates
 
 logger = get_logger(__name__)
 
@@ -55,7 +55,8 @@ class KydFetcher(AbstractFetcher):
         cache_path = self._cache_path(cache_key)
 
         if self._is_cache_valid(cache_path):
-            df = pd.read_parquet(cache_path)
+            # Eski cache dosyalari tekrarlanan tarih tasiyabilir.
+            df = dedupe_dates(pd.read_parquet(cache_path))
             logger.debug("KYD cache hit: %s", symbol)
         else:
             df = self._fetch_from_api(symbol)
@@ -109,6 +110,9 @@ class KydFetcher(AbstractFetcher):
 
         df = df.sort_values("tarih").reset_index(drop=True)
         df.columns = ["tarih", "fiyat", "endeks_kodu"]
+        # Ayni gun icin birden fazla kayit gelebilir; tekrarli tarih
+        # downstream reindex'leri ValueError ile patlatir.
+        df = dedupe_dates(df).reset_index(drop=True)
 
         return df
 

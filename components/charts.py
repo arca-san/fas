@@ -8,6 +8,7 @@ import pandas as pd
 import plotly.graph_objects as go
 
 from config.constants import METRIC_SHARPE, METRIC_VOLATILITY
+from data.fetchers.base import dedupe_dates
 
 
 def benchmark_full_name(code: str) -> str:
@@ -212,7 +213,7 @@ def create_price_chart(
 
             tarihler = list(ortak_tarihler)
             bm_values = _rebase_percent_returns(
-                bm_filled.reindex(pd.DatetimeIndex(tarihler)).ffill().values
+                dedupe_dates(bm_filled, col=None).reindex(pd.DatetimeIndex(tarihler)).ffill().values
             ).values
 
             fig.add_trace(
@@ -238,7 +239,7 @@ def create_price_chart(
             mix_filled = mix_series.ffill()
             tarihler = list(ortak_tarihler)
             mix_values = _rebase_percent_returns(
-                mix_filled.reindex(pd.DatetimeIndex(tarihler)).ffill().values
+                dedupe_dates(mix_filled, col=None).reindex(pd.DatetimeIndex(tarihler)).ffill().values
             ).values
 
             fig.add_trace(

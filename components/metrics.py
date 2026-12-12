@@ -28,6 +28,7 @@ from config.constants import (
     METRIC_ANNUALIZED_RETURN,
 )
 from config.settings import VAR_CONFIDENCE
+from data.fetchers.base import dedupe_dates
 
 logger = logging.getLogger(__name__)
 
@@ -144,14 +145,14 @@ def benchmark_correlation(fund_df: pd.DataFrame, mix_series: pd.Series) -> Optio
     if "tarih" not in fund_df.columns or "fiyat" not in fund_df.columns:
         return None
 
-    fund_prices = pd.Series(
+    fund_prices = dedupe_dates(pd.Series(
         pd.to_numeric(fund_df["fiyat"], errors="coerce").values,
         index=pd.to_datetime(fund_df["tarih"]),
-    ).sort_index()
-    mix_level = pd.Series(
+    ).sort_index(), col=None)
+    mix_level = dedupe_dates(pd.Series(
         pd.to_numeric(mix_series, errors="coerce").values,
         index=pd.to_datetime(mix_series.index),
-    ).sort_index()
+    ).sort_index(), col=None)
 
     fund_returns = fund_prices.pct_change().replace([np.inf, -np.inf], np.nan).dropna()
     mix_returns = mix_level.diff().replace([np.inf, -np.inf], np.nan).dropna()
@@ -190,10 +191,12 @@ def calculate_fund_metrics(
     """
     results = {}
 
-    # Market getirileri
-    market_returns = market_prices.pct_change().dropna()
+    # Market getirileri (tekrarli tarih etiketi reindex'i patlatir ve getiriyi
+    # cift sayar; kaynakta tekillestir).
+    market_returns = dedupe_dates(market_prices, col=None).pct_change().dropna()
 
     # Risksiz getiri yillik; seri yoksa risksiz bazli oranlar olculemez.
+    rf_daily_returns = dedupe_dates(rf_daily_returns, col=None)
     rf_available = not rf_daily_returns.empty
     rf_daily = rf_daily_returns.mean() if rf_available else 0.0
     rf_annual = rf_daily * TRADING_DAYS
@@ -202,7 +205,11 @@ def calculate_fund_metrics(
         if df.empty or "tarih" not in df.columns or "fiyat" not in df.columns:
             continue
 
-        df_sorted = df.sort_values("tarih").reset_index(drop=True)
+        # Ayni tarih birden fazla kez gelirse sonuncusu gecerlidir; aksi halde
+        # getiriler cift sayilir ve reindex ValueError verir.
+        df_sorted = dedupe_dates(
+            df.sort_values("tarih"), col="tarih"
+        ).reset_index(drop=True)
 
         # Gecersiz fiyatlari (NaN, sonsuz, sifir, negatif) ele: bunlar
         # -%100 alti getiri uretip yillandirilmis getiriyi NaN yapar.
@@ -230,11 +237,14 @@ def calculate_fund_metrics(
         vol = _annualized_vol(daily_returns_dates)
         downside = _downside_vol(daily_returns_dates)
 
-        # Market getirileri ile align (tarih bazli)
-        market_aligned = market_returns.reindex(daily_returns_dates.index).dropna()
+        # Market getirileri ile align (tarih bazli). Tekrarli tarih etiketi
+        # reindex'i ValueError ile patlatir; iki tarafi da onceden tekillestir.
+        market_for_align = dedupe_dates(market_returns, col=None)
+        fund_for_align = dedupe_dates(daily_returns_dates, col=None)
+        market_aligned = market_for_align.reindex(fund_for_align.index).dropna()
         
         # Common tarihler
-        common_dates = daily_returns_dates.index.intersection(market_aligned.index)
+        common_dates = fund_for_align.index.intersection(market_aligned.index)
         if len(common_dates) < 2:
             # Benchmark ile yeterli ortak gozlem yok: beta, treynor, alfa ve
             # enformasyon orani olculemez (0.0 olcum gibi gorunurdu).
@@ -243,7 +253,7 @@ def calculate_fund_metrics(
             jensen = None
             info_ratio = None
         else:
-            fund_common = daily_returns_dates.loc[common_dates]
+            fund_common = fund_for_align.loc[common_dates]
             market_common = market_aligned.loc[common_dates]
             
             # Beta: Cov(fund, market) / Var(market)
@@ -292,7 +302,7 @@ def calculate_fund_metrics(
         max_dd = _max_drawdown(daily_returns_dates)
         var_95 = _value_at_risk(daily_returns_dates)
         cvar_95 = _conditional_var(daily_returns_dates)
-        r2_val = _r_squared(daily_returns_dates, market_returns)
+        r2_val = _r_squared(fund_for_align, market_for_align)
 
         results[kod] = {
             METRIC_TOTAL_RETURN: round(total_return, 2),
@@ -398,6 +408,7 @@ def calculate_mix_metrics(
         return {}
 
     # Risksiz getiri; seri yoksa risksiz bazli oranlar olculemez.
+    rf_daily_returns = dedupe_dates(rf_daily_returns, col=None)
     rf_available = not rf_daily_returns.empty
     rf_daily = rf_daily_returns.mean() if rf_available else 0.0
     rf_annual = rf_daily * TRADING_DAYS
@@ -407,10 +418,11 @@ def calculate_mix_metrics(
     vol = _annualized_vol(mix_daily)
     downside = _downside_vol(mix_daily)
 
-    # Market getirileri ile align
-    market_returns = market_prices.pct_change().dropna()
-    market_aligned = market_returns.reindex(mix_daily.index).dropna()
-    common_dates = mix_daily.index.intersection(market_aligned.index)
+    # Market getirileri ile align (tekrarli tarih etiketi reindex'i patlatir)
+    mix_for_align = dedupe_dates(mix_daily, col=None)
+    market_returns = dedupe_dates(market_prices, col=None).pct_change().dropna()
+    market_aligned = market_returns.reindex(mix_for_align.index).dropna()
+    common_dates = mix_for_align.index.intersection(market_aligned.index)
     
     if len(common_dates) < 2:
         # Benchmark ile yeterli ortak gozlem yok: olculemeyen metrikler None.
@@ -419,7 +431,7 @@ def calculate_mix_metrics(
         jensen = None
         info_ratio = None
     else:
-        mix_common = mix_daily.loc[common_dates]
+        mix_common = mix_for_align.loc[common_dates]
         market_common = market_aligned.loc[common_dates]
         
         cov_fm = mix_common.cov(market_common)
@@ -447,7 +459,7 @@ def calculate_mix_metrics(
     max_dd = _max_drawdown(mix_daily)
     var_95 = _value_at_risk(mix_daily)
     cvar_95 = _conditional_var(mix_daily)
-    r2_val = _r_squared(mix_daily, market_returns)
+    r2_val = _r_squared(mix_for_align, market_returns)
 
     sharpe = (ann_ret - rf_annual) / vol if rf_available and vol > 0 else None
     sortino = (ann_ret - rf_annual) / downside if rf_available and downside > 0 else None
