@@ -202,7 +202,7 @@ def calculate_fund_metrics(
     rf_annual = rf_daily * TRADING_DAYS
 
     for kod, df in fund_dict.items():
-        if df.empty or "tarih" not in df.columns or "fiyat" not in df.columns:
+        if df is None or df.empty or "tarih" not in df.columns or "fiyat" not in df.columns:
             continue
 
         # Ayni tarih birden fazla kez gelirse sonuncusu gecerlidir; aksi halde
@@ -214,13 +214,15 @@ def calculate_fund_metrics(
         # Gecersiz fiyatlari (NaN, sonsuz, sifir, negatif) ele: bunlar
         # -%100 alti getiri uretip yillandirilmis getiriyi NaN yapar.
         fiyat_numeric = pd.to_numeric(df_sorted["fiyat"], errors="coerce")
-        df_sorted = df_sorted[
-            np.isfinite(fiyat_numeric) & (fiyat_numeric > 0)
-        ].reset_index(drop=True)
+        gecerli = np.isfinite(fiyat_numeric) & (fiyat_numeric > 0)
+        df_sorted = df_sorted[gecerli].reset_index(drop=True)
         if len(df_sorted) < 3:
             continue
 
-        prices = df_sorted["fiyat"]
+        # Sayisal gorunen metin fiyatlar ("100.5") maskeyi gecer ama
+        # pct_change ve toplam getiri oraninda TypeError verir; donusturulmus
+        # float degerleri ileri tasi.
+        prices = fiyat_numeric[gecerli].reset_index(drop=True)
         tarihler = pd.to_datetime(df_sorted["tarih"])
         daily_returns = prices.pct_change().dropna()
         daily_returns_dates = daily_returns.copy()

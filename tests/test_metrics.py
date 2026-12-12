@@ -305,6 +305,31 @@ class TestCalculateFundMetrics:
         result = calculate_fund_metrics(fund_dict, sample_rf_series, sample_market_prices)
         assert result == {"SHORT": {}} or result == {}
 
+    def test_string_prices_are_coerced(self, sample_rf_series, sample_market_prices):
+        # Sayisal gorunen metin fiyatlar maskeyi gecer; pct_change ve toplam
+        # getiri oraninda TypeError vermemeli ve metrik dogru olmali.
+        dates = pd.date_range("2024-01-01", periods=5, freq="B")
+        string_prices = ["100.5", "101.2", "99.8", "102.4", "103.1"]
+        df_str = pd.DataFrame({"tarih": dates, "fiyat": string_prices})
+        df_normal = pd.DataFrame(
+            {"tarih": dates, "fiyat": [50.0, 50.5, 49.9, 51.2, 51.8]}
+        )
+        result = calculate_fund_metrics(
+            {"STR": df_str, "NORMAL": df_normal},
+            sample_rf_series,
+            sample_market_prices,
+        )
+        assert "STR" in result and "NORMAL" in result
+        assert result["STR"][METRIC_TOTAL_RETURN] == pytest.approx(
+            round((103.1 / 100.5 - 1) * 100, 2)
+        )
+
+    def test_none_dataframe_is_skipped(self, sample_fund_dict, sample_rf_series, sample_market_prices):
+        fund_dict = {"NONE": None, **sample_fund_dict}
+        result = calculate_fund_metrics(fund_dict, sample_rf_series, sample_market_prices)
+        assert "NONE" not in result
+        assert "TESTFON" in result
+
     def test_empty_benchmark_returns_none_for_market_metrics(
         self, sample_fund_dict, sample_rf_series
     ):
