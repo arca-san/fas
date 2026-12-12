@@ -414,12 +414,10 @@ def find_similar_funds(target_kod: str, fund_dict: dict, top_n: int = 5):
         return []
 
     from components.optimizer import compute_daily_returns
-    returns = {}
-    for kod, df in fund_dict.items():
-        df = df.sort_values("tarih")
-        ret = df["fiyat"].pct_change().dropna()
-        if len(ret) > 20:
-            returns[kod] = ret
+    # Getiri serileri tarih indexli olmalı: iki fonun farklı listelenme
+    # tarihleri/tatil takvimleri ancak böyle doğru hizalanır.
+    returns = {kod: ret for kod, ret in compute_daily_returns(fund_dict).items()
+               if len(ret) > 20}
 
     if target_kod not in returns:
         return []
@@ -433,6 +431,8 @@ def find_similar_funds(target_kod: str, fund_dict: dict, top_n: int = 5):
         if len(common) < 20:
             continue
         corr = target_ret.loc[common].corr(ret.loc[common])
+        if pd.isna(corr):
+            continue
         scores.append((kod, abs(corr)))
 
     scores.sort(key=lambda x: x[1], reverse=True)
