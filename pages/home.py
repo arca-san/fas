@@ -17,7 +17,7 @@ import pandas as pd
 from data.fetchers import _tefas_api
 from data.fetchers.tefas_fetcher import TefasFetcher
 from components.charts import create_price_chart, create_risk_return_scatter
-from components.metrics import calculate_fund_metrics, select_fund_benchmark, calculate_mix_metrics, get_fund_benchmarks
+from components.metrics import calculate_fund_metrics, select_fund_benchmark, calculate_mix_metrics, get_fund_benchmarks, benchmark_correlation
 from components.format import format_metric
 from config.logger import get_logger
 from config.benchmarks import benchmark_options as kyd_benchmark_options
@@ -679,13 +679,7 @@ def run_analysis(
         for fon_kodu, mix_series in fon_benchmark_series.items():
             if fon_kodu not in fund_dict:
                 continue
-            fund_df = fund_dict[fon_kodu].sort_values("tarih")
-            fund_returns = fund_df["fiyat"].pct_change().dropna()
-            mix_returns = mix_series.pct_change().dropna()
-            common_idx = fund_returns.index.intersection(mix_returns.index)
-            if len(common_idx) > 2:
-                corr = fund_returns.loc[common_idx].corr(mix_returns.loc[common_idx])
-                fon_benchmark_correlations[fon_kodu] = round(corr, 4) if not pd.isna(corr) else None
+            fon_benchmark_correlations[fon_kodu] = benchmark_correlation(fund_dict[fon_kodu], mix_series)
 
         metrik_html, tooltip_metrics = _build_metrics_table(
             fund_dict,

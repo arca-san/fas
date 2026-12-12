@@ -9,6 +9,8 @@ import numpy as np
 import pandas as pd
 import logging
 
+from typing import Optional
+
 from config.constants import (
     METRIC_VOLATILITY,
     METRIC_DOWNSIDE_VOL,
@@ -110,6 +112,47 @@ def _r_squared(fund_returns: pd.Series, market_returns: pd.Series) -> float:
     if pd.isna(corr):
         return 0.0
     return round(corr ** 2, 4)
+
+
+def benchmark_correlation(fund_df: pd.DataFrame, mix_series: pd.Series) -> Optional[float]:
+    """Fon fiyatlari ile karma kiyas serisi arasindaki Pearson korelasyonu.
+
+    Fon verisi genelde tarih sutunu tasiyan bir RangeIndex DataFrame'tir;
+    karma kiyas serisi ise tarih indekslidir. Iki seri de gunluk getiriye
+    cevrilmeden once ayni DatetimeIndex'e tasinir, aksi halde indeks kesisimi
+    her zaman bos kalir.
+
+    Karma kiyas serisi fiyat degil, yuzde getiri seviyesidir: 0.0'dan baslar ve
+    agirlikli benchmark yuzde getirilerinin toplamidir (pages/home.py). Bu yuzden
+    gunluk getirisi pct_change ile degil diff ile alinir; seviye 0.0 iken
+    pct_change +/-inf uretir ve dropna bunlari temizlemez.
+
+    Ortak tarih sayisi 3'ten azsa, korelasyon tanimsizsa ya da yeterli gecerli
+    gozlem yoksa None doner.
+    """
+    if fund_df is None or mix_series is None or fund_df.empty or mix_series.empty:
+        return None
+    if "tarih" not in fund_df.columns or "fiyat" not in fund_df.columns:
+        return None
+
+    fund_prices = pd.Series(
+        pd.to_numeric(fund_df["fiyat"], errors="coerce").values,
+        index=pd.to_datetime(fund_df["tarih"]),
+    ).sort_index()
+    mix_level = pd.Series(
+        pd.to_numeric(mix_series, errors="coerce").values,
+        index=pd.to_datetime(mix_series.index),
+    ).sort_index()
+
+    fund_returns = fund_prices.pct_change().replace([np.inf, -np.inf], np.nan).dropna()
+    mix_returns = mix_level.diff().replace([np.inf, -np.inf], np.nan).dropna()
+    common_idx = fund_returns.index.intersection(mix_returns.index)
+    if len(common_idx) < 3:
+        return None
+    corr = fund_returns.loc[common_idx].corr(mix_returns.loc[common_idx])
+    if pd.isna(corr):
+        return None
+    return round(float(corr), 4)
 
 
 def calculate_fund_metrics(

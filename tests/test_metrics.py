@@ -15,6 +15,7 @@ from components.metrics import (
     _value_at_risk,
     _conditional_var,
     _r_squared,
+    benchmark_correlation,
     get_fund_benchmarks,
 )
 from config.constants import (
@@ -160,6 +161,95 @@ class TestRSquared:
         x = pd.Series([0.01, 0.02], index=[1, 2])
         y = pd.Series([0.03, 0.04], index=[3, 4])
         assert _r_squared(x, y) == 0.0
+
+
+class TestBenchmarkCorrelation:
+    @staticmethod
+    def _dates(n):
+        return pd.date_range("2024-01-01", periods=n, freq="D")
+
+    @staticmethod
+    def _fund_frame(dates, prices, reset_index=False):
+        df = pd.DataFrame({"tarih": dates, "fiyat": prices})
+        return df.reset_index(drop=True) if reset_index else df
+
+    @staticmethod
+    def _fund_prices(rets):
+        return (1 + rets).cumprod() * 50
+
+    def test_fund_tracking_mix_has_high_correlation(self):
+        # Uretimdeki karma kiyas serisi fiyat degil, 0.0'dan baslayan yuzde
+        # getiri seviyesidir (pages/home.py: mix_cum = 0.0; mix_cum += bm * agirlik).
+        dates = self._dates(40)
+        rng = np.random.default_rng(0)
+        mix_rets = rng.normal(0.001, 0.01, len(dates)) * 100  # yuzde puan
+        mix_series = pd.Series(np.cumsum(mix_rets), index=dates)
+        fund_rets = mix_rets / 100 * 2 + rng.normal(0, 0.0005, len(dates))
+        corr = benchmark_correlation(self._fund_frame(dates, self._fund_prices(fund_rets)), mix_series)
+        assert corr is not None
+        assert corr > 0.99
+
+    def test_range_index_fund_frame_still_correlates(self):
+        # Fon verisi reset_index(drop=True) sonrasi RangeIndex tasir; karma
+        # kiyas serisi tarih indekslidir. Eski kod bu durumda hep None dondururdu.
+        dates = self._dates(30)
+        rng = np.random.default_rng(2)
+        mix_rets = rng.normal(0.001, 0.01, len(dates)) * 100
+        mix_series = pd.Series(np.cumsum(mix_rets), index=dates)
+        fund_rets = mix_rets / 100 + rng.normal(0, 0.0005, len(dates))
+        fund_df = self._fund_frame(dates, self._fund_prices(fund_rets), reset_index=True)
+        corr = benchmark_correlation(fund_df, mix_series)
+        assert corr is not None
+        assert corr > 0.9
+
+    def test_mix_level_starting_at_zero_still_correlates(self):
+        # Seviye 0.0 iken pct_change +/-inf uretir ve dropna inf'i temizlemez;
+        # gunluk getiri diff ile alinmali.
+        dates = self._dates(8)
+        mix_rets = np.array([0.0, 0.0, 1.0, -0.5, 0.8, 1.2, -0.3, 0.4])
+        mix_series = pd.Series(np.cumsum(mix_rets), index=dates)
+        fund_rets = mix_rets / 100
+        corr = benchmark_correlation(self._fund_frame(dates, self._fund_prices(fund_rets)), mix_series)
+        assert corr is not None
+        assert corr > 0.99
+
+    def test_non_finite_mix_values_are_ignored(self):
+        dates = self._dates(20)
+        rng = np.random.default_rng(3)
+        mix_rets = rng.normal(0.001, 0.01, len(dates)) * 100
+        mix_series = pd.Series(np.cumsum(mix_rets), index=dates)
+        mix_series.iloc[5] = np.inf
+        fund_rets = mix_rets / 100 + rng.normal(0, 0.0005, len(dates))
+        corr = benchmark_correlation(self._fund_frame(dates, self._fund_prices(fund_rets)), mix_series)
+        assert corr is not None
+        assert corr > 0.9
+
+    def test_mix_starting_later_still_correlates(self):
+        dates = self._dates(40)
+        rng = np.random.default_rng(1)
+        mix_rets = rng.normal(0.001, 0.01, len(dates)) * 100
+        mix_series = pd.Series(np.cumsum(mix_rets), index=dates)
+        mix_series.iloc[:10] = np.nan
+        fund_rets = mix_rets / 100 * 1.5 + rng.normal(0, 0.0005, len(dates))
+        corr = benchmark_correlation(self._fund_frame(dates, self._fund_prices(fund_rets)), mix_series)
+        assert corr is not None
+        assert corr > 0.9
+
+    def test_too_few_overlapping_dates_returns_none(self):
+        dates = self._dates(3)
+        mix_series = pd.Series([0.0, 1.0, 2.0], index=dates)
+        fund_df = pd.DataFrame({"tarih": dates, "fiyat": [50.0, 51.0, 52.0]})
+        assert benchmark_correlation(fund_df, mix_series) is None
+
+    def test_missing_columns_returns_none(self):
+        dates = self._dates(10)
+        mix_series = pd.Series(np.cumsum(np.ones(10)), index=dates)
+        fund_df = pd.DataFrame({"tarih": dates})
+        assert benchmark_correlation(fund_df, mix_series) is None
+
+    def test_empty_inputs_return_none(self):
+        assert benchmark_correlation(pd.DataFrame(), pd.Series(dtype=float)) is None
+        assert benchmark_correlation(None, None) is None
 
 
 class TestCalculateFundMetrics:
