@@ -10,6 +10,8 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import minimize, Bounds, LinearConstraint
 
+from data.fetchers.base import dedupe_dates
+
 
 TRADING_DAYS = 252
 
@@ -17,14 +19,32 @@ TRADING_DAYS = 252
 # ── Kovaryans & Getiri ────────────────────────────────────────────────
 
 def compute_daily_returns(fund_dict: dict) -> dict:
-    """Her fon için günlük (decimal) getiri serisi döndürür. Index = tarih."""
+    """Her fon için günlük (decimal) getiri serisi döndürür. Index = tarih.
+
+    Getiriler tarih index'li seri üzerinden hesaplanır. Eski sürüm
+    ``tarihler[-len(ret):]`` ile pozisyonel etiketleme yapıyordu; içeride
+    atılan tek bir satır (NaN/sıfır fiyat) sonraki tüm getirileri yanlış
+    tarihlere bağlıyordu. Tarih tekrarları da tekilleştirilir, aksi halde
+    downstream reindex/intersection işlemleri hatalı hizalanır.
+    """
     returns = {}
     for kod, df in fund_dict.items():
-        df = df.sort_values("tarih")
-        tarihler = pd.to_datetime(df["tarih"])
-        ret = df["fiyat"].pct_change().dropna()
+        if df is None or df.empty or "tarih" not in df.columns or "fiyat" not in df.columns:
+            continue
+
+        prices = df[["tarih", "fiyat"]].copy()
+        prices["tarih"] = pd.to_datetime(prices["tarih"])
+        prices["fiyat"] = pd.to_numeric(prices["fiyat"], errors="coerce")
+        # Kararlı sıralama: aynı tarihli satırlarda kaynak sırası korunur,
+        # böylece dedupe_dates'in "son satır geçerlidir" kuralı anlamlı kalır.
+        prices = prices.sort_values("tarih", kind="stable")
+        prices = dedupe_dates(prices, col="tarih")
+        prices = prices.loc[prices["fiyat"] > 0]
+
+        ret = prices.set_index("tarih")["fiyat"].pct_change().dropna()
+        # Eski sözleşme: isimsiz tarih index'i (set_index "tarih" adını bırakır).
+        ret.index.name = None
         if len(ret) >= 2:
-            ret.index = tarihler[-len(ret):]
             returns[kod] = ret
     return returns
 
