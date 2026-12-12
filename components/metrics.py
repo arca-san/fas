@@ -103,15 +103,24 @@ def _conditional_var(daily_returns: pd.Series) -> float:
     return abs(tail.mean()) * 100
 
 
-def _r_squared(fund_returns: pd.Series, market_returns: pd.Series) -> float:
-    """R² = korelasyon(fon, benchmark)²"""
+def _r_squared(fund_returns: pd.Series, market_returns: pd.Series) -> Optional[float]:
+    """R² = korelasyon(fon, benchmark)²
+
+    Yeterli ortak gozlem yoksa ya da korelasyon tanimsizsa None doner:
+    olculemeyen bir degeri 0.0 gibi gostermek yanlis yonlendirir.
+    """
     common = fund_returns.index.intersection(market_returns.index)
     if len(common) < 3:
-        return 0.0
+        return None
     corr = fund_returns.loc[common].corr(market_returns.loc[common])
     if pd.isna(corr):
-        return 0.0
+        return None
     return round(corr ** 2, 4)
+
+
+def _round_opt(value: Optional[float], digits: int) -> Optional[float]:
+    """None (olculemez) degeri koruyarak yuvarla."""
+    return None if value is None else round(value, digits)
 
 
 def benchmark_correlation(fund_df: pd.DataFrame, mix_series: pd.Series) -> Optional[float]:
@@ -184,8 +193,9 @@ def calculate_fund_metrics(
     # Market getirileri
     market_returns = market_prices.pct_change().dropna()
 
-    # Risksiz getiri yillik
-    rf_daily = rf_daily_returns.mean() if not rf_daily_returns.empty else 0.0
+    # Risksiz getiri yillik; seri yoksa risksiz bazli oranlar olculemez.
+    rf_available = not rf_daily_returns.empty
+    rf_daily = rf_daily_returns.mean() if rf_available else 0.0
     rf_annual = rf_daily * TRADING_DAYS
 
     for kod, df in fund_dict.items():
@@ -226,10 +236,12 @@ def calculate_fund_metrics(
         # Common tarihler
         common_dates = daily_returns_dates.index.intersection(market_aligned.index)
         if len(common_dates) < 2:
-            beta_val = 0.0
-            treynor = 0.0
-            jensen = 0.0
-            info_ratio = 0.0
+            # Benchmark ile yeterli ortak gozlem yok: beta, treynor, alfa ve
+            # enformasyon orani olculemez (0.0 olcum gibi gorunurdu).
+            beta_val = None
+            treynor = None
+            jensen = None
+            info_ratio = None
         else:
             fund_common = daily_returns_dates.loc[common_dates]
             market_common = market_aligned.loc[common_dates]
@@ -237,17 +249,20 @@ def calculate_fund_metrics(
             # Beta: Cov(fund, market) / Var(market)
             cov_fm = fund_common.cov(market_common)
             var_m = market_common.var()
-            beta_val = cov_fm / var_m if var_m > 0 else 0.0
+            beta_val = cov_fm / var_m if var_m > 0 else None
             
             # Treynor: (Rp - Rf) / Beta
-            if beta_val != 0:
+            if rf_available and beta_val is not None and beta_val != 0:
                 treynor = (ann_ret - rf_annual) / beta_val
             else:
-                treynor = 0.0
+                treynor = None
             
             # Jensen Alpha: Rp - [Rf + Beta * (Rm - Rf)]
             market_ann_ret = _annual_return(market_common)
-            jensen = ann_ret - (rf_annual + beta_val * (market_ann_ret - rf_annual))
+            if rf_available and beta_val is not None:
+                jensen = ann_ret - (rf_annual + beta_val * (market_ann_ret - rf_annual))
+            else:
+                jensen = None
             
             # Information Ratio: (Rp - Rm) / Tracking Error
             excess = fund_common - market_common
@@ -255,21 +270,23 @@ def calculate_fund_metrics(
             if te > 0:
                 info_ratio = (excess.mean() * TRADING_DAYS) / te
             else:
-                info_ratio = 0.0
+                info_ratio = None
 
-        # Sharpe
-        sharpe = (ann_ret - rf_annual) / vol if vol > 0 else 0.0
+        # Sharpe: risksiz seri yoksa ya da volatilite sifirsa oran olculemez
+        sharpe = (ann_ret - rf_annual) / vol if rf_available and vol > 0 else None
 
-        # Sortino
-        sortino = (ann_ret - rf_annual) / downside if downside > 0 else 0.0
+        # Sortino: risksiz seri yoksa ya da asagi yonlu volatilite sifirsa olculemez
+        sortino = (ann_ret - rf_annual) / downside if rf_available and downside > 0 else None
 
         # Toplam getiri
         total_return = (prices.iloc[-1] / prices.iloc[0] - 1) * 100
         ann_return_pct = ann_ret * 100
 
         logger.info(
-            "%s: ret=%.2f%%, vol=%.2f%%, rf_ann=%.4f, sharpe=%.3f, beta=%.3f",
-            kod, ann_return_pct, vol * 100, rf_annual, sharpe, beta_val,
+            "%s: ret=%.2f%%, vol=%.2f%%, rf_ann=%.4f, sharpe=%s, beta=%s",
+            kod, ann_return_pct, vol * 100, rf_annual,
+            "N/A" if sharpe is None else f"{sharpe:.3f}",
+            "N/A" if beta_val is None else f"{beta_val:.3f}",
         )
 
         max_dd = _max_drawdown(daily_returns_dates)
@@ -285,13 +302,13 @@ def calculate_fund_metrics(
             METRIC_MAX_DRAWDOWN: round(max_dd, 2),
             METRIC_VAR: round(var_95, 2),
             METRIC_CVAR: round(cvar_95, 2),
-            METRIC_SHARPE: round(sharpe, 3),
-            METRIC_SORTINO: round(sortino, 3),
-            METRIC_BETA: round(beta_val, 3),
-            METRIC_TREYNOR: round(treynor, 3),
-            METRIC_ALPHA: round(jensen, 3),
+            METRIC_SHARPE: _round_opt(sharpe, 3),
+            METRIC_SORTINO: _round_opt(sortino, 3),
+            METRIC_BETA: _round_opt(beta_val, 3),
+            METRIC_TREYNOR: _round_opt(treynor, 3),
+            METRIC_ALPHA: _round_opt(jensen, 3),
             METRIC_R_SQUARED: r2_val,
-            METRIC_INFORMATION_RATIO: round(info_ratio, 3),
+            METRIC_INFORMATION_RATIO: _round_opt(info_ratio, 3),
         }
 
     return results
@@ -380,8 +397,9 @@ def calculate_mix_metrics(
     if len(mix_daily) < 2:
         return {}
 
-    # Risksiz getiri
-    rf_daily = rf_daily_returns.mean() if not rf_daily_returns.empty else 0.0
+    # Risksiz getiri; seri yoksa risksiz bazli oranlar olculemez.
+    rf_available = not rf_daily_returns.empty
+    rf_daily = rf_daily_returns.mean() if rf_available else 0.0
     rf_annual = rf_daily * TRADING_DAYS
 
     # Yillandirilmis getiri ve volatilite
@@ -395,40 +413,44 @@ def calculate_mix_metrics(
     common_dates = mix_daily.index.intersection(market_aligned.index)
     
     if len(common_dates) < 2:
-        beta_val = 0.0
-        treynor = 0.0
-        jensen = 0.0
-        info_ratio = 0.0
+        # Benchmark ile yeterli ortak gozlem yok: olculemeyen metrikler None.
+        beta_val = None
+        treynor = None
+        jensen = None
+        info_ratio = None
     else:
         mix_common = mix_daily.loc[common_dates]
         market_common = market_aligned.loc[common_dates]
         
         cov_fm = mix_common.cov(market_common)
         var_m = market_common.var()
-        beta_val = cov_fm / var_m if var_m > 0 else 0.0
+        beta_val = cov_fm / var_m if var_m > 0 else None
         
-        if beta_val != 0:
+        if rf_available and beta_val is not None and beta_val != 0:
             treynor = (ann_ret - rf_annual) / beta_val
         else:
-            treynor = 0.0
+            treynor = None
         
         market_ann_ret = _annual_return(market_common)
-        jensen = ann_ret - (rf_annual + beta_val * (market_ann_ret - rf_annual))
+        if rf_available and beta_val is not None:
+            jensen = ann_ret - (rf_annual + beta_val * (market_ann_ret - rf_annual))
+        else:
+            jensen = None
         
         excess = mix_common - market_common
         te = excess.std(ddof=1) * np.sqrt(TRADING_DAYS)
         if te > 0:
             info_ratio = (excess.mean() * TRADING_DAYS) / te
         else:
-            info_ratio = 0.0
+            info_ratio = None
 
     max_dd = _max_drawdown(mix_daily)
     var_95 = _value_at_risk(mix_daily)
     cvar_95 = _conditional_var(mix_daily)
     r2_val = _r_squared(mix_daily, market_returns)
 
-    sharpe = (ann_ret - rf_annual) / vol if vol > 0 else 0.0
-    sortino = (ann_ret - rf_annual) / downside if downside > 0 else 0.0
+    sharpe = (ann_ret - rf_annual) / vol if rf_available and vol > 0 else None
+    sortino = (ann_ret - rf_annual) / downside if rf_available and downside > 0 else None
     
     ann_return_pct = ann_ret * 100
 
@@ -440,13 +462,13 @@ def calculate_mix_metrics(
         METRIC_MAX_DRAWDOWN: round(max_dd, 2),
         METRIC_VAR: round(var_95, 2),
         METRIC_CVAR: round(cvar_95, 2),
-        METRIC_SHARPE: round(sharpe, 3),
-        METRIC_SORTINO: round(sortino, 3),
-        METRIC_BETA: round(beta_val, 3),
-        METRIC_TREYNOR: round(treynor, 3),
-        METRIC_ALPHA: round(jensen, 3),
+        METRIC_SHARPE: _round_opt(sharpe, 3),
+        METRIC_SORTINO: _round_opt(sortino, 3),
+        METRIC_BETA: _round_opt(beta_val, 3),
+        METRIC_TREYNOR: _round_opt(treynor, 3),
+        METRIC_ALPHA: _round_opt(jensen, 3),
         METRIC_R_SQUARED: r2_val,
-        METRIC_INFORMATION_RATIO: round(info_ratio, 3),
+        METRIC_INFORMATION_RATIO: _round_opt(info_ratio, 3),
     }
 
 

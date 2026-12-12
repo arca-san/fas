@@ -28,6 +28,13 @@ from config.constants import (
 )
 from tlref_scraper import TLREFScraper, TLREFConverter
 
+
+def _sort_value(metrics: dict, kod: str, metric: str, fallback: float) -> float:
+    """Siralama icin metrik degeri; olculemeyen (None) deger fallback'e duser."""
+    value = metrics.get(kod, {}).get(metric)
+    return fallback if value is None else value
+
+
 logger = get_logger(__name__)
 dash.register_page(__name__, path="/fon-bulucu", title="Fon Bulucu · FAS", description="Kategori ve vade seçin; en yüksek getirili fonları yönetici metrikleriyle karşılaştırın.", image="og-image.png")
 
@@ -375,11 +382,11 @@ def fonlari_bul(n_clicks, kategori_kod, vade, sort_key, theme):
         # Sıralama
         SORT_MAP = {
             "getiri": (lambda x: x[2], True),
-            "sharpe": (lambda x: metrics.get(x[0], {}).get(METRIC_SHARPE, -9999), True),
-            "alpha":  (lambda x: metrics.get(x[0], {}).get(METRIC_ALPHA, -9999), True),
-            "sortino":(lambda x: metrics.get(x[0], {}).get(METRIC_SORTINO, -9999), True),
-            "vol":    (lambda x: metrics.get(x[0], {}).get(METRIC_VOLATILITY, 9999), False),
-            "dd":     (lambda x: metrics.get(x[0], {}).get(METRIC_MAX_DRAWDOWN, 9999), False),
+            "sharpe": (lambda x: _sort_value(metrics, x[0], METRIC_SHARPE, -9999), True),
+            "alpha":  (lambda x: _sort_value(metrics, x[0], METRIC_ALPHA, -9999), True),
+            "sortino":(lambda x: _sort_value(metrics, x[0], METRIC_SORTINO, -9999), True),
+            "vol":    (lambda x: _sort_value(metrics, x[0], METRIC_VOLATILITY, 9999), False),
+            "dd":     (lambda x: _sort_value(metrics, x[0], METRIC_MAX_DRAWDOWN, 9999), False),
         }
         if sort_key in SORT_MAP:
             key_fn, reverse = SORT_MAP[sort_key]
@@ -391,7 +398,7 @@ def fonlari_bul(n_clicks, kategori_kod, vade, sort_key, theme):
         # 5. Cache verisini hazirla (JSON uyumlu)
         cached = {
             "top_fonlar": [[k, u, g] for k, u, g in top_fonlar],
-            "metrics": {k: {mk: float(v) if not isinstance(v, str) else v for mk, v in m.items()} for k, m in metrics.items()},
+            "metrics": {k: {mk: (float(v) if not isinstance(v, str) and v is not None else v) for mk, v in m.items()} for k, m in metrics.items()},
             "fon_unvan_map": fon_unvan_map,
             "fon_kodlari": fon_kodlari,
             "period_field": period_field,

@@ -31,6 +31,7 @@ from config.constants import (
     METRIC_ALPHA,
     METRIC_INFORMATION_RATIO,
     METRIC_TREYNOR,
+    METRIC_R_SQUARED,
 )
 
 
@@ -150,17 +151,18 @@ class TestRSquared:
         x = pd.Series(np.random.normal(0, 0.01, 100))
         y = pd.Series(np.random.normal(0, 0.01, 100))
         result = _r_squared(x, y)
+        assert result is not None
         assert 0 <= result <= 0.3
 
     def test_insufficient_data(self):
         x = pd.Series([0.01, 0.02])
         y = pd.Series([0.03, 0.04])
-        assert _r_squared(x, y) == 0.0
+        assert _r_squared(x, y) is None
 
     def test_empty_intersection(self):
         x = pd.Series([0.01, 0.02], index=[1, 2])
         y = pd.Series([0.03, 0.04], index=[3, 4])
-        assert _r_squared(x, y) == 0.0
+        assert _r_squared(x, y) is None
 
 
 class TestBenchmarkCorrelation:
@@ -303,6 +305,68 @@ class TestCalculateFundMetrics:
         result = calculate_fund_metrics(fund_dict, sample_rf_series, sample_market_prices)
         assert result == {"SHORT": {}} or result == {}
 
+    def test_empty_benchmark_returns_none_for_market_metrics(
+        self, sample_fund_dict, sample_rf_series
+    ):
+        result = calculate_fund_metrics(
+            sample_fund_dict, sample_rf_series, pd.Series(dtype=float)
+        )
+        m = result["TESTFON"]
+        for metric in (
+            METRIC_BETA,
+            METRIC_TREYNOR,
+            METRIC_ALPHA,
+            METRIC_INFORMATION_RATIO,
+            METRIC_R_SQUARED,
+        ):
+            assert m[metric] is None, f"{metric} should be unmeasurable, got {m[metric]}"
+        # Benchmarksiz metrikler hala sayisal olmali
+        assert isinstance(m[METRIC_SHARPE], float)
+        assert isinstance(m[METRIC_VOLATILITY], float)
+
+    def test_single_overlap_date_returns_none_for_market_metrics(
+        self, sample_fund_dict, sample_rf_series
+    ):
+        # Fonun yalnizca tek bir gunuyle ortusen benchmark
+        first_date = pd.to_datetime(sample_fund_dict["TESTFON"]["tarih"]).iloc[0]
+        market = pd.Series([1000.0], index=[first_date])
+        result = calculate_fund_metrics(sample_fund_dict, sample_rf_series, market)
+        m = result["TESTFON"]
+        for metric in (
+            METRIC_BETA,
+            METRIC_TREYNOR,
+            METRIC_ALPHA,
+            METRIC_INFORMATION_RATIO,
+            METRIC_R_SQUARED,
+        ):
+            assert m[metric] is None, f"{metric} should be unmeasurable, got {m[metric]}"
+
+    def test_empty_rf_returns_none_for_rf_based_ratios(
+        self, sample_fund_dict, sample_market_prices
+    ):
+        result = calculate_fund_metrics(
+            sample_fund_dict, pd.Series(dtype=float), sample_market_prices
+        )
+        m = result["TESTFON"]
+        # Risksiz getiri gerektiren oranlar olculemez
+        assert m[METRIC_SHARPE] is None
+        assert m[METRIC_SORTINO] is None
+        assert m[METRIC_TREYNOR] is None
+        assert m[METRIC_ALPHA] is None
+        # Risksiz getiri gerektirmeyen metrikler etkilenmemeli
+        assert isinstance(m[METRIC_BETA], float)
+        assert isinstance(m[METRIC_VOLATILITY], float)
+        assert isinstance(m[METRIC_INFORMATION_RATIO], float)
+
+    def test_zero_vol_returns_none_for_sharpe(self):
+        dates = pd.date_range("2024-01-01", periods=50, freq="B")
+        fund_dict = {"FLAT": pd.DataFrame({"tarih": dates, "fiyat": [100] * 50})}
+        rf = pd.Series([0.0005] * 50, index=dates)
+        market = pd.Series(np.linspace(1000, 1100, 50), index=dates)
+        m = calculate_fund_metrics(fund_dict, rf, market)["FLAT"]
+        assert m[METRIC_SHARPE] is None
+        assert m[METRIC_SORTINO] is None
+
 
 class TestCalculateMixMetrics:
     def test_none_series(self, sample_rf_series, sample_market_prices):
@@ -323,6 +387,33 @@ class TestCalculateMixMetrics:
         series = pd.Series([0, 1])
         result = calculate_mix_metrics(series, sample_rf_series, sample_market_prices)
         assert result == {}
+
+    def test_empty_benchmark_returns_none_for_market_metrics(self, sample_rf_series):
+        dates = pd.date_range("2024-01-01", periods=100, freq="B")
+        series = pd.Series(np.linspace(0, 10, 100), index=dates)
+        result = calculate_mix_metrics(
+            series, sample_rf_series, pd.Series(dtype=float), "Test Mix"
+        )
+        for metric in (
+            METRIC_BETA,
+            METRIC_TREYNOR,
+            METRIC_ALPHA,
+            METRIC_INFORMATION_RATIO,
+            METRIC_R_SQUARED,
+        ):
+            assert result[metric] is None, f"{metric} should be unmeasurable, got {result[metric]}"
+
+    def test_empty_rf_returns_none_for_rf_based_ratios(self, sample_market_prices):
+        dates = pd.date_range("2024-01-01", periods=100, freq="B")
+        series = pd.Series(np.linspace(0, 10, 100), index=dates)
+        result = calculate_mix_metrics(
+            series, pd.Series(dtype=float), sample_market_prices, "Test Mix"
+        )
+        assert result[METRIC_SHARPE] is None
+        assert result[METRIC_SORTINO] is None
+        assert result[METRIC_TREYNOR] is None
+        assert result[METRIC_ALPHA] is None
+        assert isinstance(result[METRIC_BETA], float)
 
 
 class TestGetFundBenchmarks:
@@ -384,7 +475,10 @@ class TestEdgeCases:
             METRIC_CVAR,
         ):
             assert metric in m
-            assert math.isfinite(m[metric]), f"{metric} NaN/inf: {m[metric]}"
+            # Sabit fiyat serisinde volatilite sifirdir: Sharpe/Sortino None
+            # (olculemez) olabilir; NaN/inf sizmasi yasak.
+            value = m[metric]
+            assert value is None or math.isfinite(value), f"{metric} NaN/inf: {value}"
 
     def test_interior_negative_price_dropped(self, sample_rf_series, sample_market_prices):
         dates = pd.date_range("2024-01-01", periods=50, freq="B")
@@ -430,4 +524,5 @@ class TestEdgeCases:
 
         assert "ONE_NEG" in result
         for metric, value in result["ONE_NEG"].items():
-            assert math.isfinite(value), f"{metric} NaN/inf: {value}"
+            # Tek negatif getiride Sortino olculemez (None) olabilir; NaN/inf yasak.
+            assert value is None or math.isfinite(value), f"{metric} NaN/inf: {value}"

@@ -175,8 +175,10 @@ def create_price_chart(
         color = palette[i % len(palette)]
 
         m = metrics.get(kod, {}) if metrics else {}
-        sharpe_str = f"{m.get(METRIC_SHARPE, 0):.3f}" if m else "N/A"
-        vol_str = f"{m.get(METRIC_VOLATILITY, 0):.2f}" if m else "N/A"
+        sharpe = m.get(METRIC_SHARPE)
+        sharpe_str = f"{sharpe:.3f}" if sharpe is not None else "N/A"
+        vol = m.get(METRIC_VOLATILITY)
+        vol_str = f"{vol:.2f}%" if vol is not None else "N/A"
         corr_val = correlations.get(kod) if correlations else None
         corr_str = f"{corr_val:.4f}" if corr_val is not None else "N/A"
 
@@ -191,7 +193,7 @@ def create_price_chart(
                 hovertemplate=(
                     f"%{{fullData.name}}<br>"
                     f"Sharpe: {sharpe_str}<br>"
-                    f"Volatilite: {vol_str}%<br>"
+                    f"Volatilite: {vol_str}<br>"
                     f"BM Korelasyon: {corr_str}<extra></extra>"
                 ),
             )

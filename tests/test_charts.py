@@ -60,6 +60,21 @@ def test_zero_based_benchmark_keeps_values():
     )
 
 
+def test_hover_shows_na_for_unmeasurable_metrics():
+    """Olculemeyen metrikler hover'da 'N/A' olmali, 0,000 gibi gorunmemeli."""
+    from config.constants import METRIC_SHARPE, METRIC_VOLATILITY
+
+    dates = pd.date_range("2025-01-01", periods=30, freq="B")
+    fund = pd.DataFrame({"tarih": dates, "fiyat": np.linspace(100, 110, 30)})
+    metrics = {"AAL": {METRIC_SHARPE: None, METRIC_VOLATILITY: 12.5}}
+
+    fig = create_price_chart({"AAL": fund}, {}, metrics=metrics)
+
+    fund_trace = [t for t in fig.data if t.name == "AAL"][0]
+    assert "Sharpe: N/A" in fund_trace.hovertemplate
+    assert "Volatilite: 12.50%" in fund_trace.hovertemplate
+
+
 def test_mix_benchmark_rebased_to_common_window_start():
     """Karma kiyas serisi de ortak pencerenin basinda 0'a cekilmeli."""
     fund_dates = pd.date_range("2025-01-10", periods=10, freq="B")
