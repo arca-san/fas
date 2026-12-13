@@ -235,7 +235,9 @@ def simulate_rebalancing(fund_dict, weights, rebalance_freq="monthly",
     if len(common_idx) < 2:
         return pd.DataFrame()
 
-    weights = np.array([weights.get(k, 0) for k in kodlar])
+    weights = np.array([weights.get(k, 0) for k in kodlar], dtype=float)
+    if weights.sum() <= 0:
+        return pd.DataFrame()
     weights = weights / weights.sum()
 
     target_w = dict(zip(kodlar, weights))
@@ -261,8 +263,11 @@ def simulate_rebalancing(fund_dict, weights, rebalance_freq="monthly",
             ret = (curr_p / prev_p) - 1 if prev_p > 0 else 0
             asset_vals.append(current_w[j] * (1 + ret))
 
-        port_val = sum(asset_vals)
-        current_w = np.array(asset_vals) / port_val if port_val > 0 else current_w
+        # Günün brüt büyüme çarpanı önceki değere uygulanır: değer bileşik büyür.
+        gross = sum(asset_vals)
+        if gross > 0:
+            port_val *= gross
+            current_w = np.array(asset_vals) / gross
 
         # Rebalans kontrolü
         drift = max(abs(current_w[j] - target_w[k]) for j, k in enumerate(kodlar))
@@ -270,7 +275,7 @@ def simulate_rebalancing(fund_dict, weights, rebalance_freq="monthly",
         if should_rebalance(dt, last_rebal, rebalance_freq, drift, threshold):
             turnover = sum(abs(current_w[j] - target_w[k]) for j, k in enumerate(kodlar))
             cost = turnover * cost_bps / 10000.0
-            port_val -= cost
+            port_val *= (1.0 - cost)
             current_w = weights.copy()
             last_rebal = dt
 

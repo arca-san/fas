@@ -12,7 +12,11 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from components.optimizer import compute_daily_returns, goal_based_projection
+from components.optimizer import (
+    compute_daily_returns,
+    goal_based_projection,
+    simulate_rebalancing,
+)
 
 DATES = pd.to_datetime([
     "2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05", "2024-01-08",
@@ -167,3 +171,79 @@ def test_goal_based_projection_preserves_projection_outputs():
     assert with_target["nominal_son"] == without_target["nominal_son"]
     assert with_target["reel_son"] == without_target["reel_son"]
     assert with_target["projeksiyon"] == without_target["projeksiyon"]
+
+# ── simulate_rebalancing bileşik değer regresyon testleri ───────────────
+
+def _two_fund_prices():
+    """Ortak tarihli iki fon: A hızla artar, B düşer."""
+    dates = pd.to_datetime(["2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05"])
+    a = _fund_df(dates, [100.0, 110.0, 121.0, 133.1])
+    b = _fund_df(dates, [100.0, 95.0, 90.25, 85.7375])
+    return {"A": a, "B": b}, dates
+
+def test_simulate_rebalancing_compounds_value():
+    """Son değer, günlük ağırlıklı brüt getirilerin bileşik çarpımına eşit olmalı."""
+    funds, dates = _two_fund_prices()
+    weights = {"A": 0.6, "B": 0.4}
+    # Aynı yıl içinde 'yearly' frekans ve threshold=0 → hiç rebalans yok.
+    result = simulate_rebalancing(funds, weights, rebalance_freq="yearly", threshold=0.0)
+
+    expected = 1.0
+    w = np.array([0.6, 0.4])
+    for i in range(1, len(dates)):
+        pa, pb = funds["A"]["fiyat"], funds["B"]["fiyat"]
+        ra = pa.iloc[i] / pa.iloc[i - 1] - 1
+        rb = pb.iloc[i] / pb.iloc[i - 1] - 1
+        gross = w[0] * (1 + ra) + w[1] * (1 + rb)
+        expected *= gross
+        w = w * np.array([1 + ra, 1 + rb]) / gross
+
+    assert result["portfoy_deger"].iloc[-1] == pytest.approx(expected, rel=1e-12)
+
+def test_simulate_rebalancing_cost_reduces_final_value():
+    """Her gün rebalans: maliyet toplamı > 0 ve nihai değer maliyetsizden düşük."""
+    funds, _ = _two_fund_prices()
+    weights = {"A": 0.6, "B": 0.4}
+    with_cost = simulate_rebalancing(funds, weights, rebalance_freq="daily",
+                                     threshold=0.0, cost_bps=50.0)
+    no_cost = simulate_rebalancing(funds, weights, rebalance_freq="daily",
+                                   threshold=0.0, cost_bps=0.0)
+
+    assert with_cost["islem_maliyeti"].sum() > 0
+    # Maliyet her gün bileşik değerden düşülür: nihai değer, maliyetsiz değerin
+    # (1 - maliyet) çarpımına tam eşit olmalı; tek günlük bir çarpandan farklı olarak.
+    expected = no_cost["portfoy_deger"].iloc[-1] * np.prod(1 - with_cost["islem_maliyeti"].to_numpy())
+    assert with_cost["portfoy_deger"].iloc[-1] == pytest.approx(expected, rel=1e-12)
+    assert with_cost["portfoy_deger"].iloc[-1] < no_cost["portfoy_deger"].iloc[-1]
+
+def test_simulate_rebalancing_zero_weights_returns_empty():
+    """Tüm ağırlıklar sıfır: sıfıra bölme yerine boş DataFrame dönmeli."""
+    funds, _ = _two_fund_prices()
+    result = simulate_rebalancing(funds, {"A": 0.0, "B": 0.0})
+
+    assert result.empty
+    assert not result.isna().any().any()
+
+def test_simulate_rebalancing_monotonic_prices_monotonic_value():
+    """Sürekli artan fiyatlar: portföy değeri kesin artmalı."""
+    dates = pd.to_datetime(["2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05"])
+    funds = {
+        "A": _fund_df(dates, [100.0, 101.0, 103.0, 106.0]),
+        "B": _fund_df(dates, [100.0, 102.0, 105.0, 109.0]),
+    }
+    result = simulate_rebalancing(funds, {"A": 0.5, "B": 0.5},
+                                  rebalance_freq="monthly", threshold=0.0)
+
+    values = result["portfoy_deger"].to_numpy()
+    assert np.all(np.diff(values) > 0)
+
+    # Aynı ay içinde rebalans yok: değer, günlük ağırlıklı brüt getirilerin bileşikidir.
+    expected = 1.0
+    w = np.array([0.5, 0.5])
+    pa, pb = funds["A"]["fiyat"], funds["B"]["fiyat"]
+    for i in range(1, len(dates)):
+        ra, rb = pa.iloc[i] / pa.iloc[i - 1] - 1, pb.iloc[i] / pb.iloc[i - 1] - 1
+        gross = w[0] * (1 + ra) + w[1] * (1 + rb)
+        expected *= gross
+        w = w * np.array([1 + ra, 1 + rb]) / gross
+    assert values[-1] == pytest.approx(expected, rel=1e-12)
