@@ -17,7 +17,6 @@ layout = dbc.Container([
     dbc.Alert([
         "⚠ Burada yer alan bilgiler güncel olmayabilir ve 6362 sayılı Sermaye Piyasası Kanunu gereğince yatırım tavsiyesi olarak değerlendirilemez.",
     ], color="warning", dismissable=False, className="py-2 mb-3", style={"fontSize": "0.9em"}),
-    dcc.Location(id="url", refresh=False),
     html.H3("TEFAS Duyuruları", className="mb-3"),
     dbc.Row([
         dbc.Col([
@@ -30,10 +29,11 @@ layout = dbc.Container([
 @callback(
     Output("duyuru-listesi", "children"),
     Input("url", "pathname"),
-    prevent_initial_call=True,
 )
 def load_duyurular(pathname):
-    if pathname != "/duyurular":
+    # Sayfa dogrudan acildiginda pathname degismedigi icin ilk cagriya izin verilir;
+    # böylece ilk yüklemede liste boş kalmaz. Diger sayfalarda bos doner.
+    if pathname not in (None, "/duyurular"):
         return ""
     try:
         duyurular = _tefas_api.duyurular()
