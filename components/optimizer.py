@@ -458,12 +458,20 @@ def monte_carlo_simulation(returns, cov, weights, initial=100000.0,
 
 
 def monte_carlo_stats(terminal_values, confidence=0.95, initial=100000.0):
-    """Monte Carlo terminal değer istatistikleri."""
+    """Monte Carlo terminal değer istatistikleri.
+
+    VaR/CVaR pozitif kayıp tutarını ifade eder (başlangıç sermayesine göre);
+    kayıp olmayan bir dağılımda 0.0 döner. ``abs()`` kullanmak, tüm
+    terminal değerler başlangıcın üzerindeyken bile tam sermaye kaybı
+    gösterirdi.
+    """
     mean_val = np.mean(terminal_values)
     median_val = np.median(terminal_values)
     std_val = np.std(terminal_values)
     var_ci = np.percentile(terminal_values, (1 - confidence) * 100)
     cvar_ci = terminal_values[terminal_values <= var_ci].mean()
+    var_loss = max(0.0, initial - var_ci)
+    cvar_loss = max(0.0, initial - cvar_ci) if np.isfinite(cvar_ci) else 0.0
     prob_positive = np.mean(terminal_values > initial)
     prob_double = np.mean(terminal_values >= 2 * initial)
 
@@ -471,8 +479,8 @@ def monte_carlo_stats(terminal_values, confidence=0.95, initial=100000.0):
         "ortalama": round(mean_val, 2),
         "medyan": round(median_val, 2),
         "std": round(std_val, 2),
-        f"VaR ({int(confidence*100)}%)": round(abs(var_ci - initial), 2),
-        f"CVaR ({int(confidence*100)}%)": round(abs(cvar_ci - initial), 2),
+        f"VaR ({int(confidence*100)}%)": round(var_loss, 2),
+        f"CVaR ({int(confidence*100)}%)": round(cvar_loss, 2),
         "Pozitif Getiri Olasiligi": round(prob_positive * 100, 1),
         "2x Getiri Olasiligi": round(prob_double * 100, 1),
     }

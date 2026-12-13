@@ -15,6 +15,7 @@ import pytest
 from components.optimizer import (
     compute_daily_returns,
     goal_based_projection,
+    monte_carlo_stats,
     simulate_rebalancing,
 )
 
@@ -247,3 +248,39 @@ def test_simulate_rebalancing_monotonic_prices_monotonic_value():
         expected *= gross
         w = w * np.array([1 + ra, 1 + rb]) / gross
     assert values[-1] == pytest.approx(expected, rel=1e-12)
+
+
+# ── monte_carlo_stats VaR/CVaR işaret regresyon testleri ───────────────
+
+def test_monte_carlo_stats_no_loss_reports_zero_var():
+    """Tüm terminal değerler başlangıcın üzerindeyse VaR/CVaR 0 olmalı.
+
+    Eski ``abs(terminal - initial)`` uygulaması, hiç kayıp olmadığı halde
+    tam sermaye kaybı (100000) gösteriyordu.
+    """
+    terminal = np.full(5000, 200_000.0)
+    stats = monte_carlo_stats(terminal, initial=100_000.0)
+
+    assert stats["VaR (95%)"] == 0.0
+    assert stats["CVaR (95%)"] == 0.0
+
+
+def test_monte_carlo_stats_loss_reports_positive_loss():
+    """Tüm terminal değerler başlangıcın altındaysa VaR/CVaR kaybı göstermeli."""
+    terminal = np.full(5000, 50_000.0)
+    stats = monte_carlo_stats(terminal, initial=100_000.0)
+
+    assert stats["VaR (95%)"] == 50_000.0
+    assert stats["CVaR (95%)"] == 50_000.0
+
+
+def test_monte_carlo_stats_mixed_distribution_var_matches_percentile():
+    """Karma dağılımda VaR, 5. persentil kaybıyla birebir aynı olmalı."""
+    rng = np.random.default_rng(0)
+    terminal = 100_000.0 * (1 + rng.normal(0.05, 0.20, 5000))
+    stats = monte_carlo_stats(terminal, initial=100_000.0)
+
+    p5 = np.percentile(terminal, 5)
+    tail = terminal[terminal <= p5]
+    assert stats["VaR (95%)"] == pytest.approx(max(0.0, 100_000.0 - p5), abs=0.01)
+    assert stats["CVaR (95%)"] == pytest.approx(max(0.0, 100_000.0 - tail.mean()), abs=0.01)
