@@ -18,6 +18,7 @@ from components.metrics import (
     benchmark_correlation,
     get_fund_benchmarks,
 )
+from config.settings import VAR_CONFIDENCE
 from config.constants import (
     METRIC_SHARPE,
     METRIC_SORTINO,
@@ -125,6 +126,16 @@ class TestValueAtRisk:
     def test_short_series(self):
         assert _value_at_risk(pd.Series([0.01])) == 0.0
 
+    def test_no_losses_returns_zero(self):
+        # Tamamen pozitif getirili seride "kayip" olmadigi icin 0.0 doner.
+        r = pd.Series([0.001, 0.002, 0.003, 0.004, 0.005] * 4)
+        assert _value_at_risk(r) == 0.0
+
+    def test_mixed_series_unchanged(self):
+        r = pd.Series([-0.03, -0.01, 0.0, 0.01, 0.02, 0.03, -0.02, 0.015])
+        p5 = np.percentile(r, (1 - VAR_CONFIDENCE) * 100)
+        assert abs(_value_at_risk(r) - max(0.0, -p5) * 100) < 1e-12
+
 
 class TestConditionalVar:
     def test_known_distribution(self):
@@ -136,6 +147,16 @@ class TestConditionalVar:
 
     def test_short_series(self):
         assert _conditional_var(pd.Series([0.01])) == 0.0
+
+    def test_no_losses_returns_zero(self):
+        r = pd.Series([0.001, 0.002, 0.003, 0.004, 0.005] * 4)
+        assert _conditional_var(r) == 0.0
+
+    def test_mixed_series_unchanged(self):
+        r = pd.Series([-0.03, -0.01, 0.0, 0.01, 0.02, 0.03, -0.02, 0.015])
+        threshold = np.percentile(r, (1 - VAR_CONFIDENCE) * 100)
+        tail = r[r <= threshold]
+        assert abs(_conditional_var(r) - max(0.0, -tail.mean()) * 100) < 1e-12
 
 
 class TestRSquared:

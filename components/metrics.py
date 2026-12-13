@@ -86,22 +86,30 @@ def _max_drawdown(daily_returns: pd.Series) -> float:
 
 
 def _value_at_risk(daily_returns: pd.Series) -> float:
-    """Tarihsel Value at Risk (VaR) %95 guven duzeyinde, pozitif yuzde."""
+    """Tarihsel Value at Risk (VaR) %95 guven duzeyinde, pozitif yuzde.
+
+    Pozitif deger kayip yuzdesini ifade eder; kaybi olmayan (tamamen
+    pozitif getirili) bir dagilim icin 0.0 doner.
+    """
     if len(daily_returns) < 2:
         return 0.0
     var = np.percentile(daily_returns, (1 - VAR_CONFIDENCE) * 100)
-    return abs(var) * 100
+    return max(0.0, -var) * 100
 
 
 def _conditional_var(daily_returns: pd.Series) -> float:
-    """Tarihsel CVaR (Expected Shortfall) %95, pozitif yuzde."""
+    """Tarihsel CVaR (Expected Shortfall) %95, pozitif yuzde.
+
+    Pozitif deger kayip yuzdesini ifade eder; kaybi olmayan (tamamen
+    pozitif getirili) bir dagilim icin 0.0 doner.
+    """
     if len(daily_returns) < 2:
         return 0.0
     threshold = np.percentile(daily_returns, (1 - VAR_CONFIDENCE) * 100)
     tail = daily_returns[daily_returns <= threshold]
     if len(tail) == 0:
         return 0.0
-    return abs(tail.mean()) * 100
+    return max(0.0, -tail.mean()) * 100
 
 
 def _r_squared(fund_returns: pd.Series, market_returns: pd.Series) -> Optional[float]:
