@@ -279,6 +279,53 @@ def test_simulate_rebalancing_zero_weights_returns_empty():
     assert result.empty
     assert not result.isna().any().any()
 
+def test_simulate_rebalancing_duplicate_dates_are_deduped():
+    """Aynı tarih iki kez: .loc[dt] Series döndürüp patlamamalı; son satır geçerli."""
+    dates = pd.to_datetime(["2024-01-02", "2024-01-03", "2024-01-03", "2024-01-04", "2024-01-05"])
+    tekrarli = _fund_df(dates, [100.0, 101.0, 102.0, 103.0, 104.0])
+    # Tekilleştirilmiş karşılığı: 2024-01-03 için son satır (102.0) kalır.
+    tek = _fund_df(
+        pd.to_datetime(["2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05"]),
+        [100.0, 102.0, 103.0, 104.0],
+    )
+
+    tekrarli_sonuc = simulate_rebalancing({"A": tekrarli}, {"A": 1.0},
+                                         rebalance_freq="yearly", threshold=0.0)
+    tek_sonuc = simulate_rebalancing({"A": tek}, {"A": 1.0},
+                                     rebalance_freq="yearly", threshold=0.0)
+
+    pd.testing.assert_frame_equal(tekrarli_sonuc, tek_sonuc)
+
+def test_simulate_rebalancing_empty_fund_dict_returns_empty():
+    """Boş sözlük: IndexError yerine boş DataFrame dönmeli."""
+    result = simulate_rebalancing({}, {})
+
+    assert result.empty
+
+def test_simulate_rebalancing_skips_invalid_frames_and_prices():
+    """Eksik sütunlu girdi yok sayılır; geçersiz fiyatlı tarih ortak eksenden düşer."""
+    funds, dates = _two_fund_prices()
+    funds["EKSIK"] = pd.DataFrame({"tarih": dates})  # "fiyat" yok
+    funds["NAN"] = _fund_df(dates, [100.0, np.nan, 100.0, 100.0])
+    funds["SIFIR"] = _fund_df(dates, [100.0, 0.0, 100.0, 100.0])
+
+    sonuc = simulate_rebalancing(funds, {"A": 0.5, "B": 0.5},
+                                 rebalance_freq="yearly", threshold=0.0)
+
+    # NAN/SIFIR fonlarının 2. tarihi geçersiz: ortak eksen o günü içermez.
+    gecerli = dates[[0, 2, 3]]
+    assert list(sonuc["tarih"]) == list(gecerli)
+
+    beklenen = simulate_rebalancing(
+        {
+            "A": funds["A"][funds["A"]["tarih"].isin(gecerli)],
+            "B": funds["B"][funds["B"]["tarih"].isin(gecerli)],
+        },
+        {"A": 0.5, "B": 0.5}, rebalance_freq="yearly", threshold=0.0,
+    )
+    pd.testing.assert_frame_equal(sonuc, beklenen)
+    assert np.isfinite(sonuc["portfoy_deger"]).all()
+
 def test_simulate_rebalancing_monotonic_prices_monotonic_value():
     """Sürekli artan fiyatlar: portföy değeri kesin artmalı."""
     dates = pd.to_datetime(["2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05"])

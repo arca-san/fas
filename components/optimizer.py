@@ -229,11 +229,35 @@ def simulate_rebalancing(fund_dict, weights, rebalance_freq="monthly",
     Returns DataFrame: tarih, portfoy_deger, drift_pct, islem_maliyeti.
     """
     kodlar = list(fund_dict.keys())
+    if not kodlar:
+        return pd.DataFrame()
+
     prices = {}
     for k in kodlar:
-        df = fund_dict[k].set_index("tarih")["fiyat"]
-        prices[k] = df
+        df = fund_dict[k]
+        if df is None or df.empty or "tarih" not in df.columns or "fiyat" not in df.columns:
+            continue
 
+        # compute_daily_returns ile ayni normalizasyon: ayni tarih birden fazla
+        # kez gelirse .loc[dt] bir Series dondurur ve getiri aritmetigi patlar;
+        # gecersiz/sifir fiyatlar da -%100 alti getiri uretir.
+        temiz = pd.DataFrame({
+            "tarih": pd.to_datetime(df["tarih"]),
+            "fiyat": pd.to_numeric(df["fiyat"], errors="coerce"),
+        })
+        # Kararli siralama: ayni tarihli satirlarda kaynak sirasi korunur,
+        # boylece dedupe_dates'in "son satir gecerlidir" kurali anlamli kalir.
+        temiz = temiz.sort_values("tarih", kind="stable")
+        temiz = dedupe_dates(temiz, col="tarih")
+        temiz = temiz.loc[np.isfinite(temiz["fiyat"]) & (temiz["fiyat"] > 0)]
+        if temiz.empty:
+            continue
+        prices[k] = temiz.set_index("tarih")["fiyat"]
+
+    if not prices:
+        return pd.DataFrame()
+
+    kodlar = [k for k in kodlar if k in prices]
     common_idx = prices[kodlar[0]].index
     for k in kodlar[1:]:
         common_idx = common_idx.intersection(prices[k].index)
