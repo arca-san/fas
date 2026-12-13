@@ -38,6 +38,18 @@ _last_request_time: float = 0.0
 # Daha uzun aralıklar sessizce kırpılır → chunking ile parçalanır.
 _MAX_DATE_WINDOW_DAYS = 28
 
+# Sadece bu ortamın gerçekten çözebildiği sıkıştırma yöntemlerini reklam et.
+# urllib3 yalnızca kurulu decoder'lar için gzip/deflate/br/zstd açar; eksik
+# decoder'a sahip bir encoding istemek r.text'i ham (binary) çöpe çevirir.
+try:
+    from urllib3.response import HTTPResponse as _HTTPResponse
+
+    _SUPPORTED_ENCODINGS = [e for e in _HTTPResponse.CONTENT_DECODERS if e != "x-gzip"]
+except Exception:  # urllib3 iç yapısı değişirse güvenli varsayılan
+    _SUPPORTED_ENCODINGS = ["gzip", "deflate"]
+
+_ACCEPT_ENCODING = ", ".join(_SUPPORTED_ENCODINGS)
+
 
 # ============================================================
 #  CUSTOM EXCEPTIONS
@@ -141,7 +153,7 @@ def _get_session() -> requests.Session:
             "User-Agent": USER_AGENT,
             "Accept": "application/json, text/plain, */*",
             "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.8",
-            "Accept-Encoding": "gzip, deflate, br, zstd",
+            "Accept-Encoding": _ACCEPT_ENCODING,
             "Origin": BASE_URL,
             "Referer": f"{BASE_URL}/tr/",
             "Content-Type": "application/json",
@@ -233,7 +245,15 @@ def _post(path: str, body: Dict[str, Any], timeout: int = 25,
         # ufak bir bekleyişle tekrar denersek geçer. Session'ı silmek cookie'leri kaybeder
         # ve sonsuz döngüye sokar.
         if r.text and "json" in (r.headers.get("content-type") or "").lower():
-            return r.json()
+            try:
+                return r.json()
+            except ValueError as e:
+                # content-type JSON dese de gövde bozuk/kesik olabilir (TSPD
+                # challenge, yarım yanıt). Bu durumu boş yanıt gibi ele al.
+                last_err = f"geçersiz JSON gövdesi: {e}"
+                wait = 0.6 if attempt == 0 else min(_MIN_REQUEST_INTERVAL + attempt * 2, 25)
+                time.sleep(wait)
+                continue
 
         last_err = f"boş yanıt (CT={r.headers.get('content-type')}, LEN={len(r.text)})"
         # Boş yanıt iki sebepten gelebilir:
