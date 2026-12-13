@@ -10,8 +10,9 @@ inf/NaN getiri üretmediğini doğrular.
 
 import numpy as np
 import pandas as pd
+import pytest
 
-from components.optimizer import compute_daily_returns
+from components.optimizer import compute_daily_returns, goal_based_projection
 
 DATES = pd.to_datetime([
     "2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05", "2024-01-08",
@@ -86,3 +87,83 @@ def test_sorted_input_not_required():
     pd.testing.assert_index_equal(ret.index, pd.DatetimeIndex([DATES[1], DATES[2]]))
     assert ret.iloc[0] == 2.0 / 1.0 - 1
     assert ret.iloc[1] == 4.0 / 2.0 - 1
+
+# ── goal_based_projection hedef katkısı regresyon testleri ──────────────
+
+def _annuity_inputs(annual_return=0.12):
+    """Tek varlıklı, deterministik girdi: aylık getiri (1+r)^(1/12)-1."""
+    returns = np.array([annual_return])
+    cov = np.array([[0.0]])
+    weights = np.array([1.0])
+    return returns, cov, weights
+
+def _replay(initial, aylik_katki, years, aylik_ret):
+    """Bileşik aylık döngüyü yeniden oynatır (projeksiyon döngüsüyle aynı)."""
+    nominal = initial
+    for _ in range(years * 12):
+        nominal = nominal * (1 + aylik_ret) + aylik_katki
+    return nominal
+
+def test_goal_based_projection_contribution_reaches_target():
+    """Dönen aylık katkı, mevcut döngüyle hedefe 0.01 TL / 1e-6 rel. ulaşmalı."""
+    annual_return, initial, years, target = 0.12, 100_000.0, 10, 500_000.0
+    returns, cov, weights = _annuity_inputs(annual_return)
+
+    result = goal_based_projection(
+        returns, cov, weights, initial=initial, years=years, target=target,
+    )
+
+    aylik_ret = (1 + annual_return) ** (1 / 12) - 1
+    # aylik_gerekli kuruşa yuvarlandığı için 120 ayda biriken sapma göreli ölçülür.
+    final = _replay(initial, result["aylik_gerekli"], years, aylik_ret)
+    assert final == pytest.approx(target, rel=1e-6)
+
+def test_goal_based_projection_zero_return_limit():
+    """a == 0 limitinde katkı (hedef - başlangıç) / (years*12) olmalı."""
+    returns = np.array([0.0])
+    cov = np.array([[0.0]])
+    weights = np.array([1.0])
+    initial, years, target = 120_000.0, 5, 240_000.0
+
+    result = goal_based_projection(
+        returns, cov, weights, initial=initial, years=years, target=target,
+    )
+
+    n = years * 12
+    expected_katki = (target - initial) / n
+    assert result["aylik_gerekli"] == pytest.approx(expected_katki, abs=0.01)
+    assert _replay(initial, expected_katki, years, 0.0) == pytest.approx(target, abs=0.01)
+
+def test_goal_based_projection_target_already_met():
+    """Başlangıç bakiyesinin büyümesi hedefe yetiyorsa katkı 0.0 ve negatif değil."""
+    annual_return, initial, years, target = 0.12, 100_000.0, 10, 150_000.0
+    returns, cov, weights = _annuity_inputs(annual_return)
+
+    result = goal_based_projection(
+        returns, cov, weights, initial=initial, years=years, target=target,
+    )
+
+    aylik_ret = (1 + annual_return) ** (1 / 12) - 1
+    assert _replay(initial, 0.0, years, aylik_ret) >= target
+    assert result["aylik_gerekli"] == 0.0
+
+def test_goal_based_projection_without_target_returns_none():
+    """target verilmezse aylik_gerekli, monthly_add'i yankılamadan None dönmeli."""
+    returns, cov, weights = _annuity_inputs()
+
+    result = goal_based_projection(returns, cov, weights, monthly_add=1000.0)
+
+    assert result["aylik_gerekli"] is None
+    assert set(result) == {"nominal_son", "reel_son", "aylik_gerekli", "projeksiyon"}
+
+def test_goal_based_projection_preserves_projection_outputs():
+    """target, nominal_son / reel_son / projeksiyon değerlerini değiştirmemeli."""
+    returns, cov, weights = _annuity_inputs()
+    kwargs = dict(initial=100_000.0, monthly_add=1000.0, years=3, inflation=0.20)
+
+    without_target = goal_based_projection(returns, cov, weights, **kwargs)
+    with_target = goal_based_projection(returns, cov, weights, target=400_000.0, **kwargs)
+
+    assert with_target["nominal_son"] == without_target["nominal_son"]
+    assert with_target["reel_son"] == without_target["reel_son"]
+    assert with_target["projeksiyon"] == without_target["projeksiyon"]

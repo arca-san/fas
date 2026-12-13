@@ -374,11 +374,19 @@ def walk_forward_backtest(fund_dict, returns, cov, window_years=1,
 
 def goal_based_projection(returns, cov, weights, initial=100000.0,
                           monthly_add=1000.0, years=10, inflation=0.20,
-                          rf_rate=0.0):
+                          rf_rate=0.0, target=None):
     """Hedef bazlı birikim projeksiyonu.
 
+    ``target`` (nominal tutar) verilirse ``aylik_gerekli``, hedefe
+    ulaşmak için gereken aylık katkıyı gösterir: dönem sonu annuite
+    denklemi ``FV = initial*(1+a)^n + C*((1+a)^n - 1)/a`` çözülür
+    (``a`` aylık portföy getirisi, ``n = years*12``). ``a == 0`` limitinde
+    ``C = (target - initial)/n`` kullanılır ve başlangıç bakiyesi hedefe
+    zaten yetiyorsa sonuç 0.0'a kırpılır. ``target`` verilmezse
+    ``aylik_gerekli`` None döner; hesaplanabilmesi için hedef gerekir.
+
     Returns dict: nominal_son, reel_son, aylik_gerekli (hedef için),
-                  yillik_projeksiyon list.
+                  projeksiyon list.
     """
     port_ret, port_vol = _portfolio_stats(weights, returns, cov)
     aylik_ret = (1 + port_ret) ** (1 / 12) - 1
@@ -400,13 +408,23 @@ def goal_based_projection(returns, cov, weights, initial=100000.0,
     nominal_son = nominal
     reel_son = nominal_son / (1 + inflation) ** years
 
-    # Hedef için gerekli aylık ek ödeme (basit yaklaşım)
-    aylik_gerekli = monthly_add  # placeholder
+    # Hedef için gerekli aylık ek ödeme.
+    aylik_gerekli = None
+    if target is not None:
+        n = years * 12
+        growth = (1 + aylik_ret) ** n
+        if n <= 0:
+            aylik_gerekli = 0.0 if initial >= target else float(target - initial)
+        elif abs(aylik_ret) < 1e-12:
+            aylik_gerekli = (target - initial) / n
+        else:
+            aylik_gerekli = (target - initial * growth) * aylik_ret / (growth - 1)
+        aylik_gerekli = float(max(aylik_gerekli, 0.0))
 
     return {
         "nominal_son": round(nominal_son, 2),
         "reel_son": round(reel_son, 2),
-        "aylik_gerekli": round(aylik_gerekli, 2),
+        "aylik_gerekli": None if aylik_gerekli is None else round(aylik_gerekli, 2),
         "projeksiyon": projeksiyon,
     }
 
