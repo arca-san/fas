@@ -14,6 +14,7 @@ import pytest
 
 from components.optimizer import (
     compute_daily_returns,
+    compute_expected_returns,
     goal_based_projection,
     monte_carlo_stats,
     simulate_rebalancing,
@@ -92,6 +93,59 @@ def test_sorted_input_not_required():
     pd.testing.assert_index_equal(ret.index, pd.DatetimeIndex([DATES[1], DATES[2]]))
     assert ret.iloc[0] == 2.0 / 1.0 - 1
     assert ret.iloc[1] == 4.0 / 2.0 - 1
+
+# ── compute_expected_returns pozitif olmayan büyüme regresyon testleri ──
+
+def test_compute_expected_returns_non_positive_growth_is_finite(monkeypatch):
+    """Kümülatif büyüme <= 0 iken sonuç sonlu 0.0 olmalı, NaN değil.
+
+    Fiyat serisinden -%100'ün altında bir getiri üretilemez (pct_change > -1);
+    bu yüzden compute_daily_returns'ü negatif taban üreten bir seriyle değiştir.
+    Kesirli üs negatif tabanda NaN üretir ve bu NaN optimizasyon girdilerine
+    (max_sharpe_portfolio, efficient_frontier_points) sızardı.
+    """
+    import components.optimizer as optimizer
+
+    dates = pd.to_datetime(["2024-01-02", "2024-01-03", "2024-01-04"])
+    # Kümülatif büyüme: 0.9 * 1.0 * -0.5 = -0.45 (< 0); -1.5 getirisi
+    # (1 + r) çarpanını negatif yapar.
+    daily = pd.Series([-0.1, 0.0, -1.5], index=dates)
+    monkeypatch.setattr(optimizer, "compute_daily_returns", lambda _fd: {"AAA": daily})
+
+    result, kodlar = compute_expected_returns({"AAA": _fund_df(dates, [1.0, 2.0, 3.0])})
+
+    assert kodlar == ["AAA"]
+    assert np.isfinite(result).all()
+    assert result[0] == 0.0
+
+
+def test_compute_expected_returns_non_finite_growth_is_finite():
+    """Sonsuz fiyat sonsuz büyüme üretir; sonuç inf değil 0.0 olmalı."""
+    dates = pd.to_datetime(["2024-01-02", "2024-01-03", "2024-01-04"])
+    df = _fund_df(dates, [100.0, np.inf, 100.0])
+
+    result, kodlar = compute_expected_returns({"AAA": df})
+
+    assert kodlar == ["AAA"]
+    assert np.isfinite(result).all()
+    assert result[0] == 0.0
+
+
+def test_compute_expected_returns_normal_case_unchanged():
+    """Büyüme > 0 iken değer, growth ** (252/n) - 1 formülüyle birebir aynı."""
+    dates = pd.to_datetime(["2024-01-02", "2024-01-03", "2024-01-04", "2024-01-05"])
+    funds = {
+        "A": _fund_df(dates, [100.0, 110.0, 121.0, 133.1]),
+        "B": _fund_df(dates, [100.0, 95.0, 90.25, 85.7375]),
+    }
+    result, kodlar = compute_expected_returns(funds)
+
+    daily = compute_daily_returns(funds)
+    expected = [
+        float((1 + daily[k]).prod()) ** (252 / len(daily[k])) - 1 for k in kodlar
+    ]
+    np.testing.assert_allclose(result, expected, rtol=0, atol=0)
+
 
 # ── goal_based_projection hedef katkısı regresyon testleri ──────────────
 

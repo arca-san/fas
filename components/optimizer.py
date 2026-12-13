@@ -70,8 +70,15 @@ def compute_expected_returns(fund_dict: dict):
         n = len(daily_ret[k])
         if n < 2:
             rets.append(0.0)
+            continue
+        growth = float((1 + daily_ret[k]).prod())
+        # Kümülatif büyüme sonlu ve pozitif değilse (getiri -%100 veya altı,
+        # sonsuz/taşan getiri) kesirli üs NaN veya inf üretir; metrics._annual_return
+        # ile aynı şekilde 0.0'a sabitle. Normal durumda formül değişmez.
+        if not np.isfinite(growth) or growth <= 0:
+            rets.append(0.0)
         else:
-            ann = (1 + daily_ret[k]).prod() ** (TRADING_DAYS / n) - 1
+            ann = growth ** (TRADING_DAYS / n) - 1
             rets.append(ann)
     return np.array(rets), kodlar
 
