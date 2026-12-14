@@ -74,6 +74,9 @@ fas/
   (`git tag -a v0.1.1 -m "FAS v0.1.1" && git push origin v0.1.1`).
 - GitHub Actions (`release.yml`) `VERSION` ile tag’i karşılaştırır ve release zip’ini otomatik yayınlar.
 - Kullanıcılar yalnızca release yayınlandığında güncelleme uyarısı görür.
+- `scripts/check_update.py` git çalışma ağacında güncellemeyi otomatik olarak
+  `git pull --ff-only origin master` ile uygular; git yoksa ya da çekme
+  başarısız olursa manuel komutu gösterir.
 
 ## Gereksinimler
 

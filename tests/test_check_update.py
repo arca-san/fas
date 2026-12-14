@@ -1,5 +1,6 @@
 import io
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -15,12 +16,29 @@ class FakeResponse(io.BytesIO):
         return False
 
 
+class FakeGitResult:
+    def __init__(self, returncode=0, stdout="", stderr=""):
+        self.returncode = returncode
+        self.stdout = stdout
+        self.stderr = stderr
+
+
 @pytest.fixture
 def local_version(tmp_path, monkeypatch):
     version_file = tmp_path / "VERSION"
     version_file.write_text("0.1.0", encoding="utf-8")
     monkeypatch.setattr(cu, "LOCAL_VERSION_FILE", version_file)
     return version_file
+
+
+@pytest.fixture
+def git_available(monkeypatch):
+    monkeypatch.setattr(cu.shutil, "which", lambda name: "/usr/bin/git")
+
+
+@pytest.fixture
+def no_git(monkeypatch):
+    monkeypatch.setattr(cu.shutil, "which", lambda name: None)
 
 
 def _release(tag):
@@ -49,11 +67,92 @@ def test_same_version(local_version, monkeypatch, capsys):
     assert "Surum guncel: 0.1.0" in capsys.readouterr().out
 
 
-def test_newer_release(local_version, monkeypatch, capsys):
+def test_newer_release_without_git_prints_manual_hint(local_version, monkeypatch, no_git, capsys):
     monkeypatch.setattr(cu.urllib.request, "urlopen", lambda *a, **k: _release("v0.2.0"))
     assert cu.main() == 1
     out = capsys.readouterr().out
     assert "Yeni surum mevcut" in out
+    assert "git pull origin master" in out
+
+
+def test_newer_release_not_a_git_checkout(local_version, monkeypatch, git_available, capsys):
+    calls = []
+
+    def fake_run_git(args, cwd):
+        calls.append(args)
+        return FakeGitResult(returncode=128, stderr="fatal: not a git repository")
+
+    monkeypatch.setattr(cu, "_run_git", fake_run_git)
+    monkeypatch.setattr(cu.urllib.request, "urlopen", lambda *a, **k: _release("v0.2.0"))
+    assert cu.main() == 1
+    assert calls == [["rev-parse", "--is-inside-work-tree"]]
+    out = capsys.readouterr().out
+    assert "Otomatik guncelleme" not in out
+    assert "git pull origin master" in out
+
+
+def test_newer_release_auto_updates_in_git_checkout(local_version, monkeypatch, git_available, capsys):
+    calls = []
+
+    def fake_run_git(args, cwd):
+        calls.append(args)
+        if args == ["rev-parse", "--is-inside-work-tree"]:
+            return FakeGitResult(stdout="true\n")
+        if args == ["pull", "--ff-only", "origin", "master"]:
+            local_version.write_text("0.2.0", encoding="utf-8")
+            return FakeGitResult(stdout="Fast-forward\n")
+        raise AssertionError(f"beklenmeyen git cagrisi: {args}")
+
+    monkeypatch.setattr(cu, "_run_git", fake_run_git)
+    monkeypatch.setattr(cu.urllib.request, "urlopen", lambda *a, **k: _release("v0.2.0"))
+    assert cu.main() == 0
+    assert calls == [
+        ["rev-parse", "--is-inside-work-tree"],
+        ["pull", "--ff-only", "origin", "master"],
+    ]
+    out = capsys.readouterr().out
+    assert "Otomatik guncelleme calistiriliyor" in out
+    assert "Guncelleme tamamlandi: 0.2.0" in out
+
+
+def test_newer_release_auto_update_failure_falls_back(local_version, monkeypatch, git_available, capsys):
+    def fake_run_git(args, cwd):
+        if args == ["rev-parse", "--is-inside-work-tree"]:
+            return FakeGitResult(stdout="true\n")
+        return FakeGitResult(returncode=1, stderr="error: local changes would be overwritten")
+
+    monkeypatch.setattr(cu, "_run_git", fake_run_git)
+    monkeypatch.setattr(cu.urllib.request, "urlopen", lambda *a, **k: _release("v0.2.0"))
+    assert cu.main() == 1
+    out = capsys.readouterr().out
+    assert "Otomatik guncelleme basarisiz" in out
+    assert "local changes would be overwritten" in out
+    assert "git pull origin master" in out
+
+
+def test_newer_release_auto_update_but_version_unchanged(local_version, monkeypatch, git_available, capsys):
+    def fake_run_git(args, cwd):
+        if args == ["rev-parse", "--is-inside-work-tree"]:
+            return FakeGitResult(stdout="true\n")
+        return FakeGitResult()
+
+    monkeypatch.setattr(cu, "_run_git", fake_run_git)
+    monkeypatch.setattr(cu.urllib.request, "urlopen", lambda *a, **k: _release("v0.2.0"))
+    assert cu.main() == 1
+    assert "Guncelleme alindi ama surum hala eski: 0.1.0" in capsys.readouterr().out
+
+
+def test_auto_update_timeout_is_handled(local_version, monkeypatch, git_available, capsys):
+    def fake_run_git(args, cwd):
+        if args == ["rev-parse", "--is-inside-work-tree"]:
+            return FakeGitResult(stdout="true\n")
+        raise subprocess.TimeoutExpired(cmd="git pull", timeout=120)
+
+    monkeypatch.setattr(cu, "_run_git", fake_run_git)
+    monkeypatch.setattr(cu.urllib.request, "urlopen", lambda *a, **k: _release("v0.2.0"))
+    assert cu.main() == 1
+    out = capsys.readouterr().out
+    assert "Otomatik guncelleme baslatilamadi" in out
     assert "git pull origin master" in out
 
 
