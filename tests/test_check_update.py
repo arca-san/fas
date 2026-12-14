@@ -85,7 +85,23 @@ def test_newer_release_not_a_git_checkout(local_version, monkeypatch, git_availa
     monkeypatch.setattr(cu, "_run_git", fake_run_git)
     monkeypatch.setattr(cu.urllib.request, "urlopen", lambda *a, **k: _release("v0.2.0"))
     assert cu.main() == 1
-    assert calls == [["rev-parse", "--is-inside-work-tree"]]
+    assert calls == [["rev-parse", "--show-toplevel"]]
+    out = capsys.readouterr().out
+    assert "Otomatik guncelleme" not in out
+    assert "git pull origin master" in out
+
+
+def test_newer_release_nested_in_unrelated_repo_does_not_pull(local_version, monkeypatch, git_available, capsys):
+    calls = []
+
+    def fake_run_git(args, cwd):
+        calls.append(args)
+        return FakeGitResult(returncode=0, stdout=f"{local_version.parent.parent}\n")
+
+    monkeypatch.setattr(cu, "_run_git", fake_run_git)
+    monkeypatch.setattr(cu.urllib.request, "urlopen", lambda *a, **k: _release("v0.2.0"))
+    assert cu.main() == 1
+    assert calls == [["rev-parse", "--show-toplevel"]]
     out = capsys.readouterr().out
     assert "Otomatik guncelleme" not in out
     assert "git pull origin master" in out
@@ -96,8 +112,8 @@ def test_newer_release_auto_updates_in_git_checkout(local_version, monkeypatch, 
 
     def fake_run_git(args, cwd):
         calls.append(args)
-        if args == ["rev-parse", "--is-inside-work-tree"]:
-            return FakeGitResult(stdout="true\n")
+        if args == ["rev-parse", "--show-toplevel"]:
+            return FakeGitResult(stdout=f"{local_version.parent}\n")
         if args == ["pull", "--ff-only", "origin", "master"]:
             local_version.write_text("0.2.0", encoding="utf-8")
             return FakeGitResult(stdout="Fast-forward\n")
@@ -105,9 +121,9 @@ def test_newer_release_auto_updates_in_git_checkout(local_version, monkeypatch, 
 
     monkeypatch.setattr(cu, "_run_git", fake_run_git)
     monkeypatch.setattr(cu.urllib.request, "urlopen", lambda *a, **k: _release("v0.2.0"))
-    assert cu.main() == 0
+    assert cu.main() == 1
     assert calls == [
-        ["rev-parse", "--is-inside-work-tree"],
+        ["rev-parse", "--show-toplevel"],
         ["pull", "--ff-only", "origin", "master"],
     ]
     out = capsys.readouterr().out
@@ -117,8 +133,8 @@ def test_newer_release_auto_updates_in_git_checkout(local_version, monkeypatch, 
 
 def test_newer_release_auto_update_failure_falls_back(local_version, monkeypatch, git_available, capsys):
     def fake_run_git(args, cwd):
-        if args == ["rev-parse", "--is-inside-work-tree"]:
-            return FakeGitResult(stdout="true\n")
+        if args == ["rev-parse", "--show-toplevel"]:
+            return FakeGitResult(stdout=f"{local_version.parent}\n")
         return FakeGitResult(returncode=1, stderr="error: local changes would be overwritten")
 
     monkeypatch.setattr(cu, "_run_git", fake_run_git)
@@ -132,8 +148,8 @@ def test_newer_release_auto_update_failure_falls_back(local_version, monkeypatch
 
 def test_newer_release_auto_update_but_version_unchanged(local_version, monkeypatch, git_available, capsys):
     def fake_run_git(args, cwd):
-        if args == ["rev-parse", "--is-inside-work-tree"]:
-            return FakeGitResult(stdout="true\n")
+        if args == ["rev-parse", "--show-toplevel"]:
+            return FakeGitResult(stdout=f"{local_version.parent}\n")
         return FakeGitResult()
 
     monkeypatch.setattr(cu, "_run_git", fake_run_git)
@@ -144,8 +160,8 @@ def test_newer_release_auto_update_but_version_unchanged(local_version, monkeypa
 
 def test_auto_update_timeout_is_handled(local_version, monkeypatch, git_available, capsys):
     def fake_run_git(args, cwd):
-        if args == ["rev-parse", "--is-inside-work-tree"]:
-            return FakeGitResult(stdout="true\n")
+        if args == ["rev-parse", "--show-toplevel"]:
+            return FakeGitResult(stdout=f"{local_version.parent}\n")
         raise subprocess.TimeoutExpired(cmd="git pull", timeout=120)
 
     monkeypatch.setattr(cu, "_run_git", fake_run_git)

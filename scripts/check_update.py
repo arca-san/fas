@@ -78,10 +78,18 @@ def _is_git_checkout(root: Path) -> bool:
     if shutil.which("git") is None:
         return False
     try:
-        result = _run_git(["rev-parse", "--is-inside-work-tree"], root)
+        result = _run_git(["rev-parse", "--show-toplevel"], root)
     except (OSError, subprocess.SubprocessError):
         return False
-    return result.returncode == 0 and result.stdout.strip() == "true"
+    if result.returncode != 0:
+        return False
+    top_level = result.stdout.strip()
+    if not top_level:
+        return False
+    try:
+        return Path(top_level).resolve() == root.resolve()
+    except OSError:
+        return False
 
 
 def _auto_update(root: Path) -> bool:
@@ -127,7 +135,8 @@ def main() -> int:
             updated = _read_local_version()
             if _parse_version(updated) >= _parse_version(latest):
                 print(f"Guncelleme tamamlandi: {updated}")
-                return 0
+                print("Baslatici yeniden calistirilip bagimliliklar guncellenmeli.")
+                return 1
             print(f"UYARI: Guncelleme alindi ama surum hala eski: {updated}")
         print(MANUAL_HINT)
         print(NO_GIT_HINT)
